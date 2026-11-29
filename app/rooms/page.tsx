@@ -1,37 +1,17 @@
 import { FooterSection } from "@/components/sections/footer-section"
 import { RoomsHero } from "@/components/rooms/rooms-hero"
-import { getRoomsPage, getPageBySlug, getHomePageData, getRoomTypes, getRoomStyles } from "@/lib/api-client"
+import { getRoomsPage, getPageBySlug, getHomePageData, getRoomStyles } from "@/lib/api-client"
+import { rooms } from "@/lib/rooms-data-custom"
 import RoomsClient from "./rooms-client"
 
-const roomCategories = [
-  { id: "all", label: "All" },
-  { id: "living", label: "Living Areas" },
-  { id: "bedroom", label: "Bedrooms" },
-  { id: "kitchen", label: "Kitchen & Dining" },
-  { id: "bathroom", label: "Bathrooms" },
-  { id: "office", label: "Workspaces" },
-  { id: "commercial", label: "Commercial" },
-]
-
 export default async function RoomsPage() {
-  // Fetch room types from API
-  const roomTypes = await getRoomTypes()
-  
   // Fetch room styles from API
   const roomStyles = await getRoomStyles()
   
   // Fetch page data for dynamic content
   const pageData = await getRoomsPage() 
-  const widgetPageData = await getPageBySlug('rooms')
+  await getPageBySlug('rooms')
   const homePageData = await getHomePageData()
-  
-  // Transform API data to match room card format
-  const rooms = roomTypes.map((rt: any) => ({
-    id: rt.slug,
-    title: rt.name,
-    description: rt.description,
-    image: rt.image || '/images/luxury-living-room.png'
-  }))
 
   // Extract dynamic content from page data or use defaults
   const designStylesTitle = pageData?.widgets?.find((w: any) => w.content_type === 'text')?.data?.content?.replace(/<[^>]*>/g, '').substring(0, 50) || 'Design Styles'

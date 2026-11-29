@@ -1,126 +1,104 @@
 "use client"
 
-import { useEffect, useState } from "react"
-import { useRouter } from "next/navigation"
+import Link from "next/link"
 import { FooterSection } from "@/components/sections/footer-section"
-import { FluidCardStack } from "@/components/ui/fluid-card-stack"
-
-const API = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api"
-
-type Card = { title: string; image: string; detail: string; slug: string }
 
 interface RoomSubPageProps {
-  roomType: string        // e.g. "bedroom"
-  roomName: string        // e.g. "Bedroom"
-  description: string     // subheading under the hero title
-  basePath: string        // e.g. "/rooms/bedroom"
+  roomType: string
+  roomName: string
+  description: string
+  basePath: string
 }
 
-export function RoomSubPage({ roomType, roomName, description, basePath }: RoomSubPageProps) {
-  const router = useRouter()
-  const [styleCards, setStyleCards] = useState<Card[]>([])
-  const [locationCards, setLocationCards] = useState<Card[]>([])
-  const [loading, setLoading] = useState(true)
-
-  useEffect(() => {
-    fetch(`${API}/rooms/galleries/by_room_type/?room_type=${roomType}`)
-      .then(r => r.ok ? r.json() : null)
-      .then(data => {
-        if (!data) return
-        const galleries: any[] = data.results || data
-        setStyleCards(
-          galleries
-            .filter((g: any) => g.filter_type === "style")
-            .map((g: any) => ({
-              title: g.title,
-              image: g.images?.[0]?.image_url || g.images?.[0]?.image || "/images/luxury-living-room.png",
-              detail: g.description,
-              slug: g.slug,
-            }))
-        )
-        setLocationCards(
-          galleries
-            .filter((g: any) => g.filter_type === "location")
-            .map((g: any) => ({
-              title: g.title,
-              image: g.images?.[0]?.image_url || g.images?.[0]?.image || "/images/luxury-living-room.png",
-              detail: g.description,
-              slug: g.slug,
-            }))
-        )
-      })
-      .catch(() => {})
-      .finally(() => setLoading(false))
-  }, [roomType])
+export function RoomSubPage({ roomName, description, basePath }: RoomSubPageProps) {
+  const styleCards = [
+    { title: "Nepali Traditional", slug: "nepali-traditional", detail: "Warm materials and handcrafted cultural details." },
+    { title: "Himalayan Minimalist", slug: "himalayan-minimalist", detail: "Calm, uncluttered lines with natural textures." },
+    { title: "Newari Heritage", slug: "newari-heritage", detail: "Rich heritage motifs and traditional craftsmanship." },
+    { title: "Kathmandu Contemporary", slug: "kathmandu-contemporary", detail: "Modern comfort shaped by local character." },
+  ]
+  const locationCards = [
+    { title: "Kathmandu City", slug: "kathmandu-city", detail: "Smart, space-efficient urban interiors." },
+    { title: "Lalitpur Residence", slug: "lalitpur-residence", detail: "Family-friendly comfort with local heritage." },
+    { title: "Pokhara Lakeside", slug: "pokhara-lakeside", detail: "Airy spaces inspired by calm lakeside living." },
+    { title: "Chitwan Jungle", slug: "chitwan-jungle", detail: "Earthy textures and a grounded natural feel." },
+  ]
+  const styleImages = [
+    "/images/luxury-living-room.png",
+    "/images/luxury-living-room-white-wall.png",
+    "/images/hero-side-1.png",
+    "/images/hero-side-2.png",
+  ]
+  const locationImages = [
+    "/images/hero-side-3.png",
+    "/images/hero-side-4.png",
+    "/images/interior-view.png",
+    "/images/hero-living-room.jpg",
+  ]
 
   return (
     <div className="flex min-h-screen flex-col">
       <main className="flex-grow">
-        {/* Hero */}
-        <section className="py-32 bg-gradient-to-br from-gray-50 via-white to-gray-100">
-          <div className="mx-auto max-w-7xl px-6 md:px-10 text-center">
+        <section className="bg-gradient-to-br from-gray-50 via-white to-gray-100 py-32">
+          <div className="mx-auto max-w-7xl px-6 text-center md:px-10">
             <h1 className="mb-6 text-5xl font-light text-foreground md:text-6xl">{roomName} Designs</h1>
-            <p className="mx-auto max-w-2xl text-lg text-muted-foreground font-light">{description}</p>
+            <p className="mx-auto max-w-2xl text-lg font-light text-muted-foreground">{description}</p>
           </div>
         </section>
 
-        {/* By Style */}
-        {(loading || styleCards.length > 0) && (
-          <section id="by-style" className="py-24 bg-gray-50">
-            <div className="mx-auto max-w-7xl px-6 md:px-10">
-              <div className="mb-16 text-center">
-                <h2 className="mb-4 text-3xl font-light text-foreground md:text-4xl">By Style</h2>
-                <p className="mx-auto max-w-2xl text-base text-muted-foreground font-light">
-                  Explore different design styles to find the perfect aesthetic for your space.
-                </p>
-              </div>
-              {loading ? (
-                <div className="flex justify-center py-16">
-                  <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#e99816] border-t-transparent" />
-                </div>
-              ) : (
-                <div className="flex justify-center">
-                  <FluidCardStack
-                    cards={styleCards}
-                    onCardClick={card => {
-                      const slug = (card as any).slug || card.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")
-                      router.push(`${basePath}/style/${slug}`)
-                    }}
-                  />
-                </div>
-              )}
+        <section id="by-style" className="bg-gray-50 py-16 md:py-24">
+          <div className="mx-auto max-w-7xl px-6 md:px-10">
+            <div className="mb-10 text-center md:mb-16">
+              <h2 className="mb-4 text-3xl font-light text-foreground md:text-4xl">By Style</h2>
+              <p className="mx-auto max-w-2xl text-base font-light text-muted-foreground">
+                Explore different design styles to find the perfect aesthetic for your space.
+              </p>
             </div>
-          </section>
-        )}
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {styleCards.map((card, index) => (
+                <Link
+                  key={card.slug}
+                  href={`${basePath}/style/${card.slug}`}
+                  className={`group relative overflow-hidden ${index === 0 ? "sm:col-span-2 aspect-[16/10]" : "aspect-[4/5]"}`}
+                >
+                  <img src={styleImages[index]} alt={card.title} className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
+                  <div className="absolute bottom-0 left-0 p-5 text-white">
+                    <h3 className="text-xl font-light">{card.title}</h3>
+                    <p className="mt-2 max-w-xs text-sm text-white/80">{card.detail}</p>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
 
-        {/* By Location */}
-        {(loading || locationCards.length > 0) && (
-          <section id="by-location" className="py-24 bg-white">
-            <div className="mx-auto max-w-7xl px-6 md:px-10">
-              <div className="mb-16 text-center">
-                <h2 className="mb-4 text-3xl font-light text-foreground md:text-4xl">By Location</h2>
-                <p className="mx-auto max-w-2xl text-base text-muted-foreground font-light">
-                  Discover designs inspired by different regions and cultural influences.
-                </p>
-              </div>
-              {loading ? (
-                <div className="flex justify-center py-16">
-                  <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#e99816] border-t-transparent" />
-                </div>
-              ) : (
-                <div className="flex justify-center">
-                  <FluidCardStack
-                    cards={locationCards}
-                    onCardClick={card => {
-                      const slug = (card as any).slug || card.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")
-                      router.push(`${basePath}/location/${slug}`)
-                    }}
-                  />
-                </div>
-              )}
+        <section id="by-location" className="bg-white py-16 md:py-24">
+          <div className="mx-auto max-w-7xl px-6 md:px-10">
+            <div className="mb-10 text-center md:mb-16">
+              <h2 className="mb-4 text-3xl font-light text-foreground md:text-4xl">By Location</h2>
+              <p className="mx-auto max-w-2xl text-base font-light text-muted-foreground">
+                Discover designs inspired by different regions and cultural influences.
+              </p>
             </div>
-          </section>
-        )}
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {locationCards.map((card, index) => (
+                <Link
+                  key={card.slug}
+                  href={`${basePath}/location/${card.slug}`}
+                  className={`group relative overflow-hidden ${index === 1 ? "sm:col-span-2 aspect-[16/10]" : "aspect-[4/5]"}`}
+                >
+                  <img src={locationImages[index]} alt={card.title} className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
+                  <div className="absolute bottom-0 left-0 p-5 text-white">
+                    <h3 className="text-xl font-light">{card.title}</h3>
+                    <p className="mt-2 max-w-xs text-sm text-white/80">{card.detail}</p>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
       </main>
       <FooterSection />
     </div>

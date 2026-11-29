@@ -1,30 +1,31 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { useRouter } from "next/navigation"
 import { RoomCard } from "@/components/rooms/room-card"
 
 const roomCategories = [
   { id: "all", label: "All" },
-  { id: "living", label: "Living Areas" },
-  { id: "bedroom", label: "Bedrooms" },
-  { id: "kitchen", label: "Kitchen & Dining" },
-  { id: "bathroom", label: "Bathrooms" },
-  { id: "office", label: "Workspaces" },
-  { id: "commercial", label: "Commercial" },
+  { id: "home", label: "Home" },
+  { id: "business", label: "Business" },
+  { id: "utility", label: "Utility" },
 ]
 
 interface RoomsClientProps {
-  rooms: Array<{
+  rooms: readonly {
     id: string
     title: string
     description: string
     image: string
-  }>
+    filter?: string
+    tags?: readonly string[]
+    height?: "large" | "wide" | "tall" | "medium" | "small"
+  }[]
 }
 
 export default function RoomsClient({ rooms }: RoomsClientProps) {
   const router = useRouter()
+  const gridRef = useRef<HTMLDivElement>(null)
   const [activeCategory, setActiveCategory] = useState("all")
 
   const handleLearnMore = (room: any) => {
@@ -52,15 +53,111 @@ export default function RoomsClient({ rooms }: RoomsClientProps) {
 
   const filteredRooms = activeCategory === "all"
     ? rooms
-    : rooms.filter((room) => {
-        if (activeCategory === "living") return room.id === "living-room" || room.id === "dining-room" || room.id === "family-room"
-        if (activeCategory === "bedroom") return room.id === "bedroom" || room.id === "master-suite"
-        if (activeCategory === "kitchen") return room.id === "kitchen" || room.id === "dining-room"
-        if (activeCategory === "bathroom") return room.id === "bathroom" || room.id === "laundry-room"
-        if (activeCategory === "office") return room.id === "home-office" || room.id === "office-space"
-        if (activeCategory === "commercial") return room.id === "cafe" || room.id === "restaurant"
-        return true
+    : rooms.filter((room) => room.filter === activeCategory)
+
+  useEffect(() => {
+    const grid = gridRef.current
+    if (!grid) return
+
+    const cards = Array.from(grid.children).filter(
+      (card): card is HTMLElement => card instanceof HTMLElement,
+    )
+
+    const updateMasonry = () => {
+      cards.forEach((card) => {
+        card.style.gridColumn = ""
+        card.style.gridRow = ""
       })
+
+      const styles = getComputedStyle(grid)
+      const rowHeight = parseFloat(styles.gridAutoRows)
+      const rowGap = parseFloat(styles.rowGap)
+      const rowStep = rowHeight + rowGap
+      const columnCount = styles.gridTemplateColumns
+        .split(/\s+/)
+        .filter((width) => parseFloat(width) > 16).length
+      const measurements = cards.map((card) => ({
+        card,
+        height: card.getBoundingClientRect().height,
+        gridColumnSpan: card.classList.contains("col-span-2") ? 2 : 1,
+        columnSpan: Math.min(card.classList.contains("col-span-2") ? 2 : 1, columnCount),
+      }))
+      const items = measurements.map((item) => ({
+        ...item,
+        rowSpan: Math.ceil((item.height + rowGap) / rowStep),
+      }))
+      const columnEnds = Array<number>(columnCount).fill(0)
+      const placementLookahead = 3
+
+      const findColumnStart = (
+        itemIndex: number,
+        ends: number[],
+        depth: number,
+      ): { start: number; gap: number; height: number; spread: number } => {
+        if (depth === 0 || itemIndex === items.length) {
+          const height = Math.max(...ends)
+          return { start: -1, gap: 0, height, spread: height - Math.min(...ends) }
+        }
+
+        const item = items[itemIndex]
+        let best: { start: number; gap: number; height: number; spread: number } | undefined
+        if (columnCount < item.columnSpan) {
+          throw new Error("Rooms masonry grid has fewer columns than a room card span.")
+        }
+
+        for (let start = 0; start <= columnCount - item.columnSpan; start += 1) {
+          const row = Math.max(...ends.slice(start, start + item.columnSpan))
+          const nextEnds = ends.slice()
+          for (let column = start; column < start + item.columnSpan; column += 1) {
+            nextEnds[column] = row + item.rowSpan
+          }
+
+          const future = findColumnStart(itemIndex + 1, nextEnds, depth - 1)
+          const gap = future.gap + ends
+            .slice(start, start + item.columnSpan)
+            .reduce((total, end) => total + row - end, 0)
+          const candidate = {
+            start,
+            gap,
+            height: future.height,
+            spread: future.spread,
+          }
+
+          if (
+            !best ||
+            candidate.gap < best.gap ||
+            (candidate.gap === best.gap && candidate.height < best.height) ||
+            (candidate.gap === best.gap && candidate.height === best.height && candidate.spread < best.spread)
+          ) {
+            best = candidate
+          }
+        }
+
+        if (!best) {
+          throw new Error("Unable to place a room card in the masonry grid.")
+        }
+        return best
+      }
+
+      items.forEach((item, index) => {
+        const columnStart = findColumnStart(index, columnEnds, placementLookahead).start
+        const rowStart = Math.max(...columnEnds.slice(columnStart, columnStart + item.columnSpan))
+
+        item.card.style.gridColumn = `${columnStart + 1} / span ${item.gridColumnSpan}`
+        item.card.style.gridRow = `${rowStart + 1} / span ${item.rowSpan}`
+        for (let column = columnStart; column < columnStart + item.columnSpan; column += 1) {
+          columnEnds[column] = rowStart + item.rowSpan
+        }
+      })
+    }
+
+    updateMasonry()
+    const observer = new ResizeObserver(updateMasonry)
+    observer.observe(grid)
+    cards.forEach((card) => observer.observe(card))
+
+    return () => observer.disconnect()
+  }, [filteredRooms])
 
   return (
     <>
@@ -86,17 +183,9 @@ export default function RoomsClient({ rooms }: RoomsClientProps) {
         ))}
       </div>
 
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 items-start">
+      <div ref={gridRef} className="grid grid-cols-1 items-start auto-rows-[1px] gap-x-4 gap-y-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 grid-flow-row-dense">
         {filteredRooms.map((room, index) => {
-          // Create varied sizes for abstract mosaic layout
-          const sizes: Array<'small' | 'medium' | 'large' | 'wide' | 'tall'> = [
-            'large', 'medium', 'tall',
-            'medium', 'wide', 'small',
-            'tall', 'medium', 'large',
-            'small', 'medium', 'wide',
-            'tall', 'medium', 'large'
-          ]
-          const size = sizes[index % sizes.length]
+          const size = room.height || (['large', 'medium', 'tall', 'wide', 'small'][index % 5] as 'large' | 'medium' | 'tall' | 'wide' | 'small')
           
           return (
             <RoomCard

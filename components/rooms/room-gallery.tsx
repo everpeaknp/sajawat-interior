@@ -3,7 +3,7 @@
 import Link from "next/link"
 import { FooterSection } from "@/components/sections/footer-section"
 import { ArrowLeft, Heart, Share2, ZoomIn } from "lucide-react"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 
 type GalleryImage = {
   image: string
@@ -69,6 +69,21 @@ export function RoomGallery({
 }: RoomGalleryProps) {
   const [selectedImage, setSelectedImage] = useState<GalleryImage | null>(null)
   const [activeFilter, setActiveFilter] = useState("all")
+  const baseRoomHref = backHref.split("#")[0]
+  const relatedStyles = [
+    { title: "Nepali Traditional", slug: "nepali-traditional" },
+    { title: "Himalayan Minimalist", slug: "himalayan-minimalist" },
+    { title: "Newari Heritage", slug: "newari-heritage" },
+  ]
+
+  useEffect(() => {
+    if (!selectedImage) return
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setSelectedImage(null)
+    }
+    document.addEventListener("keydown", handleKeyDown)
+    return () => document.removeEventListener("keydown", handleKeyDown)
+  }, [selectedImage])
 
   const categories = ["all", ...new Set(gallery.map(i => i.category).filter(Boolean))]
 
@@ -231,8 +246,25 @@ export function RoomGallery({
                 className="inline-flex items-center gap-3 bg-stone-900 px-6 py-3 text-sm text-white
                   transition hover:bg-stone-700"
               >
-                Talk to our designers <span aria-hidden="true">→</span>
+                Book Consultation <span aria-hidden="true">→</span>
               </Link>
+            </div>
+
+            <div className="mt-8 border-t border-stone-200 pt-8">
+              <p className="mb-4 text-xs font-medium uppercase tracking-[0.24em] text-stone-500">
+                Related interior styles
+              </p>
+              <div className="flex flex-wrap gap-3">
+                {relatedStyles.map((style) => (
+                  <Link
+                    key={style.slug}
+                    href={`${baseRoomHref}/style/${style.slug}`}
+                    className="border border-stone-300 px-4 py-2 text-sm text-stone-700 transition hover:border-stone-900 hover:text-stone-900"
+                  >
+                    {style.title}
+                  </Link>
+                ))}
+              </div>
             </div>
           </div>
         </section>

@@ -4,7 +4,7 @@ export default async function TestAPIPage() {
   console.log('Testing API connection...')
   
   // Test design gallery
-  const designGallery = await getDesignGalleryBySlug('nepali-traditional')
+  const designGallery = await getDesignGalleryBySlug('nepali-traditional', 'style')
   console.log('Design gallery result:', designGallery)
   
   // Test room gallery

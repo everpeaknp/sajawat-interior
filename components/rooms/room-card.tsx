@@ -10,6 +10,7 @@ interface RoomCardProps {
     title: string
     description: string
     image: string
+    tags?: readonly string[]
   }
   index: number
   onLearnMore: (room: any) => void
@@ -107,6 +108,15 @@ export function RoomCard({ room, index, onLearnMore, size = 'medium' }: RoomCard
         <h3 className="text-base font-semibold text-white drop-shadow">
           {room.title}
         </h3>
+        {room.tags && room.tags.length > 0 && (
+          <div className="mt-1 flex flex-wrap gap-1.5">
+            {room.tags.slice(0, 3).map((tag) => (
+              <span key={tag} className="border border-white/50 bg-black/20 px-2 py-0.5 text-[10px] text-white backdrop-blur-sm">
+                {tag}
+              </span>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   )
