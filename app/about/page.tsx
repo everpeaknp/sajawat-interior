@@ -1,10 +1,11 @@
+
 "use client"
 
 import { useEffect, useState } from "react"
 import Link from "next/link"
 import { FooterSection } from "@/components/sections/footer-section"
-import { Sparkles, Target, Leaf, Check } from "lucide-react"
-import TeamMemberCard from "@/components/ui/team-member-card"
+import { Sparkles, Target, Leaf, ArrowRight, Check } from "lucide-react"
+import { motion } from "motion/react"
 
 const API = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api"
 
@@ -30,7 +31,9 @@ export default function AboutPage() {
   useEffect(() => {
     fetch(`${API}/`)
       .then(r => r.ok ? r.json() : null)
-      .then(data => { if (data) setHome({ ...DEFAULTS, ...data }) })
+      .then(data => {
+        if (data) setHome({ ...DEFAULTS, ...data })
+      })
       .catch(() => {})
   }, [])
 
@@ -41,137 +44,555 @@ export default function AboutPage() {
     { number: `${home.happy_clients}+`, label: "Happy Clients" },
   ]
 
+  const values = [
+    {
+      number: "01",
+      title: "Innovation",
+      description:
+        "Fresh ideas and creative design solutions that bring a unique perspective to every space.",
+      icon: Sparkles,
+    },
+    {
+      number: "02",
+      title: "Quality",
+      description:
+        "A commitment to thoughtful craftsmanship, lasting materials and attention to every detail.",
+      icon: Target,
+    },
+    {
+      number: "03",
+      title: "Sustainability",
+      description:
+        "Making considered choices through responsible materials and environmentally conscious design.",
+      icon: Leaf,
+    },
+  ]
+
+  const team = [
+    {
+      name: "Aaryan Sharma",
+      role: "Lead Designer",
+      image:
+        "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=687&auto=format&fit=crop",
+      description:
+        "Creating thoughtful spaces with over 10 years of design experience.",
+    },
+    {
+      name: "Shreeyukti Koirala",
+      role: "Architectural Specialist",
+      image:
+        "https://images.unsplash.com/photo-1781888681811-332968760c2a?q=80&w=687&auto=format&fit=crop",
+      description:
+        "Bringing nature and sustainable design into everyday living.",
+    },
+    {
+      name: "Kushagra Bhattaa",
+      role: "Design Director",
+      image:
+        "https://images.unsplash.com/photo-1770510067230-1059f0776b3a?q=80&w=772&auto=format&fit=crop",
+      description:
+        "Turning creative concepts into distinctive contemporary spaces.",
+    },
+    {
+      name: "Lojina Gurung",
+      role: "Interior Consultant",
+      image:
+        "https://images.unsplash.com/photo-1618491609764-0dc04604a02a?q=80&w=715&auto=format&fit=crop",
+      description:
+        "Designing warm and inviting spaces inspired by individual personalities.",
+    },
+  ]
+
   return (
     <div className="flex min-h-screen flex-col">
-      <main className="flex-grow">
-        {/* Hero */}
-        <section className="py-32 bg-gradient-to-br from-gray-50 via-white to-gray-100">
-          <div className="mx-auto max-w-7xl px-6 md:px-10 text-center">
-            <h1 className="mb-6 text-5xl font-light text-foreground md:text-6xl">About Sajawat Interiors</h1>
-            <p className="mx-auto max-w-2xl text-lg text-muted-foreground font-light">
-              Transforming spaces into extraordinary experiences through innovative interior design solutions.
+      <main className="flex-grow"> 
+      {/* Hero */}
+      <motion.section
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.7 }}
+        className="bg-[#FFF7E6]"
+      >
+        <div className="mx-auto grid min-h-[580px] max-w-[1500px] grid-cols-1 md:grid-cols-2">
+
+          <motion.div
+            initial={{ opacity: 0, x: -25 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.7, delay: 0.2 }}
+            className="flex flex-col justify-center px-8 py-20 md:px-14 lg:px-20"
+          >
+            <p className="mb-6 flex items-center gap-3 text-xs font-medium uppercase tracking-[0.3em] text-[#A66C17]">
+              <span className="h-px w-9 bg-[#F5A623]" />
+              The People Behind the Spaces
+            </p>
+
+            <h1
+              className="mb-7 text-5xl leading-[1.1] text-[#38362F] md:text-6xl lg:text-7xl"
+              style={{ fontFamily: "var(--font-display)" }}
+            >
+              Designing
+              <br />
+              Spaces. <span className="text-[#D99520]">Creating</span>
+              <br />
+              Stories.
+            </h1>
+
+            <p className="mb-9 max-w-md text-base leading-8 text-[#716D63]">
+              At Sajawat Interiors, we believe great design goes beyond
+              appearance. It is about creating meaningful spaces that
+              reflect your personality, inspire everyday living and
+              feel truly yours.
+            </p>
+
+            <Link
+              href="/contact"
+              className="group inline-flex w-fit items-center gap-4 bg-[#F5A623] px-7 py-4 text-xs font-semibold uppercase tracking-widest text-[#38362F] transition-colors hover:bg-[#38362F] hover:text-white"
+            >
+              Get to Know Us
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </Link>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, scale: 1.03 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1 }}
+            className="relative min-h-[400px] overflow-hidden md:min-h-full"
+          >
+            <img
+              src="/images/luxury-living-room.png"
+              alt="Elegant interior designed by Sajawat Interiors"
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+
+            <div className="absolute inset-0 bg-black/5" />
+
+            <div className="absolute bottom-8 left-8 border-l-2 border-[#F5A623] pl-5 text-white">
+              <p className="text-xs uppercase tracking-[0.25em]">
+                Sajawat Interiors
+              </p>
+              <p
+                className="mt-2 text-2xl"
+                style={{ fontFamily: "var(--font-display)" }}
+              >
+                Spaces with meaning.
+              </p>
+            </div>
+          </motion.div>
+
+        </div>
+      </motion.section>
+
+      {/* Our Story */}
+      <section className="bg-[#FFF7E6] px-6 py-24 md:px-12 md:py-28">
+        <div className="mx-auto max-w-7xl">
+          <div className="grid items-center gap-16 md:grid-cols-2">
+
+            <motion.div
+              initial={{ opacity: 0, x: -25 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="relative"
+            >
+              <div className="absolute -bottom-4 -right-4 h-full w-full border border-[#F5A623]/70" />
+
+              <div className="relative aspect-[5/4] overflow-hidden">
+                <img
+                  src="/images/luxury-living-room.png"
+                  alt="Beautifully designed living space"
+                  className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
+                />
+              </div>
+
+              <div className="absolute -bottom-7 left-6 bg-[#F5A623] px-7 py-5 text-[#38362F]">
+                <p
+                  className="text-2xl"
+                  style={{ fontFamily: "var(--font-display)" }}
+                >
+                  Thoughtfully
+                </p>
+                <p className="mt-1 text-[10px] font-medium uppercase tracking-[0.2em]">
+                  Designed for living
+                </p>
+              </div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, x: 25 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="md:pl-5"
+            >
+              <p className="mb-5 flex items-center gap-3 text-xs font-medium uppercase tracking-[0.3em] text-[#A66C17]">
+                <span className="h-px w-8 bg-[#F5A623]" />
+                A Little About Us
+              </p>
+
+              <h2
+                className="mb-8 text-4xl leading-tight text-[#38362F] md:text-5xl"
+                style={{ fontFamily: "var(--font-display)" }}
+              >
+                Every space has a story.
+                <span className="text-[#D99520]"> Here's ours.</span>
+              </h2>
+
+              <p className="mb-5 text-sm leading-8 text-[#716D63]">
+                Founded with a passion for creating beautiful, functional spaces,
+                Sajawat Interiors has grown from a small design studio to a leading
+                interior design company in Nepal. Our journey began with a simple
+                belief: that every space has the potential to inspire and transform lives.
+              </p>
+
+              <p className="text-sm leading-8 text-[#716D63]">
+                Today, we continue to push the boundaries of interior design,
+                blending traditional Nepali aesthetics with modern contemporary
+                elements to create spaces that are both timeless and innovative.
+              </p>
+
+              <div className="mt-9 border-t border-[#D8D1C4] pt-7">
+                <p
+                  className="text-xl text-[#A66C17]"
+                  style={{ fontFamily: "var(--font-display)" }}
+                >
+                  "Good design isn't just seen. It's experienced."
+                </p>
+              </div>
+            </motion.div>
+
+          </div>
+        </div>
+      </section>
+
+        {/* Mission & Values */}
+        <section className="bg-[#FFF7E6] px-6 py-24 md:px-12 md:py-28">
+          <div className="mx-auto max-w-7xl">
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+              className="mx-auto mb-16 max-w-3xl text-center"
+            >
+              <p className="mb-5 text-xs font-medium uppercase tracking-[0.3em] text-[#A66C17]">
+                What Drives Us
+              </p>
+
+              <h2
+                className="mb-6 text-4xl leading-tight text-[#38362F] md:text-5xl"
+                style={{ fontFamily: "var(--font-display)" }}
+              >
+                Design with purpose.
+                <span className="text-[#D99520]"> Create with passion.</span>
+              </h2>
+
+              <p className="text-sm leading-8 text-[#716D63] md:text-base">
+                To transform every space we touch into a reflection of our clients'
+                dreams, while creating environments that inspire, connect and endure.
+              </p>
+            </motion.div>
+
+            <div className="grid gap-5 md:grid-cols-3">
+              {values.map((value, index) => (
+                <motion.div
+                  key={value.number}
+                  initial={{ opacity: 0, y: 25 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: index * 0.1 }}
+                  className="group relative overflow-hidden border border-[#DDD5C7] bg-[#F8F6F0] p-8 transition-all duration-300 hover:-translate-y-2 hover:border-[#F5A623] hover:shadow-xl md:p-10"
+                >
+                  <div className="mb-12 flex items-start justify-between">
+                    <span className="text-sm font-medium uppercase tracking-[0.2em] text-[#A66C17]">
+                      OUR VALUES
+                    </span>
+
+                    <span
+                      className="text-5xl leading-none text-[#F5A623]/70 transition-colors duration-300 group-hover:text-[#D99520]"
+                      style={{ fontFamily: "var(--font-display)" }}
+                    >
+                      {value.number}
+                    </span>
+                  </div>
+
+                  <h3
+                    className="mb-4 text-2xl text-[#38362F]"
+                    style={{ fontFamily: "var(--font-display)" }}
+                  >
+                    {value.title}
+                  </h3>
+
+                  <p className="text-sm leading-7 text-[#716D63]">
+                    {value.description}
+                  </p>
+
+                  <div className="mt-9 h-[3px] w-12 bg-[#F5A623] transition-all duration-500 group-hover:w-full" />
+                </motion.div>
+              ))}
+            </div>
+
+          </div>
+        </section>
+
+      {/* Team */}
+      <section className="bg-[#FFF7E6] px-6 py-24 md:px-12 md:py-28">
+        <div className="mx-auto max-w-7xl">
+
+          <div className="mb-16 text-center">
+            <p className="mb-5 flex items-center justify-center gap-3 text-xs font-medium uppercase tracking-[0.3em] text-[#A66C17]">
+              <span className="h-px w-8 bg-[#F5A623]" />
+              The Creative Minds
+              <span className="h-px w-8 bg-[#F5A623]" />
+            </p>
+
+            <h2
+              className="mb-5 text-4xl text-[#38362F] md:text-6xl"
+              style={{ fontFamily: "var(--font-display)" }}
+            >
+              Meet Our <span className="text-[#D99520]">Team.</span>
+            </h2>
+
+            <p className="mx-auto max-w-lg text-sm leading-7 text-[#716D63]">
+              Behind every thoughtfully designed space is a team of passionate
+              people who bring ideas to life.
             </p>
           </div>
-        </section>
 
-        {/* Story */}
-        <section className="py-24 bg-white">
-          <div className="mx-auto max-w-7xl px-6 md:px-10">
-            <div className="grid md:grid-cols-2 gap-16 items-center">
-              <div>
-                <h2 className="mb-6 text-3xl font-light text-foreground md:text-4xl">Our Story</h2>
-                <p className="mb-4 text-base text-muted-foreground leading-relaxed font-light">
-                  Founded with a passion for creating beautiful, functional spaces, Sajawat Interiors has grown from a small design studio to a leading interior design company in Nepal. Our journey began with a simple belief: that every space has the potential to inspire and transform lives.
-                </p>
-                <p className="text-base text-muted-foreground leading-relaxed font-light">
-                  Today, we continue to push the boundaries of interior design, blending traditional Nepali aesthetics with modern contemporary elements to create spaces that are both timeless and innovative.
-                </p>
-              </div>
-              <div className="relative aspect-[4/3] bg-gray-100 overflow-hidden">
-                <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: 'url("/images/luxury-living-room.png")' }} />
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Mission */}
-        <section className="py-24 bg-gray-50">
-          <div className="mx-auto max-w-7xl px-6 md:px-10">
-            <div className="mb-16 text-center">
-              <h2 className="mb-4 text-3xl font-light text-foreground md:text-4xl">Our Mission</h2>
-              <p className="mx-auto max-w-2xl text-base text-muted-foreground font-light">
-                To transform every space we touch into a reflection of our clients' dreams.
-              </p>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {[
-                { title: "Innovation", desc: "Constantly pushing boundaries with creative design solutions", icon: <Sparkles className="h-8 w-8 text-[#e99816]" /> },
-                { title: "Quality", desc: "Uncompromising commitment to excellence in every detail", icon: <Target className="h-8 w-8 text-[#e99816]" /> },
-                { title: "Sustainability", desc: "Eco-friendly practices and materials for a better future", icon: <Leaf className="h-8 w-8 text-[#e99816]" /> },
-              ].map((v, i) => (
-                <div key={i} className="border border-gray-200 bg-white p-8 text-center">
-                  <div className="mb-4 flex justify-center">{v.icon}</div>
-                  <h3 className="mb-3 text-xl font-medium text-foreground">{v.title}</h3>
-                  <p className="text-sm text-muted-foreground font-light">{v.desc}</p>
+          <div className="grid items-stretch gap-7 sm:grid-cols-2 lg:grid-cols-4">
+            {team.map((member, index) => (
+              <motion.div
+                key={member.name}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+                className="group flex min-h-[430px] flex-col items-center rounded-[150px] border border-[#DDD5C7] bg-[#FFF7E6] px-6 pb-9 pt-9 text-center transition-all duration-300 hover:-translate-y-2 hover:border-[#F5A623] hover:bg-[#F5F2EA] hover:shadow-xl"
+              >
+                <div className="mb-7 h-32 w-32 shrink-0 overflow-hidden rounded-full border-[6px] border-[#F8F6F0] bg-[#DDD5C7] shadow-sm transition-transform duration-500 group-hover:scale-105">
+                  <img
+                  src={member.image}
+                  alt={member.name}
+                  className={`h-full w-full object-cover ${
+                    index === 0 || index === 1
+                      ? "object-[center_20%]"
+                      : "object-center"
+                  }`}
+                />
                 </div>
-              ))}
-            </div>
-          </div>
-        </section>
 
-        {/* Team */}
-        <section className="py-24 bg-white">
-          <div className="mx-auto max-w-7xl px-6 md:px-10">
-            <div className="mb-16 text-center">
-              <h2 className="mb-4 text-3xl font-light text-foreground md:text-4xl">Our Team</h2>
-              <p className="mx-auto max-w-2xl text-base text-muted-foreground font-light">
-                Meet the talented individuals who bring our design visions to life.
-              </p>
-            </div>
-            <div className="flex flex-col">
-              <TeamMemberCard position="left" jobPosition="Lead Designer" firstName="Aarav" lastName="Sharma" imageUrl="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=600&auto=format&fit=crop" description="Aarav is a visionary designer with over 10 years of experience creating stunning residential and commercial spaces." />
-              <TeamMemberCard position="right" jobPosition="Architectural Specialist" firstName="Priya" lastName="Gurung" imageUrl="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=600&auto=format&fit=crop" description="Priya brings expertise in sustainable and biophilic design, ensuring every space feels natural and breathable." />
-              <TeamMemberCard position="left" jobPosition="Design Director" firstName="Siddharth" lastName="Thapa" imageUrl="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=600&auto=format&fit=crop" description="An expert in contemporary fusion, Siddharth transforms ordinary rooms into luxurious, cutting-edge environments." />
-              <TeamMemberCard position="right" jobPosition="Interior Consultant" firstName="Anita" lastName="Rai" imageUrl="https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=600&auto=format&fit=crop" description="Anita specialises in creating warm, inviting spaces that reflect her clients' personalities." />
-            </div>
-          </div>
-        </section>
-
-        {/* Stats */}
-        <section className="py-24 bg-gray-50">
-          <div className="mx-auto max-w-7xl px-6 md:px-10">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-              {stats.map((s, i) => (
-                <div key={i}>
-                  <div className="text-4xl font-bold text-[#e99816] mb-2">{s.number}</div>
-                  <div className="text-sm text-muted-foreground font-light">{s.label}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Approach */}
-        <section className="py-24 bg-white">
-          <div className="mx-auto max-w-7xl px-6 md:px-10">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-              <div>
-                <h3 className="mb-4 text-2xl font-light text-foreground">Our Philosophy</h3>
-                <p className="mb-6 text-base text-muted-foreground leading-relaxed font-light">
-                  At Sajawat Interiors, great design should be both beautiful and functional. We combine aesthetic excellence with practical solutions, ensuring every space not only looks stunning but enhances the quality of life for those who inhabit it.
+                <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#A66C17]">
+                  {member.role}
                 </p>
-              </div>
-              <div>
-                <h3 className="mb-4 text-2xl font-light text-foreground">Our Approach</h3>
-                <ul className="space-y-4">
-                  {[
-                    "Client-Centric Design Process",
-                    "Collaborative Approach with Open Communication",
-                    "Attention to Detail in Every Project",
-                    "Sustainable and Eco-Friendly Practices",
-                    "Blend of Traditional and Modern Aesthetics",
-                  ].map((item, i) => (
-                    <li key={i} className="flex items-start gap-3 text-base text-muted-foreground font-light">
-                      <Check className="h-5 w-5 text-[#e99816] flex-shrink-0 mt-0.5" /> {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </div>
-        </section>
 
-        {/* CTA */}
-        <section className="py-24 bg-[#e99816]">
-          <div className="mx-auto max-w-4xl px-6 text-center">
-            <h2 className="mb-6 text-3xl font-light text-white md:text-4xl">Ready to Transform Your Space?</h2>
-            <p className="mb-8 text-lg text-white/90 font-light">Let's discuss your project and create something beautiful together.</p>
-            <Link href="/contact" className="inline-block bg-white px-8 py-4 text-sm font-medium text-[#e99816] transition-colors hover:bg-gray-100">
-              Get Started Today
-            </Link>
+                <h3
+                  className="mb-4 text-xl leading-snug text-[#38362F]"
+                  style={{ fontFamily: "var(--font-display)" }}
+                >
+                  {member.name}
+                </h3>
+
+                <div className="mb-4 h-[3px] w-10 bg-[#F5A623] transition-all duration-300 group-hover:w-16" />
+
+                <p className="text-xs leading-6 text-[#716D63]">
+                  {member.description}
+                </p>
+              </motion.div>
+            ))}
           </div>
-        </section>
+
+        </div>
+      </section>
+              
+      {/* Stats */}
+      <section className="relative overflow-hidden bg-[#F5A623] py-24 md:py-28">
+        <div className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full border border-[#38362F]/15" />
+        <div className="pointer-events-none absolute -right-10 -top-14 h-52 w-52 rounded-full border border-[#38362F]/15" />
+
+        <div className="relative mx-auto max-w-7xl px-6 md:px-10">
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="mb-16 text-center"
+          >
+            <p className="mb-5 text-xs font-medium uppercase tracking-[0.3em] text-[#38362F]">
+              Our Achievements
+            </p>
+
+            <h2
+              className="text-3xl text-[#38362F] md:text-5xl"
+              style={{ fontFamily: "var(--font-display)" }}
+            >
+              Numbers That Tell Our Story
+            </h2>
+
+            <div className="mx-auto mt-6 h-[3px] w-14 bg-[#38362F]" />
+          </motion.div>
+
+          <div className="grid grid-cols-2 gap-y-12 md:grid-cols-4 md:gap-0">
+            {stats.map((stat, index) => (
+              <motion.div
+                key={stat.label}
+                initial={{ opacity: 0, y: 25 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: index * 0.12 }}
+                className={`group flex flex-col items-center px-4 text-center ${
+                  index !== 0 && index !== 2
+                    ? "md:border-l md:border-[#38362F]/25"
+                    : ""
+                }`}
+              >
+                <div
+                  className="mb-4 text-5xl text-[#38362F] transition-transform duration-300 group-hover:-translate-y-2 md:text-6xl"
+                  style={{ fontFamily: "var(--font-display)" }}
+                >
+                  {stat.number}
+                </div>
+
+                <div className="mb-5 h-[2px] w-9 bg-[#38362F]/70 transition-all duration-300 group-hover:w-16" />
+
+                <p className="text-[10px] font-medium uppercase tracking-[0.18em] text-[#38362F]/80 md:text-xs">
+                  {stat.label}
+                </p>
+              </motion.div>
+            ))}
+          </div>
+
+        </div>
+      </section>
+        
+      {/* Our Approach */}
+      <section className="bg-[#FFF7E6] px-6 py-24 md:px-12 md:py-28">
+        <div className="mx-auto max-w-7xl">
+          <div className="grid gap-14 md:grid-cols-2 md:gap-20">
+
+            <motion.div
+              initial={{ opacity: 0, x: -25 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+            >
+              <p className="mb-5 flex items-center gap-3 text-xs font-medium uppercase tracking-[0.3em] text-[#A66C17]">
+                <span className="h-px w-8 bg-[#F5A623]" />
+                What We Believe
+              </p>
+
+              <h2
+                className="mb-7 text-4xl leading-tight text-[#38362F] md:text-5xl"
+                style={{ fontFamily: "var(--font-display)" }}
+              >
+                Thoughtful spaces.
+                <br />
+                <span className="text-[#D99520]">
+                  Meaningful living.
+                </span>
+              </h2>
+
+              <p className="mb-8 text-sm leading-8 text-[#716D63] md:text-base">
+                At Sajawat Interiors, great design should be both beautiful and
+                functional. We combine aesthetic excellence with practical
+                solutions, ensuring every space not only looks stunning but
+                enhances the quality of life for those who inhabit it.
+              </p>
+
+              <div className="flex items-center gap-4 border-t border-[#E3D8C5] pt-6">
+                <div className="h-[3px] w-12 bg-[#F5A623]" />
+                <span className="text-xs font-medium uppercase tracking-[0.2em] text-[#8A806E]">
+                  Designed with intention
+                </span>
+              </div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, x: 25 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="border border-[#E3D8C5] bg-[#FFFBF1] p-8 shadow-sm md:p-10"
+            >
+              <p className="mb-4 text-xs font-medium uppercase tracking-[0.25em] text-[#A66C17]">
+                How We Work
+              </p>
+
+              <h3
+                className="mb-8 text-3xl text-[#38362F]"
+                style={{ fontFamily: "var(--font-display)" }}
+              >
+                Our Approach
+              </h3>
+
+              <ul className="space-y-6">
+                {[
+                  "Client-Centric Design Process",
+                  "Collaborative Approach with Open Communication",
+                  "Attention to Detail in Every Project",
+                  "Sustainable and Eco-Friendly Practices",
+                  "Blend of Traditional and Modern Aesthetics",
+                ].map((item, index) => (
+                  <li key={index} className="group flex items-start gap-4">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center bg-[#F5A623]/20 text-xs font-semibold text-[#A66C17] transition-colors duration-300 group-hover:bg-[#F5A623] group-hover:text-[#38362F]">
+                      0{index + 1}
+                    </span>
+
+                    <span className="pt-1 text-sm leading-6 text-[#716D63] transition-colors group-hover:text-[#38362F]">
+                      {item}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
+
+          </div>
+        </div>
+      </section>
+        
+      {/* CTA */}
+      <section className="relative overflow-hidden bg-[#F5A623] px-6 py-24 md:py-28">
+        <div className="pointer-events-none absolute -right-24 -top-32 h-80 w-80 rounded-full border border-[#38362F]/15" />
+        <div className="pointer-events-none absolute -right-12 -top-20 h-56 w-56 rounded-full border border-[#38362F]/15" />
+
+        <motion.div
+          initial={{ opacity: 0, y: 25 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
+          className="relative mx-auto max-w-4xl text-center"
+        >
+          <p className="mb-5 text-xs font-medium uppercase tracking-[0.3em] text-[#38362F]">
+            Let's Create Something Beautiful
+          </p>
+
+          <h2
+            className="mb-6 text-4xl font-normal leading-tight text-[#38362F] md:text-5xl"
+            style={{ fontFamily: "var(--font-display)" }}
+          >
+            Ready to Transform
+            <br />
+            Your Space?
+          </h2>
+
+          <p className="mx-auto mb-10 max-w-xl text-sm leading-8 text-[#38362F]/80 md:text-base">
+            Let's discuss your ideas, understand your vision, and create a space
+            that feels uniquely yours.
+          </p>
+
+          <Link
+            href="/contact"
+            className="group inline-flex items-center gap-4 bg-[#38362F] px-8 py-4 text-xs font-semibold uppercase tracking-widest text-white transition-all duration-300 hover:bg-[#FFFBF1] hover:text-[#38362F]"
+          >
+            Start Your Project
+            <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+          </Link>
+        </motion.div>
+      </section>
+
       </main>
+
       <FooterSection />
     </div>
   )

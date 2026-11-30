@@ -31,6 +31,7 @@ const Pin = ({ className }: { className?: string }) => (
   </svg>
 );
 
+
 const Card = ({
   number,
   title,
@@ -40,51 +41,76 @@ const Card = ({
   rotate,
   colors: customColors,
 }: CardProps) => {
-  const defaultBgColors = {
-    gold: "bg-[#e99816]/10 hover:bg-[#e99816]/20",
-    "gold-dark": "bg-[#d4850d]/10 hover:bg-[#d4850d]/20",
-    "gold-light": "bg-[#f0a928]/10 hover:bg-[#f0a928]/20",
-  };
-  const defaultTextColors = {
-    gold: "text-[#e99816]",
-    "gold-dark": "text-[#d4850d]",
-    "gold-light": "text-[#f0a928]",
-  };
-  const defaultBorderColors = {
-    gold: "border-[#e99816]/30 hover:border-[#e99816]",
-    "gold-dark": "border-[#d4850d]/30 hover:border-[#d4850d]",
-    "gold-light": "border-[#f0a928]/30 hover:border-[#f0a928]",
-  };
+  const palettes = {
+    gold: {
+      bg: "bg-[#E8E9DF] hover:bg-[#E1E4D6]",
+      text: "text-[#65765B]",
+      border: "border-[#C9D0BD] hover:border-[#87977C]",
+    },
+    "gold-dark": {
+      bg: "bg-[#DDDCCF] hover:bg-[#D5D5C5]",
+      text: "text-[#716C58]",
+      border: "border-[#C9C5B4] hover:border-[#A49D83]",
+    },
+    "gold-light": {
+      bg: "bg-[#F2EDE3] hover:bg-[#EDE6D9]",
+      text: "text-[#A18A6B]",
+      border: "border-[#DED3C1] hover:border-[#B8A58C]",
+    },
+  }
 
-  const bgColor = customColors?.bg || defaultBgColors[colorTheme];
-  const textColor = customColors?.text || defaultTextColors[colorTheme];
-  const borderColor = customColors?.border || defaultBorderColors[colorTheme];
+  const palette = palettes[colorTheme]
+  const bgColor = customColors?.bg || palette.bg
+  const textColor = customColors?.text || palette.text
+  const borderColor = customColors?.border || palette.border
 
   return (
-    <div
-      className={`relative w-full md:w-[280px] transition-all duration-500 hover:z-30 hover:scale-110 hover:shadow-2xl ${rotate} ${className}`}
+    <m.div
+      whileHover={{ y: -8, scale: 1.04, rotate: 0 }}
+      whileTap={{ scale: 0.98 }}
+      transition={{ duration: 0.3, ease: "easeOut" }}
+      className={`relative z-10 w-full md:w-[290px] ${rotate || ""} ${className || ""}`}
     >
-      <div className="bg-white dark:bg-neutral-900 p-3 rounded-sm shadow-[0px_4px_12px_0px_rgba(0,0,0,0.08)] dark:shadow-none border border-neutral-200 dark:border-neutral-800 hover:border-[#e99816] dark:hover:border-[#e99816] transition-all duration-500">
-        <Pin className={`w-8 h-8 ${textColor} z-20 mb-6 mx-auto transition-all duration-500 hover:scale-110`} />
+      <div className="rounded-xl border border-[#E2DED4] bg-[#FCFAF6] p-3 shadow-[0_8px_25px_rgba(61,57,45,0.07)] transition-all duration-300 hover:shadow-[0_16px_35px_rgba(61,57,45,0.13)]">
+        
         <div
-          className={`${bgColor} border ${borderColor} rounded-sm p-6 h-full flex flex-col relative overflow-hidden transition-all duration-500`}
+          className={`${bgColor} ${borderColor} relative flex min-h-[245px] flex-col overflow-hidden rounded-lg border p-6 transition-colors duration-300`}
         >
+          <div className="mb-7 flex items-center justify-between">
+            <span className="text-[10px] font-medium uppercase tracking-[0.25em] text-[#817B70]">
+              Design process
+            </span>
+
+            <span className={`${textColor} text-sm font-medium`}>
+              / {number}
+            </span>
+          </div>
+
           <span
-            className={`${textColor} text-5xl font-bold mb-4 transition-all duration-500 hover:scale-110`}
+            className={`${textColor} mb-5 text-6xl font-normal leading-none`}
+            style={{ fontFamily: "var(--font-display)" }}
           >
             {number}
           </span>
-          <h3 className="text-xl font-semibold text-neutral-800 dark:text-neutral-100 leading-none mb-3 transition-all duration-500 hover:translate-x-1">
-            {title}
-          </h3>
-          <p className="text-neutral-600 dark:text-neutral-400 text-sm leading-relaxed transition-all duration-500 hover:text-neutral-800 dark:hover:text-neutral-200">
-            {description}
-          </p>
+
+          <div className="mt-auto">
+            <h3 className="mb-3 text-lg font-medium tracking-tight text-[#38362F]">
+              {title}
+            </h3>
+
+            <p className="text-sm leading-6 text-[#716D63]">
+              {description}
+            </p>
+          </div>
+
+          <div className="pointer-events-none absolute -bottom-10 -right-5 h-28 w-28 rounded-full border border-[#87977C]/20" />
+          <div className="pointer-events-none absolute -bottom-5 -right-0 h-16 w-16 rounded-full border border-[#87977C]/20" />
         </div>
       </div>
-    </div>
-  );
-};
+    </m.div>
+  )
+}
+
 
 export interface Step {
   title: string;
@@ -173,24 +199,16 @@ export default function HowItWorks({
   return (
     <LazyMotion features={domAnimation}>
       <div
-        className={`bg-white dark:bg-black max-md:pt-10 max-md:pb-25 md:py-20 px-8 relative ${className}`}
+        className={`bg-[#F8F6F0] max-md:pt-10 max-md:pb-20 md:py-20 px-8 relative ${className}`}
       >
         <div
-          className="absolute inset-0 pointer-events-none opacity-[0.08] dark:opacity-[0.15]"
-          style={{
-            backgroundImage: "linear-gradient(#000 1px, transparent 1px)",
-            backgroundSize: "100% 32px",
-            marginTop: "4px",
-          }}
-        ></div>
-        <div
-          className="absolute inset-0 pointer-events-none opacity-0 dark:opacity-[0.1]"
-          style={{
-            backgroundImage: "linear-gradient(#fff 1px, transparent 1px)",
-            backgroundSize: "100% 32px",
-            marginTop: "4px",
-          }}
-        ></div>
+        className="absolute inset-0 pointer-events-none opacity-[0.045]"
+        style={{
+          backgroundImage: "linear-gradient(#87977C 1px, transparent 1px)",
+          backgroundSize: "100% 36px",
+          marginTop: "4px",
+        }}
+      ></div>
         <div className="from-background pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r"></div>
         <div className="from-background pointer-events-none absolute inset-y-0 right-0 w-1/2 bg-gradient-to-l"></div>
 
@@ -222,7 +240,7 @@ export default function HowItWorks({
                     <m.path
                       d={pathD}
                       stroke="currentColor"
-                      className="text-[#e99816]/30 dark:text-[#e99816]/50"
+                      className="text-[#87977C]/60"
                       strokeWidth="2"
                       strokeDasharray="8 6"
                       fill="none"
