@@ -2,6 +2,7 @@
 
 import Link from "next/link"
 import { FooterSection } from "@/components/sections/footer-section"
+import { rooms } from "@/lib/rooms-data-custom"
 
 interface RoomSubPageProps {
   roomType: string
@@ -10,7 +11,8 @@ interface RoomSubPageProps {
   basePath: string
 }
 
-export function RoomSubPage({ roomName, description, basePath }: RoomSubPageProps) {
+export function RoomSubPage({ roomType, roomName, description, basePath }: RoomSubPageProps) {
+  const room = rooms.find((item) => item.id === roomType)
   const styleCards = [
     { title: "Nepali Traditional", slug: "nepali-traditional", detail: "Warm materials and handcrafted cultural details." },
     { title: "Himalayan Minimalist", slug: "himalayan-minimalist", detail: "Calm, uncluttered lines with natural textures." },
@@ -45,6 +47,29 @@ export function RoomSubPage({ roomName, description, basePath }: RoomSubPageProp
             <p className="mx-auto max-w-2xl text-lg font-light text-muted-foreground">{description}</p>
           </div>
         </section>
+
+        {room && (
+          <section className="bg-white py-16 md:py-24">
+            <div className="mx-auto max-w-7xl px-6 md:px-10">
+              <div className="mb-10 text-center md:mb-14">
+                <h2 className="mb-4 text-3xl font-light text-foreground md:text-4xl">
+                  {roomName} Gallery
+                </h2>
+              </div>
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                {room.galleryImages.map((image, index) => (
+                  <img
+                    key={image}
+                    src={image}
+                    alt={`${roomName} design ${index + 1}`}
+                    loading="lazy"
+                    className="aspect-[4/3] h-full w-full object-cover"
+                  />
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
 
         <section id="by-style" className="bg-gray-50 py-16 md:py-24">
           <div className="mx-auto max-w-7xl px-6 md:px-10">

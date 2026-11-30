@@ -6,9 +6,9 @@ import { RoomCard } from "@/components/rooms/room-card"
 
 const roomCategories = [
   { id: "all", label: "All" },
-  { id: "home", label: "Home" },
-  { id: "business", label: "Business" },
-  { id: "utility", label: "Utility" },
+  { id: "home", label: "Home Spaces" },
+  { id: "family", label: "Family & Work" },
+  { id: "business", label: "Commercial" },
 ]
 
 interface RoomsClientProps {
@@ -37,6 +37,7 @@ export default function RoomsClient({ rooms }: RoomsClientProps) {
       'bedroom': '/rooms/bedroom',
       'master-suite': '/rooms/master-suite',
       'home-office': '/rooms/home-office',
+      'kids-room': '/rooms/kids-room',
       'kitchen': '/rooms/kitchen',
       'bathroom': '/rooms/bathroom',
       'laundry-room': '/rooms/laundry-room',
@@ -161,43 +162,63 @@ export default function RoomsClient({ rooms }: RoomsClientProps) {
 
   return (
     <>
-      {/* Filter Buttons */}
-      <div className="mb-8 flex flex-wrap justify-center gap-3">
-        {roomCategories.map((category) => (
-          <button
-            key={category.id}
-            onClick={() => setActiveCategory(category.id)}
-            className={`px-6 py-2.5 text-sm font-medium transition-all ${
-              activeCategory === category.id
-                ? "bg-gray-800 text-white"
-                : "bg-gray-200 text-gray-700 hover:bg-gray-300"
-            }`}
-            style={{
-              fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", sans-serif',
-              WebkitFontSmoothing: 'antialiased',
-              MozOsxFontSmoothing: 'grayscale',
-            }}
-          >
-            {category.label}
-          </button>
-        ))}
-      </div>
+      {/* Filters + Room Gallery Layout */}
+      <div className="flex flex-col gap-8 lg:flex-row lg:items-stretch">
 
-      <div ref={gridRef} className="grid grid-cols-1 items-start auto-rows-[1px] gap-x-4 gap-y-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 grid-flow-row-dense">
-        {filteredRooms.map((room, index) => {
-          const size = room.height || (['large', 'medium', 'tall', 'wide', 'small'][index % 5] as 'large' | 'medium' | 'tall' | 'wide' | 'small')
-          
-          return (
-            <RoomCard
-              key={room.id}
-              room={room}
-              index={index}
-              onLearnMore={handleLearnMore}
-              size={size}
-            />
-          )
-        })}
+        {/* Filter Buttons */}
+        <div className="flex flex-wrap gap-3 lg:w-40 lg:shrink-0 lg:flex-col">
+          <div className="lg:sticky lg:top-[calc(50vh-106px)] lg:flex lg:flex-col lg:gap-3">
+            {roomCategories.map((category) => (
+              <button
+                key={category.id}
+                onClick={() => setActiveCategory(category.id)}
+                className={`inline-flex items-center justify-center rounded-lg border px-5 py-3 text-sm font-medium tracking-wide transition-all duration-200 ${
+                  activeCategory === category.id
+                    ? "border-[#ED991F] bg-[#ED991F] text-white shadow-sm"
+                    : "border-gray-200 bg-white text-gray-700 hover:border-[#ED991F] hover:bg-[#FFF5E6] hover:text-[#C47A13]"
+                }`}
+                style={{
+                  fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", sans-serif',
+                  WebkitFontSmoothing: "antialiased",
+                  MozOsxFontSmoothing: "grayscale",
+                }}
+              >
+                {category.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Room Gallery */}
+        <div
+          ref={gridRef}
+          className="grid flex-1 min-w-0 grid-cols-1 items-start auto-rows-[1px] gap-x-4 gap-y-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 grid-flow-row-dense"
+        >
+          {filteredRooms.map((room, index) => {
+            const size =
+              room.height ||
+              (["large", "medium", "tall", "wide", "small"][index % 5] as
+                | "large"
+                | "medium"
+                | "tall"
+                | "wide"
+                | "small")
+
+            return (
+              <RoomCard
+                key={room.id}
+                room={room}
+                index={index}
+                onLearnMore={handleLearnMore}
+                size={size}
+              />
+            )
+          })}
+        </div>
+
       </div>
     </>
   )
 }
+
+
