@@ -106,82 +106,84 @@ export default function AboutPage() {
   return (
     <div className="flex min-h-screen flex-col">
       <main className="flex-grow"> 
-      {/* Hero */}
-      <motion.section
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.7 }}
-        className="bg-[#FFF7E6]"
+      
+{/* Hero */}
+<motion.section
+  initial={{ opacity: 0 }}
+  animate={{ opacity: 1 }}
+  transition={{ duration: 0.7 }}
+  className="bg-[#FFF7E6] pt-[74px] md:pt-0"
+>
+  <div className="mx-auto grid h-[calc(100svh-74px)] max-w-[1500px] grid-rows-[auto_minmax(0,1fr)] overflow-hidden md:h-auto md:min-h-[580px] md:grid-cols-2 md:grid-rows-1">
+      {/* Hero Text */}
+      <motion.div
+        initial={{ opacity: 0, x: -25 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ duration: 0.7, delay: 0.2 }}
+        className="flex flex-col justify-center px-6 py-5 sm:px-8 sm:py-7 md:px-14 md:py-20 lg:px-20"
       >
-        <div className="mx-auto grid min-h-[580px] max-w-[1500px] grid-cols-1 md:grid-cols-2">
+        <p className="mb-4 flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.2em] text-[#A66C17] sm:text-xs md:mb-6 md:tracking-[0.3em]">
+          <span className="h-px w-9 shrink-0 bg-[#F5A623]" />
+          The People Behind the Spaces
+        </p>
 
-          <motion.div
-            initial={{ opacity: 0, x: -25 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.7, delay: 0.2 }}
-            className="flex flex-col justify-center px-8 py-20 md:px-14 lg:px-20"
+        <h1
+          className="mb-4 text-4xl leading-[1.1] text-[#38362F] sm:text-5xl md:mb-7 md:text-6xl lg:text-7xl"
+          style={{ fontFamily: "var(--font-display)" }}
+        >
+          Designing
+          <br />
+          Spaces. <span className="text-[#D99520]">Creating</span>
+          <br />
+          Stories.
+        </h1>
+
+        <p className="mb-5 max-w-md text-sm leading-6 text-[#716D63] sm:text-base sm:leading-7 md:mb-9 md:leading-8">
+          At Sajawat Interiors, we believe great design goes beyond
+          appearance. It is about creating meaningful spaces that
+          reflect your personality, inspire everyday living and
+          feel truly yours.
+        </p>
+
+        <Link
+          href="/contact"
+          className="group inline-flex w-fit items-center gap-4 bg-[#F5A623] px-6 py-3.5 text-xs font-semibold uppercase tracking-widest text-[#38362F] transition-colors hover:bg-[#38362F] hover:text-white md:px-7 md:py-4"
+        >
+          Get to Know Us
+          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+        </Link>
+      </motion.div>
+
+      {/* Hero Image */}
+      <motion.div
+        initial={{ opacity: 0, scale: 1.03 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 1 }}
+        className="relative min-h-0 overflow-hidden"
+      >
+        <img
+          src="/images/luxury-living-room.png"
+          alt="Elegant interior designed by Sajawat Interiors"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+
+        <div className="absolute inset-0 bg-black/5" />
+
+        <div className="absolute bottom-5 left-6 border-l-2 border-[#F5A623] pl-4 text-white md:bottom-8 md:left-8 md:pl-5">
+          <p className="text-[10px] uppercase tracking-[0.25em] md:text-xs">
+            Sajawat Interiors
+          </p>
+          <p
+            className="mt-2 text-xl md:text-2xl"
+            style={{ fontFamily: "var(--font-display)" }}
           >
-            <p className="mb-6 flex items-center gap-3 text-xs font-medium uppercase tracking-[0.3em] text-[#A66C17]">
-              <span className="h-px w-9 bg-[#F5A623]" />
-              The People Behind the Spaces
-            </p>
-
-            <h1
-              className="mb-7 text-5xl leading-[1.1] text-[#38362F] md:text-6xl lg:text-7xl"
-              style={{ fontFamily: "var(--font-display)" }}
-            >
-              Designing
-              <br />
-              Spaces. <span className="text-[#D99520]">Creating</span>
-              <br />
-              Stories.
-            </h1>
-
-            <p className="mb-9 max-w-md text-base leading-8 text-[#716D63]">
-              At Sajawat Interiors, we believe great design goes beyond
-              appearance. It is about creating meaningful spaces that
-              reflect your personality, inspire everyday living and
-              feel truly yours.
-            </p>
-
-            <Link
-              href="/contact"
-              className="group inline-flex w-fit items-center gap-4 bg-[#F5A623] px-7 py-4 text-xs font-semibold uppercase tracking-widest text-[#38362F] transition-colors hover:bg-[#38362F] hover:text-white"
-            >
-              Get to Know Us
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </Link>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, scale: 1.03 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1 }}
-            className="relative min-h-[400px] overflow-hidden md:min-h-full"
-          >
-            <img
-              src="/images/luxury-living-room.png"
-              alt="Elegant interior designed by Sajawat Interiors"
-              className="absolute inset-0 h-full w-full object-cover"
-            />
-
-            <div className="absolute inset-0 bg-black/5" />
-
-            <div className="absolute bottom-8 left-8 border-l-2 border-[#F5A623] pl-5 text-white">
-              <p className="text-xs uppercase tracking-[0.25em]">
-                Sajawat Interiors
-              </p>
-              <p
-                className="mt-2 text-2xl"
-                style={{ fontFamily: "var(--font-display)" }}
-              >
-                Spaces with meaning.
-              </p>
-            </div>
-          </motion.div>
-
+            Spaces with meaning.
+          </p>
         </div>
-      </motion.section>
+      </motion.div>
+
+    </div>
+  </motion.section>
 
       {/* Our Story */}
       <section className="bg-[#FFF7E6] px-6 py-24 md:px-12 md:py-28">

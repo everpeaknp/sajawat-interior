@@ -115,63 +115,67 @@ export default function ServicesPage() {
     <div className="flex min-h-screen flex-col">
       <main className="flex-grow">
         
-        {/* Hero */}
-        <motion.section
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.7 }}
-          className="bg-[#FFF8EB]"
-        >
-           <div className="mx-auto grid min-h-[560px] max-w-[1500px] grid-cols-1 md:grid-cols-2">
+      {/* Hero */}
+      <motion.section
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.7 }}
+        className="bg-[#FFF8EB] pt-[74px] md:pt-0"
+      >
+        <div className="mx-auto grid h-[calc(100svh-74px)] max-w-[1500px] grid-rows-[auto_minmax(0,1fr)] overflow-hidden md:h-auto md:min-h-[560px] md:grid-cols-2 md:grid-rows-1">
 
-             {/* Hero Text */}
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.7, delay: 0.15 }}
-              className="flex flex-col justify-center px-8 py-20 md:px-14 lg:px-20"
-            >
-            <div className="mb-6 flex items-center gap-3">
-                <span className="h-[3px] w-9 bg-[#F5A623]" />
-                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#9A6717]">
-                  Thoughtful spaces. Beautiful living.
-                </p>
-              </div>
-
-              <h1 className="mb-6 text-5xl font-semibold leading-tight tracking-tight text-[#292929] md:text-6xl lg:text-7xl">
-                {page.hero_title}
-              </h1>
-
-              <p className="mb-9 max-w-md text-base leading-8 text-[#69645C] md:text-lg">
-                {page.hero_description}
+          {/* Hero Text */}
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.7, delay: 0.15 }}
+            className="flex flex-col justify-center px-6 py-6 sm:px-8 sm:py-8 md:px-14 md:py-20 lg:px-20"
+          >
+            <div className="mb-4 flex items-center gap-3 md:mb-6">
+              <span className="h-[3px] w-9 shrink-0 bg-[#F5A623]" />
+              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#9A6717] sm:text-xs sm:tracking-[0.22em]">
+                Thoughtful spaces. Beautiful living.
               </p>
+            </div>
 
-              <Link
-                href="/contact"
-                className="group inline-flex w-fit items-center gap-5 bg-[#F5A623] px-8 py-4 text-xs font-bold uppercase tracking-wider text-[#292929] transition-all duration-300 hover:bg-[#E99A13] hover:shadow-lg"
-              >
-                Start Your Project
-                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-              </Link>
-            </motion.div>
-
-            {/* Hero Image */}
-            <motion.div
-              initial={{ opacity: 0, scale: 1.02 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.9 }}
-              className="relative min-h-[350px] overflow-hidden md:min-h-full"
+            <h1
+              className="mb-4 text-4xl font-semibold leading-tight tracking-tight text-[#292929] sm:text-5xl md:mb-6 md:text-6xl lg:text-7xl"
+              style={{ fontFamily: "var(--font-display)" }}
             >
-              <img
-                src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=85&w=1400&auto=format&fit=crop"
-                alt="Elegant modern living room interior"
-                className="absolute inset-0 h-full w-full object-cover"
-              />
-            </motion.div>
+              {page.hero_title}
+            </h1>
 
-          </div>
-        </motion.section>
-        
+            <p className="mb-6 max-w-md text-sm leading-7 text-[#69645C] sm:text-base md:mb-9 md:text-lg md:leading-8">
+              {page.hero_description}
+            </p>
+
+            <Link
+              href="/contact"
+              className="group inline-flex w-fit items-center gap-5 bg-[#F5A623] px-6 py-4 text-xs font-bold uppercase tracking-wider text-[#292929] transition-all duration-300 hover:bg-[#E99A13] hover:shadow-lg sm:px-8"
+            >
+              Start Your Project
+              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+            </Link>
+          </motion.div>
+
+          {/* Hero Image */}
+          <motion.div
+            initial={{ opacity: 0, scale: 1.02 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.9 }}
+            className="relative min-h-0 overflow-hidden"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=85&w=1400&auto=format&fit=crop"
+              alt="Elegant modern living room interior"
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+          </motion.div>
+
+        </div>
+      </motion.section>
+
+
         {/* Service Navigation Cards */}
         <section className="bg-[#FFF4DF] py-14">
           <div className="mx-auto grid max-w-7xl grid-cols-1 gap-4 px-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:px-10">
@@ -886,3 +890,4 @@ export default function ServicesPage() {
         </div>
         )
         }
+
