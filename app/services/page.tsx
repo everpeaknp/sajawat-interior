@@ -114,7 +114,7 @@ export default function ServicesPage() {
   return (
     <div className="flex min-h-screen flex-col">
       <main className="flex-grow">
-        
+
       {/* Hero */}
       <motion.section
         initial={{ opacity: 0 }}
@@ -122,40 +122,45 @@ export default function ServicesPage() {
         transition={{ duration: 0.7 }}
         className="bg-[#FFF8EB] pt-[74px] md:pt-0"
       >
-        <div className="mx-auto grid h-[calc(100svh-74px)] max-w-[1500px] grid-rows-[auto_minmax(0,1fr)] overflow-hidden md:h-auto md:min-h-[560px] md:grid-cols-2 md:grid-rows-1">
+        <div className="mx-auto grid h-[calc(100svh-74px)] max-w-[1500px] grid-rows-[auto_minmax(0,1fr)] overflow-hidden md:h-[calc(100svh-74px)] md:min-h-0 md:grid-cols-[0.9fr_1.1fr] md:grid-rows-1">
 
           {/* Hero Text */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.7, delay: 0.15 }}
-            className="flex flex-col justify-center px-6 py-6 sm:px-8 sm:py-8 md:px-14 md:py-20 lg:px-20"
+            className="relative flex flex-col justify-center px-6 py-7 sm:px-10 md:px-12 md:py-20 lg:px-20"
           >
-            <div className="mb-4 flex items-center gap-3 md:mb-6">
-              <span className="h-[3px] w-9 shrink-0 bg-[#F5A623]" />
-              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#9A6717] sm:text-xs sm:tracking-[0.22em]">
+            <div className="mb-5 flex items-center gap-3 md:mb-8">
+              <span className="h-[3px] w-10 shrink-0 bg-[#F5A623]" />
+              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#8C641F] sm:text-xs">
                 Thoughtful spaces. Beautiful living.
               </p>
             </div>
 
             <h1
-              className="mb-4 text-4xl font-semibold leading-tight tracking-tight text-[#292929] sm:text-5xl md:mb-6 md:text-6xl lg:text-7xl"
+              className="mb-4 max-w-xl text-[clamp(2.5rem,5vw,5.5rem)] font-medium leading-[1.04] tracking-[-0.045em] text-[#292929] sm:mb-6"
               style={{ fontFamily: "var(--font-display)" }}
             >
               {page.hero_title}
+              <span className="text-[#E9A020]">.</span>
             </h1>
 
-            <p className="mb-6 max-w-md text-sm leading-7 text-[#69645C] sm:text-base md:mb-9 md:text-lg md:leading-8">
+            <p className="mb-6 max-w-md text-sm leading-7 text-[#69645C] sm:text-base sm:leading-8 md:mb-9">
               {page.hero_description}
             </p>
 
             <Link
               href="/contact"
-              className="group inline-flex w-fit items-center gap-5 bg-[#F5A623] px-6 py-4 text-xs font-bold uppercase tracking-wider text-[#292929] transition-all duration-300 hover:bg-[#E99A13] hover:shadow-lg sm:px-8"
+              className="group inline-flex w-fit items-center gap-7 bg-[#F5A623] px-6 py-4 text-[11px] font-bold uppercase tracking-[0.13em] text-[#292929] transition-all duration-300 hover:bg-[#E99A13] hover:shadow-lg sm:px-8"
             >
               Start Your Project
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
+
+            <span className="pointer-events-none absolute bottom-4 right-6 hidden text-[10px] font-semibold uppercase tracking-[0.2em] text-[#B8AA91] md:block lg:right-10">
+              Sajawat Interiors
+            </span>
           </motion.div>
 
           {/* Hero Image */}
@@ -175,58 +180,106 @@ export default function ServicesPage() {
         </div>
       </motion.section>
 
+        
+        {/* Service Navigation */}
+        <section className="bg-[#FFF8EB] px-6 py-16 md:px-10 md:py-24">
+          <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
 
-        {/* Service Navigation Cards */}
-        <section className="bg-[#FFF4DF] py-14">
-          <div className="mx-auto grid max-w-7xl grid-cols-1 gap-4 px-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:px-10">
-            {(page.service_cards || DEFAULTS.service_cards).map((card, i) => {
-              const Icon = fieldVisitIcons[i % fieldVisitIcons.length]
+            {/* Introduction Panel */}
+            <motion.div
+              initial={{ opacity: 0, x: -25 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="relative flex min-h-[340px] flex-col justify-between overflow-hidden bg-[#F5A623] p-8 md:p-10 lg:min-h-[500px]"
+            >
+              <div className="relative z-10">
+                <p className="mb-6 text-[10px] font-bold uppercase tracking-[0.25em] text-[#292929]/70">
+                  The Sajawat approach
+                </p>
 
-              return (
-                <motion.div
-                  key={`${card.href}-${i}`}
-                  initial={{ opacity: 0, y: 18 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.45, delay: i * 0.1 }}
-                  whileHover={{ y: -5 }}
-                  className="h-full lg:border-r lg:border-[#E5DED1] lg:last:border-r-0"
+                <h2
+                  className="max-w-md text-4xl font-medium leading-[1.12] text-[#292929] md:text-5xl lg:text-6xl"
+                  style={{ fontFamily: "var(--font-display)" }}
                 >
-                  <Link
-                    href={card.href}
-                    className="group flex h-full items-start gap-4 p-6 transition-colors duration-300 hover:bg-[#FFFAF1]"
-                  >
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#FFE7B5] text-[#B8790C] transition-colors duration-300 group-hover:bg-[#F5A623] group-hover:text-[#292929]">
-                      <Icon className="h-5 w-5" strokeWidth={1.7} />
-                    </div>
+                  Good design starts with a good process.
+                </h2>
+              </div>
 
-                    <div className="min-w-0">
-                      <div className="mb-2 text-[10px] font-semibold tracking-[0.2em] text-[#D18A13]">
+              <div className="relative z-10 mt-12 flex items-end justify-between">
+                <p className="max-w-[220px] text-sm leading-6 text-[#292929]/75">
+                  From the first conversation to the final details, here's how we bring your space to life.
+                </p>
+
+                <span className="text-5xl font-medium tracking-tighter text-[#292929]/20 md:text-7xl">
+                  01—04
+                </span>
+              </div>
+
+              <div className="absolute -bottom-24 -right-16 h-64 w-64 rounded-full border-[35px] border-[#292929]/[0.06]" />
+            </motion.div>
+
+            {/* Service List */}
+            <div className="flex flex-col justify-center">
+              <div className="mb-8 flex items-center justify-between">
+                <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#A87518]">
+                  Explore the process
+                </p>
+                <span className="text-xs text-[#77716A]">01 — 04</span>
+              </div>
+
+              <div className="border-t border-[#DCD3C3]">
+                {(page.service_cards || DEFAULTS.service_cards).map((card, i) => (
+                  <motion.div
+                    key={`${card.href}-${i}`}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.45, delay: i * 0.1 }}
+                  >
+                    <Link
+                      href={card.href}
+                      className="group relative flex items-center gap-5 overflow-hidden border-b border-[#DCD3C3] py-7 transition-all duration-300 md:gap-8 md:py-9"
+                    >
+                      <span className="relative z-10 text-sm font-medium text-[#B18B4C] transition-colors duration-300 group-hover:text-[#292929]">
                         {card.number}
+                      </span>
+
+                      <div className="relative z-10 min-w-0 flex-1">
+                        <h3
+                          className="text-xl font-medium text-[#292929] transition-transform duration-300 group-hover:translate-x-2 md:text-2xl lg:text-3xl"
+                          style={{ fontFamily: "var(--font-display)" }}
+                        >
+                          {card.title}
+                        </h3>
+                        <p className="mt-2 max-w-md text-xs leading-5 text-[#77716A] md:text-sm">
+                          {card.description}
+                        </p>
                       </div>
 
-                      <h3 className="mb-2 text-sm font-semibold uppercase tracking-wide text-[#292929] transition-colors group-hover:text-[#C4820D]">
-                        {card.title}
-                      </h3>
+                      <span className="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#EFE7D9] text-[#292929] transition-all duration-300 group-hover:bg-[#F5A623] group-hover:translate-x-1">
+                        <ArrowRight className="h-4 w-4" />
+                      </span>
 
-                      <p className="text-xs leading-relaxed text-[#777168]">
-                        {card.description}
-                      </p>
-                    </div>
-                  </Link>
-                </motion.div>
-              )
-            })}
+                      <span className="absolute inset-0 translate-y-full bg-[#F5A623]/10 transition-transform duration-300 group-hover:translate-y-0" />
+                    </Link>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+
           </div>
         </section>
 
+
+        
           {/* Timing */}
           <motion.section
             id="timing"
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
-            className="overflow-hidden bg-[#FFF9EB] py-24 md:py-28"
+            className="overflow-hidden bg-[#FFF9EB] py-24 md:py-32"
           >
             <div className="mx-auto max-w-7xl px-6 md:px-10">
 
@@ -236,312 +289,360 @@ export default function ServicesPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6 }}
-                className="mb-20 max-w-2xl"
+                className="mb-16 grid gap-8 md:mb-24 md:grid-cols-[1fr_0.7fr] md:items-end"
               >
-                <span className="mb-5 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.25em] text-[#D88B12]">
-                  <span className="h-px w-8 bg-[#F5A623]" />
-                  Your Project Journey
-                </span>
+                <div>
+                  <span className="mb-5 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.25em] text-[#C4820D]">
+                    <span className="h-px w-8 bg-[#F5A623]" />
+                    Your Project Journey
+                  </span>
 
-                <h2
-                  className="mb-5 text-4xl font-semibold leading-tight text-[#252525] md:text-5xl"
-                  style={{ fontFamily: "var(--font-display)" }}
-                >
-                  {page.timing_title}
-                </h2>
+                  <h2
+                    className="max-w-xl text-5xl font-medium leading-[1.08] tracking-tight text-[#252525] md:text-7xl"
+                    style={{ fontFamily: "var(--font-display)" }}
+                  >
+                    {page.timing_title}
+                    <span className="text-[#F5A623]">.</span>
+                  </h2>
+                </div>
 
-                <p className="max-w-xl text-base leading-7 text-[#66615A]">
+                <p className="max-w-sm text-sm leading-7 text-[#77716A] md:justify-self-end md:pb-2 md:text-base">
                   {page.timing_description}
                 </p>
               </motion.div>
 
-              {/* Horizontal Timeline */}
-              <div className="relative overflow-x-auto pb-6">
-                <div className="relative min-w-[1100px]">
+              {/* Vertical Project Timeline */}
+              <div className="relative">
 
-                  {/* Connecting Line */}
-                  <motion.div
-                    initial={{ scaleX: 0 }}
-                    whileInView={{ scaleX: 1 }}
-                    viewport={{ once: true, amount: 0.3 }}
-                    transition={{ duration: 1.5, ease: "easeInOut" }}
-                    style={{ transformOrigin: "left" }}
-                    className="absolute left-0 right-0 top-6 h-[2px] bg-[#F5A623]"
-                  />
+                {/* Background Timeline Line */}
+                <div className="absolute bottom-8 left-[29px] top-8 w-px bg-[#E5DCCB] md:left-[69px]" />
 
-                  {/* Timeline Items */}
-                  <div className="grid grid-cols-5 gap-4">
-                    {page.timing_steps.map((step: any, index: number) => (
-                      <motion.div
-                        key={index}
-                        initial={{ opacity: 0, y: 30 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true, amount: 0.3 }}
-                        transition={{
-                          duration: 0.6,
-                          delay: index * 0.2,
-                        }}
-                        className="relative pt-0"
-                      >
+                {/* Animated Yellow Progress Line */}
+                <motion.div
+                  initial={{ scaleY: 0 }}
+                  whileInView={{ scaleY: 1 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 2, ease: "easeInOut" }}
+                  style={{ transformOrigin: "top" }}
+                  className="absolute bottom-8 left-[29px] top-8 w-[2px] bg-[#F5A623] md:left-[69px]"
+                />
 
-                        {/* Number Circle */}
-                        <div className="relative z-10 mb-8 flex h-12 w-12 items-center justify-center rounded-full border-4 border-[#FFF9EB] bg-[#F5A623] text-sm font-bold text-[#252525] shadow-sm">
+                <div className="relative">
+                  {page.timing_steps.map((step: any, index: number) => (
+                    <motion.div
+                      key={index}
+                      initial={{ opacity: 0, y: 35 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, amount: 0.25 }}
+                      transition={{
+                        duration: 0.65,
+                        delay: index * 0.12,
+                      }}
+                      className="group relative grid grid-cols-[60px_1fr] gap-5 border-b border-[#E5DCCB] py-9 first:pt-0 last:border-b-0 md:grid-cols-[140px_1fr] md:gap-10 md:py-14"
+                    >
+
+                      {/* Phase Number */}
+                      <div className="relative z-10 flex items-start justify-center">
+                        <span
+                          className="bg-[#FFF9EB] py-1 text-2xl font-medium tracking-tighter text-[#C5B99F] transition-colors duration-300 group-hover:text-[#F5A623] md:text-4xl"
+                          style={{ fontFamily: "var(--font-display)" }}
+                        >
                           {String(index + 1).padStart(2, "0")}
-                        </div>
+                        </span>
+                      </div>
 
-                        {/* Step Card */}
-                        <div className="group min-h-[220px] border border-[#E9E0CF] bg-white p-6 transition-all duration-300 hover:-translate-y-2 hover:border-[#F5A623] hover:shadow-lg">
+                      {/* Phase Content */}
+                      <div className="flex flex-col justify-between gap-5 md:flex-row md:items-center md:gap-10">
 
-                          <span className="mb-4 block text-[10px] font-semibold uppercase tracking-[0.2em] text-[#D88B12]">
+                        <div className="max-w-xl">
+                          <span className="mb-3 block text-[10px] font-bold uppercase tracking-[0.2em] text-[#C4820D]">
                             Phase {String(index + 1).padStart(2, "0")}
                           </span>
 
                           <h3
-                            className="mb-3 text-xl font-semibold text-[#252525]"
+                            className="text-2xl font-medium leading-tight text-[#292929] transition-transform duration-300 group-hover:translate-x-2 md:text-3xl lg:text-4xl"
                             style={{ fontFamily: "var(--font-display)" }}
                           >
                             {typeof step === "string" ? step : step.title}
                           </h3>
 
-                          <p className="text-sm leading-6 text-[#77716A]">
+                          <p className="mt-3 max-w-md text-sm leading-7 text-[#77716A]">
                             {typeof step === "string" ? "" : step.description}
                           </p>
-
-                          <div className="mt-6 h-1 w-8 bg-[#F5A623] transition-all duration-300 group-hover:w-16" />
                         </div>
 
-                      </motion.div>
-                    ))}
-                  </div>
+                        {/* Phase Marker */}
+                        <div className="flex shrink-0 items-center gap-3 md:pr-4">
+                          <span className="h-[3px] w-8 bg-[#F5A623] transition-all duration-500 group-hover:w-16" />
+                          <span className="text-[10px] font-semibold uppercase tracking-[0.15em] text-[#A69A83]">
+                            0{index + 1} / 05
+                          </span>
+                        </div>
+
+                      </div>
+                    </motion.div>
+                  ))}
                 </div>
               </div>
 
               {/* Bottom Detail */}
-              <div className="mt-10 flex items-center justify-between border-t border-[#E9E0CF] pt-6">
-                <p className="text-xs uppercase tracking-[0.15em] text-[#77716A]">
+              <div className="mt-12 flex flex-col gap-3 border-t border-[#E5DCCB] pt-6 sm:flex-row sm:items-center sm:justify-between">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#77716A]">
                   From first consultation to final details
                 </p>
-                <span className="text-xs font-semibold text-[#D88B12]">
-                  {page.timing_steps.length} Steps
+                <span className="text-xs font-semibold text-[#C4820D]">
+                  {page.timing_steps.length} Stages
                 </span>
               </div>
 
             </div>
           </motion.section>
             
+        
         {/* Field Visit */}
         <motion.section
           id="field-visit"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="relative overflow-hidden bg-[#FFF9EB] py-24 md:py-28"
+          className="overflow-hidden bg-[#F5A623] py-20 md:py-28"
         >
           <div className="mx-auto max-w-7xl px-6 md:px-10">
 
-            {/* Section Heading */}
-            <motion.div
-              initial={{ opacity: 0, y: 25 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              className="mb-16 flex flex-col justify-between gap-6 md:flex-row md:items-end"
-            >
-              <div className="max-w-2xl">
-                <span className="mb-5 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.25em] text-[#D88B12]">
-                  <span className="h-px w-8 bg-[#F5A623]" />
-                  The Experience
-                </span>
+            <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
 
-                <h2
-                  className="text-4xl font-semibold leading-tight text-[#252525] md:text-5xl"
-                  style={{ fontFamily: "var(--font-display)" }}
-                >
-                  {page.field_visit_title}
-                </h2>
-              </div>
+              {/* Featured Image */}
+              <motion.div
+                initial={{ opacity: 0, x: -30 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.8 }}
+                className="relative min-h-[480px] overflow-hidden bg-[#292929] md:min-h-[650px]"
+              >
+                <div
+                  className="absolute inset-0 bg-cover bg-center transition-transform duration-1000 hover:scale-105"
+                  style={{
+                    backgroundImage:
+                      "url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=85&w=1200&auto=format&fit=crop')",
+                  }}
+                />
 
-              <p className="max-w-sm text-sm leading-7 text-[#6F6A60] md:text-base">
-                {page.field_visit_description}
-              </p>
-            </motion.div>
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
 
-            {/* Field Visit Cards */}
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {page.field_visit_steps.map((step: any, index: number) => {
-                const Icon = fieldVisitIcons[index % fieldVisitIcons.length]
+                <div className="absolute left-8 top-8">
+                  <span className="border border-white/50 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-white">
+                    Behind the design
+                  </span>
+                </div>
 
-                return (
-                  <motion.div
-                    key={index}
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.2 }}
-                    transition={{
-                      duration: 0.5,
-                      delay: index * 0.1,
-                    }}
-                    whileHover={{ y: -6 }}
-                    className="group relative flex min-h-[280px] flex-col justify-between overflow-hidden border border-[#E9E0CF] bg-white p-7 transition-all duration-300 hover:border-[#F5A623] hover:shadow-lg md:p-8"
+                <div className="absolute bottom-9 left-8 right-8 md:bottom-12 md:left-10">
+                  <span className="mb-4 block text-xs font-semibold uppercase tracking-[0.25em] text-[#F5A623]">
+                    The experience
+                  </span>
+
+                  <h3
+                    className="max-w-md text-4xl font-medium leading-tight text-white md:text-5xl"
+                    style={{ fontFamily: "var(--font-display)" }}
                   >
+                    Every space has a story.
+                  </h3>
+                </div>
 
-                    {/* Card Top */}
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D88B12]">
-                        STEP {String(index + 1).padStart(2, "0")}
-                      </span>
+                <span className="absolute bottom-10 right-8 text-6xl font-medium text-white/20 md:text-8xl">
+                  02
+                </span>
+              </motion.div>
 
-                      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#FFF1D1] text-[#C17C0A] transition-colors duration-300 group-hover:bg-[#F5A623] group-hover:text-[#252525]">
-                        <Icon className="h-5 w-5" strokeWidth={1.6} />
-                      </div>
-                    </div>
+              {/* Content */}
+              <div className="flex flex-col justify-center py-2">
 
-                    {/* Card Content */}
-                    <div className="relative z-10 mt-12">
-                      <div className="mb-5 h-1 w-10 bg-[#F5A623] transition-all duration-300 group-hover:w-16" />
+                <motion.div
+                  initial={{ opacity: 0, y: 25 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.6 }}
+                  className="mb-12"
+                >
+                  <span className="mb-5 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.25em] text-[#292929]/65">
+                    <span className="h-px w-8 bg-[#292929]/60" />
+                    Getting to know your space
+                  </span>
 
-                      <h3
-                        className="mb-3 text-xl font-semibold text-[#252525] md:text-2xl"
-                        style={{ fontFamily: "var(--font-display)" }}
+                  <h2
+                    className="mb-6 text-4xl font-medium leading-[1.1] text-[#292929] md:text-5xl lg:text-6xl"
+                    style={{ fontFamily: "var(--font-display)" }}
+                  >
+                    {page.field_visit_title}
+                    <span className="text-white">.</span>
+                  </h2>
+
+                  <p className="max-w-lg text-sm leading-7 text-[#292929]/75 md:text-base">
+                    {page.field_visit_description}
+                  </p>
+                </motion.div>
+
+                {/* Steps */}
+                <div className="border-t border-[#292929]/20">
+                  {page.field_visit_steps.map((step: any, index: number) => {
+                    const Icon = fieldVisitIcons[index % fieldVisitIcons.length]
+
+                    return (
+                      <motion.div
+                        key={index}
+                        initial={{ opacity: 0, x: 25 }}
+                        whileInView={{ opacity: 1, x: 0 }}
+                        viewport={{ once: true, amount: 0.3 }}
+                        transition={{
+                          duration: 0.5,
+                          delay: index * 0.12,
+                        }}
+                        className="group flex items-start gap-5 border-b border-[#292929]/20 py-6 md:gap-7 md:py-7"
                       >
-                        {typeof step === "string" ? step : step.title}
-                      </h3>
+                        <span className="pt-1 text-xs font-semibold tracking-wider text-[#292929]/55">
+                          0{index + 1}
+                        </span>
 
-                      <p className="max-w-sm text-sm leading-7 text-[#77716A]">
-                        {typeof step === "string" ? "" : step.description}
-                      </p>
-                    </div>
+                        <div className="min-w-0 flex-1">
+                          <h3
+                            className="text-lg font-semibold text-[#292929] transition-transform duration-300 group-hover:translate-x-1 md:text-xl"
+                            style={{ fontFamily: "var(--font-display)" }}
+                          >
+                            {typeof step === "string" ? step : step.title}
+                          </h3>
 
-                    {/* Decorative Number */}
-                    <span className="pointer-events-none absolute -bottom-8 -right-2 text-[130px] font-bold leading-none text-[#F5A623]/[0.08]">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
+                          <p className="mt-2 text-sm leading-6 text-[#292929]/65">
+                            {typeof step === "string" ? "" : step.description}
+                          </p>
+                        </div>
 
-                  </motion.div>
-                )
-              })}
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#292929]/25 text-[#292929] transition-all duration-300 group-hover:border-[#292929] group-hover:bg-[#292929] group-hover:text-[#F5A623]">
+                          <Icon className="h-4 w-4" strokeWidth={1.6} />
+                        </div>
+                      </motion.div>
+                    )
+                  })}
+                </div>
+
+                <div className="mt-8 flex items-center justify-between">
+                  <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#292929]/60">
+                    Sajawat Interiors
+                  </span>
+                  <span className="text-xs font-semibold text-[#292929]">
+                    {page.field_visit_steps.length} Steps
+                  </span>
+                </div>
+
+              </div>
             </div>
-
-            {/* Bottom Detail */}
-            <div className="mt-12 flex items-center gap-4 border-t border-[#E9E0CF] pt-6">
-              <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#D88B12]">
-                Sajawat Interiors
-              </span>
-
-              <span className="h-px flex-1 bg-[#E9E0CF]" />
-
-              <span className="text-[10px] uppercase tracking-[0.15em] text-[#77716A]">
-                Every detail matters
-              </span>
-            </div>
-
           </div>
         </motion.section>
+
+      
         {/* Payment */}
         <motion.section
           id="payment"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="bg-[#FFF9EB] py-24 md:py-28"
+          className="bg-[#FFF9EB] py-24 md:py-32"
         >
           <div className="mx-auto max-w-7xl px-6 md:px-10">
 
-            {/* Section Heading */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-              className="mb-16 max-w-2xl"
-            >
-              <span className="mb-5 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.25em] text-[#D88B12]">
-                <span className="h-px w-8 bg-[#F5A623]" />
-                Simple & Secure
-              </span>
-
-              <h2
-                className="mb-5 text-4xl font-semibold leading-tight text-[#252525] md:text-5xl"
-                style={{ fontFamily: "var(--font-display)" }}
-              >
-                {page.payment_title}
-              </h2>
-
-              <p className="max-w-xl text-sm leading-7 text-[#6F6A60] md:text-base">
-                {page.payment_description}
-              </p>
-
-              <div className="mt-7 h-1 w-16 bg-[#F5A623]" />
-            </motion.div>
-
-            {/* Vertical Payment Timeline */}
-            <div className="relative mx-auto max-w-4xl">
-
-              {/* Animated Connecting Line */}
+            {/* Heading */}
+            <div className="mb-16 grid gap-8 lg:grid-cols-[1fr_0.7fr] lg:items-end">
               <motion.div
-                initial={{ scaleY: 0 }}
-                whileInView={{ scaleY: 1 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 1.5, ease: "easeInOut" }}
-                style={{ transformOrigin: "top" }}
-                className="absolute left-5 top-5 h-[calc(100%-40px)] w-[2px] bg-[#F5A623]"
-              />
+                initial={{ opacity: 0, y: 25 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6 }}
+              >
+                <span className="mb-5 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.25em] text-[#C4820D]">
+                  <span className="h-px w-8 bg-[#F5A623]" />
+                  Simple & Secure
+                </span>
 
-              <div className="space-y-8">
-                {page.payment_steps.map((step: any, index: number) => (
-                  <motion.div
-                    key={index}
-                    initial={{ opacity: 0, x: 25 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true, amount: 0.3 }}
-                    transition={{
-                      duration: 0.5,
-                      delay: 0.1,
-                      ease: "easeOut",
-                    }}
-                    className="relative grid grid-cols-[40px_1fr] gap-5 md:gap-8"
-                  >
+                <h2
+                  className="max-w-2xl text-4xl font-medium leading-[1.1] tracking-tight text-[#252525] md:text-5xl"
+                  style={{ fontFamily: "var(--font-display)" }}
+                >
+                  {page.payment_title}
+                  <span className="text-[#F5A623]">.</span>
+                </h2>
+              </motion.div>
 
-                    {/* Number Circle */}
-                    <div className="relative z-10 flex h-10 w-10 items-center justify-center rounded-full border-4 border-[#FFF9EB] bg-[#F5A623] text-sm font-bold text-[#252525] shadow-sm">
-                      {String(index + 1).padStart(2, "0")}
-                    </div>
+              <motion.p
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: 0.15 }}
+                className="max-w-md text-sm leading-7 text-[#77716A] lg:justify-self-end lg:pb-2 md:text-base"
+              >
+                {page.payment_description}
+              </motion.p>
+            </div>
 
-                    {/* Payment Step Card */}
-                    <div className="group border border-[#E9E0CF] bg-white p-6 transition-all duration-300 hover:border-[#F5A623] hover:shadow-md md:p-8">
+            {/* Payment Options */}
+            <div className="grid gap-4 md:grid-cols-2">
+              {page.payment_steps.map((step: any, index: number) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.55, delay: index * 0.12 }}
+                  className={`group relative flex min-h-[220px] flex-col justify-between overflow-hidden p-6 md:min-h-[250px] md:p-7 ${
+                    index === 0
+                      ? "bg-[#292929] text-white"
+                      : "bg-[#F5A623] text-[#292929]"
+                  }`}
+                >
+                  <div className="relative z-10 flex items-start justify-between">
+                    <span className={`text-[10px] font-semibold uppercase tracking-[0.22em] ${
+                      index === 0 ? "text-[#F5A623]" : "text-[#292929]/60"
+                    }`}>
+                      OPTION {String(index + 1).padStart(2, "0")}
+                    </span>
 
-                      <span className="mb-3 block text-[10px] font-semibold uppercase tracking-[0.2em] text-[#D88B12]">
-                        PAYMENT STEP {String(index + 1).padStart(2, "0")}
-                      </span>
+                    <span className={`text-5xl font-medium tracking-tighter transition-transform duration-500 group-hover:rotate-12 ${
+                      index === 0 ? "text-white/15" : "text-[#292929]/15"
+                    }`}>
+                      0{index + 1}
+                    </span>
+                  </div>
 
-                      <h3
-                        className="mb-3 text-xl font-semibold text-[#252525] md:text-2xl"
-                        style={{ fontFamily: "var(--font-display)" }}
-                      >
-                        {typeof step === "string" ? step : step.title}
-                      </h3>
+                  <div className="relative z-10 mt-10">
+                    <div className={`mb-5 h-[3px] w-12 transition-all duration-300 group-hover:w-20 ${
+                      index === 0 ? "bg-[#F5A623]" : "bg-[#292929]"
+                    }`} />
 
-                      <p className="text-sm leading-7 text-[#77716A]">
-                        {typeof step === "string" ? "" : step.description}
-                      </p>
+                    <h3
+                      className="mb-4 text-2xl font-medium leading-tight md:text-3xl"
+                      style={{ fontFamily: "var(--font-display)" }}
+                    >
+                      {typeof step === "string" ? step : step.title}
+                    </h3>
 
-                      <div className="mt-6 h-1 w-10 bg-[#F5A623] transition-all duration-300 group-hover:w-16" />
-                    </div>
+                    <p className={`max-w-md text-sm leading-7 ${
+                      index === 0 ? "text-white/65" : "text-[#292929]/70"
+                    }`}>
+                      {typeof step === "string" ? "" : step.description}
+                    </p>
+                  </div>
 
-                  </motion.div>
-                ))}
-              </div>
+                  <div className={`absolute -bottom-16 -right-8 h-40 w-40 rounded-full border-[25px] transition-transform duration-700 group-hover:scale-110 ${
+                    index === 0 ? "border-white/[0.04]" : "border-[#292929]/[0.05]"
+                  }`} />
+                </motion.div>
+              ))}
             </div>
 
             {/* Bottom Detail */}
-            <div className="mt-14 flex items-center gap-4 border-t border-[#E9E0CF] pt-6">
-              <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#D88B12]">
+            <div className="mt-10 flex items-center gap-4 border-t border-[#E5DCCB] pt-6">
+              <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#C4820D]">
                 Sajawat Interiors
               </span>
 
-              <span className="h-px flex-1 bg-[#E9E0CF]" />
+              <span className="h-px flex-1 bg-[#E5DCCB]" />
 
               <span className="text-[10px] uppercase tracking-[0.15em] text-[#77716A]">
                 Clear and convenient payments
@@ -551,253 +652,255 @@ export default function ServicesPage() {
           </div>
         </motion.section>
 
-
-{/* Pricing & Packages */}
-<motion.section
-  id="pricing"
-  initial={{ opacity: 0 }}
-  whileInView={{ opacity: 1 }}
-  viewport={{ once: true }}
-  transition={{ duration: 0.6 }}
-  className="bg-[#FFF9EB] py-24 md:py-28"
->
-  <div className="mx-auto max-w-7xl px-6 md:px-10">
-
-    {/* Section Heading */}
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5 }}
-      className="mb-16 flex flex-col justify-between gap-6 md:flex-row md:items-end"
-    >
-      <div className="max-w-2xl">
-        <span className="mb-5 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.25em] text-[#D88B12]">
-          <span className="h-px w-8 bg-[#F5A623]" />
-          Thoughtful Investments
-        </span>
-
-        <h2
-          className="mb-5 text-4xl font-semibold leading-tight text-[#252525] md:text-5xl"
-          style={{ fontFamily: "var(--font-display)" }}
+        
+        {/* Pricing & Packages */}
+        <motion.section
+          id="pricing"
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          className="bg-[#FFF9EB] py-20 md:py-28"
         >
-          Pricing & Packages
-        </h2>
+          <div className="mx-auto max-w-7xl px-6 md:px-10">
 
-        <p className="max-w-xl text-sm leading-7 text-[#6F6A60] md:text-base">
-          Transparent NPR pricing — packages, room rates, materials, and an estimate calculator.
-        </p>
-      </div>
-
-      <div className="flex items-center gap-3 border-l border-[#E9E0CF] py-1 pl-5">
-        <span
-          className="text-3xl font-semibold text-[#D88B12]"
-          style={{ fontFamily: "var(--font-display)" }}
-        >
-          01
-        </span>
-        <span className="max-w-28 text-[10px] uppercase leading-relaxed tracking-[0.2em] text-[#77716A]">
-          Find the right package for your space
-        </span>
-      </div>
-    </motion.div>
-
-    {/* Pricing Cards */}
-    {pricing && pricing.pricing.packages && pricing.pricing.packages.length > 0 ? (
-      <div className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-3">
-
-        {pricing.pricing.packages.map((pkg, i) => (
-          <motion.div
-            key={pkg.id}
-            initial={{ opacity: 0, y: 25 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.5, delay: i * 0.12 }}
-            className="h-full"
-          >
-            <div
-              className={`relative flex h-full flex-col overflow-hidden border transition-all duration-300 hover:-translate-y-1 hover:shadow-lg ${
-                pkg.popular
-                  ? "border-[#F5A623] bg-[#FFF1D1] shadow-md"
-                  : "border-[#E9E0CF] bg-white hover:border-[#F5A623]"
-              }`}
+            {/* Heading */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="mb-14 grid gap-8 md:grid-cols-[1fr_auto] md:items-end"
             >
+              <div className="max-w-2xl">
+                <span className="mb-5 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.25em] text-[#C4820D]">
+                  <span className="h-px w-8 bg-[#F5A623]" />
+                  Thoughtful Investments
+                </span>
 
-              {/* Top Accent */}
-              <div
-                className={`h-1.5 w-full ${
-                  pkg.popular ? "bg-[#F5A623]" : "bg-[#E9E0CF]"
-                }`}
-              />
+                <h2
+                  className="mb-4 text-4xl font-medium leading-tight text-[#252525] md:text-5xl"
+                  style={{ fontFamily: "var(--font-display)" }}
+                >
+                  Pricing & Packages
+                  <span className="text-[#F5A623]">.</span>
+                </h2>
 
-              <div className="flex flex-1 flex-col p-7 md:p-8">
+                <p className="max-w-xl text-sm leading-7 text-[#77716A]">
+                  Transparent NPR pricing — packages, room rates, materials, and an estimate calculator.
+                </p>
+              </div>
 
-                {/* Package Header */}
-                <div className="mb-8">
+              <div className="flex items-center gap-3 md:border-l md:border-[#E9E0CF] md:py-2 md:pl-6">
+                <span
+                  className="text-4xl font-medium text-[#F5A623]"
+                  style={{ fontFamily: "var(--font-display)" }}
+                >
+                  01
+                </span>
+                <span className="max-w-28 text-[10px] uppercase leading-relaxed tracking-[0.16em] text-[#77716A]">
+                  Find the right package for your space
+                </span>
+              </div>
+            </motion.div>
 
-                  <div className="mb-6 flex items-center justify-between">
-                    <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#D88B12]">
-                      Package {String(i + 1).padStart(2, "0")}
-                    </span>
+            {/* Package Catalogue */}
+            {pricing && pricing.pricing.packages && pricing.pricing.packages.length > 0 ? (
+              <div className="border-t border-[#DCD3C3]">
 
-                    {pkg.popular && (
-                      <span className="bg-[#F5A623] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#252525]">
-                        Popular Choice
-                      </span>
-                    )}
-                  </div>
-
-                  <h3
-                    className="mb-3 text-2xl font-semibold text-[#252525]"
-                    style={{ fontFamily: "var(--font-display)" }}
+                {pricing.pricing.packages.map((pkg, i) => (
+                  <motion.div
+                    key={pkg.id}
+                    initial={{ opacity: 0, y: 25 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.15 }}
+                    transition={{ duration: 0.5, delay: i * 0.1 }}
+                    className={`group relative grid gap-8 border-b border-[#DCD3C3] p-6 transition-colors duration-300 md:grid-cols-[0.8fr_1.2fr] md:gap-12 md:p-9 ${
+                      pkg.popular
+                        ? "bg-[#F5A623] hover:bg-[#F3AC36]"
+                        : "bg-transparent hover:bg-white/70"
+                    }`}
                   >
-                    {pkg.name}
-                  </h3>
 
-                  <p className="min-h-10 text-sm leading-6 text-[#77716A]">
-                    {pkg.tagline}
-                  </p>
+                    {/* Package Overview */}
+                    <div className="flex flex-col justify-between gap-8">
+                      <div>
+                        <div className="mb-5 flex items-center gap-3">
+                          <span className={`text-[10px] font-semibold uppercase tracking-[0.2em] ${
+                            pkg.popular ? "text-[#292929]/60" : "text-[#B17B1D]"
+                          }`}>
+                            PACKAGE {String(i + 1).padStart(2, "0")}
+                          </span>
 
-                  {/* Price */}
-                  <div className="mt-6 border-b border-[#E9E0CF] pb-6">
-                    <div
-                      className="text-4xl font-semibold tracking-tight text-[#252525] md:text-5xl"
-                      style={{ fontFamily: "var(--font-display)" }}
-                    >
-                      {pkg.price_display}
+                          {pkg.popular && (
+                            <span className="bg-[#292929] px-3 py-1 text-[9px] font-semibold uppercase tracking-wider text-white">
+                              Popular Choice
+                            </span>
+                          )}
+                        </div>
+
+                        <h3
+                          className="mb-3 text-2xl font-medium text-[#292929] md:text-3xl"
+                          style={{ fontFamily: "var(--font-display)" }}
+                        >
+                          {pkg.name}
+                        </h3>
+
+                        <p className={`max-w-sm text-sm leading-6 ${
+                          pkg.popular ? "text-[#292929]/70" : "text-[#77716A]"
+                        }`}>
+                          {pkg.tagline}
+                        </p>
+                      </div>
+
+                      <div>
+                        <div
+                          className="text-3xl font-medium tracking-tight text-[#292929] md:text-4xl"
+                          style={{ fontFamily: "var(--font-display)" }}
+                        >
+                          {pkg.price_display}
+                        </div>
+
+                        {pkg.pricing_type === "startingFrom" && (
+                          <p className={`mt-2 text-[10px] uppercase tracking-[0.16em] ${
+                            pkg.popular ? "text-[#292929]/60" : "text-[#B17B1D]"
+                          }`}>
+                            Starting from
+                          </p>
+                        )}
+
+                        <p className={`mt-3 text-xs ${
+                          pkg.popular ? "text-[#292929]/70" : "text-[#77716A]"
+                        }`}>
+                          Estimated duration: {pkg.estimated_duration}
+                        </p>
+                      </div>
                     </div>
 
-                    <p className="mt-2 text-[10px] uppercase tracking-[0.18em] text-[#D88B12]">
-                      {pkg.pricing_type === "startingFrom" ? "Starting from" : ""}
-                    </p>
-                  </div>
-                </div>
+                    {/* Package Details */}
+                    <div className="grid gap-7 sm:grid-cols-2">
 
-                {/* Ideal For */}
-                <div className="mb-7">
-                  <h4 className="mb-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#D88B12]">
-                    Ideal For
-                  </h4>
+                      {/* Ideal For */}
+                      <div>
+                        <h4 className={`mb-4 text-[10px] font-bold uppercase tracking-[0.18em] ${
+                          pkg.popular ? "text-[#292929]/65" : "text-[#B17B1D]"
+                        }`}>
+                          Ideal For
+                        </h4>
 
-                  <ul className="space-y-3">
-                    {pkg.ideal_for.map((item, index) => (
-                      <motion.li
-                        key={index}
-                        initial={{ opacity: 0, x: -8 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.3, delay: index * 0.05 }}
-                        className="flex items-start gap-3 text-sm leading-6 text-[#625D55]"
+                        <ul className="space-y-2.5">
+                          {pkg.ideal_for.map((item, index) => (
+                            <li
+                              key={index}
+                              className="flex items-start gap-2.5 text-xs leading-5 text-[#625D55]"
+                            >
+                              <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#292929]" strokeWidth={2} />
+                              {item}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      {/* What's Included */}
+                      <div>
+                        <h4 className={`mb-4 text-[10px] font-bold uppercase tracking-[0.18em] ${
+                          pkg.popular ? "text-[#292929]/65" : "text-[#B17B1D]"
+                        }`}>
+                          What's Included
+                        </h4>
+
+                        <ul className="space-y-2.5">
+                          {pkg.includes.slice(0, 5).map((item, index) => (
+                            <li
+                              key={index}
+                              className="flex items-start gap-2.5 text-xs leading-5 text-[#625D55]"
+                            >
+                              <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#292929]" strokeWidth={2} />
+                              {item}
+                            </li>
+                          ))}
+
+                          {pkg.includes.length > 5 && (
+                            <li className="pl-6 text-[11px] text-[#77716A]">
+                              + {pkg.includes.length - 5} more included
+                            </li>
+                          )}
+                        </ul>
+                      </div>
+
+                      {/* Not Included */}
+                      {pkg.not_included.length > 0 && (
+                        <div className="sm:col-span-2">
+                          <div className={`border-t pt-5 ${
+                            pkg.popular ? "border-[#292929]/20" : "border-[#E9E0CF]"
+                          }`}>
+                            <h4 className={`mb-3 text-[10px] font-bold uppercase tracking-[0.18em] ${
+                              pkg.popular ? "text-[#292929]/65" : "text-[#B17B1D]"
+                            }`}>
+                              Not Included
+                            </h4>
+
+                            <div className="flex flex-wrap gap-x-6 gap-y-2">
+                              {pkg.not_included.slice(0, 3).map((item, index) => (
+                                <span
+                                  key={index}
+                                  className="flex items-start gap-2 text-xs leading-5 text-[#625D55]"
+                                >
+                                  <X className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#8D7561]" />
+                                  {item}
+                                </span>
+                              ))}
+
+                              {pkg.not_included.length > 3 && (
+                                <span className="text-xs text-[#77716A]">
+                                  + {pkg.not_included.length - 3} more
+                                </span>
+                              )}
+                            </div>
+                          </div>
+                        </div>
+                      )}
+
+                    </div>
+
+                    {/* Package CTA */}
+                    <div className="flex justify-end md:col-span-2">
+                      <Link
+                        href="/contact"
+                        className={`group/btn inline-flex items-center gap-5 border px-5 py-3 text-[10px] font-bold uppercase tracking-[0.15em] transition-all duration-300 ${
+                          pkg.popular
+                            ? "border-[#292929] bg-[#292929] text-white hover:bg-transparent hover:text-[#292929]"
+                            : "border-[#DCD3C3] text-[#292929] hover:border-[#F5A623] hover:bg-[#F5A623]"
+                        }`}
                       >
-                        <Check className="mt-1 h-4 w-4 shrink-0 text-[#D88B12]" strokeWidth={2} />
-                        {item}
-                      </motion.li>
-                    ))}
-                  </ul>
-                </div>
+                        Get Started
+                        <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover/btn:translate-x-1" />
+                      </Link>
+                    </div>
 
-                {/* What's Included */}
-                <div className="mb-7">
-                  <h4 className="mb-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#D88B12]">
-                    What's Included
-                  </h4>
-
-                  <ul className="space-y-3">
-                    {pkg.includes.slice(0, 5).map((item, index) => (
-                      <motion.li
-                        key={index}
-                        initial={{ opacity: 0, x: -8 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.3, delay: index * 0.05 }}
-                        className="flex items-start gap-3 text-sm leading-6 text-[#625D55]"
-                      >
-                        <Check className="mt-1 h-4 w-4 shrink-0 text-[#D88B12]" strokeWidth={2} />
-                        {item}
-                      </motion.li>
-                    ))}
-
-                    {pkg.includes.length > 5 && (
-                      <li className="pl-7 text-xs text-[#9A7950]">
-                        + {pkg.includes.length - 5} more included
-                      </li>
-                    )}
-                  </ul>
-                </div>
-
-                {/* Not Included */}
-                <div className="mb-8">
-                  <h4 className="mb-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#D88B12]">
-                    Not Included
-                  </h4>
-
-                  <ul className="space-y-3">
-                    {pkg.not_included.slice(0, 3).map((item, index) => (
-                      <li
-                        key={index}
-                        className="flex items-start gap-3 text-sm leading-6 text-[#77716A]"
-                      >
-                        <X className="mt-1 h-4 w-4 shrink-0 text-[#A58A72]" strokeWidth={1.8} />
-                        {item}
-                      </li>
-                    ))}
-
-                    {pkg.not_included.length > 3 && (
-                      <li className="pl-7 text-xs text-[#928B7F]">
-                        + {pkg.not_included.length - 3} more
-                      </li>
-                    )}
-                  </ul>
-                </div>
-
-                {/* Bottom CTA */}
-                <div className="mt-auto pt-5">
-
-                  <div className="mb-5 border-t border-[#E9E0CF] pt-5 text-xs text-[#77716A]">
-                    Estimated duration: {pkg.estimated_duration}
-                  </div>
-
-                  <motion.div
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
-                  >
-                    <Link
-                      href="/contact"
-                      className="group/btn flex w-full items-center justify-between bg-[#F5A623] px-5 py-4 text-xs font-semibold uppercase tracking-[0.15em] text-[#252525] transition-colors duration-300 hover:bg-[#E89A13]"
-                    >
-                      Get Started
-                      <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover/btn:translate-x-1" />
-                    </Link>
                   </motion.div>
-
-                </div>
+                ))}
               </div>
+            ) : (
+              <div className="py-16 text-center text-sm text-[#817B70]">
+                Loading pricing information...
+              </div>
+            )}
+
+            {/* Bottom Detail */}
+            <div className="mt-10 flex flex-col justify-between gap-3 border-t border-[#E9E0CF] pt-6 text-xs text-[#77716A] md:flex-row md:items-center">
+              <p>Every space is different. Let's find the right approach for yours.</p>
+
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-2 font-semibold uppercase tracking-[0.15em] text-[#B17B1D] transition-colors hover:text-[#252525]"
+              >
+                Discuss your project
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
             </div>
-          </motion.div>
-        ))}
-      </div>
-    ) : (
-      <div className="py-16 text-center text-sm text-[#817B70]">
-        Loading pricing information...
-      </div>
-    )}
 
-    {/* Bottom Detail */}
-    <div className="mt-12 flex flex-col justify-between gap-3 border-t border-[#E9E0CF] pt-6 text-xs text-[#77716A] md:flex-row md:items-center">
-      <p>Every space is different. Let's find the right approach for yours.</p>
-
-      <Link
-        href="/contact"
-        className="inline-flex items-center gap-2 font-semibold uppercase tracking-[0.15em] text-[#D88B12] transition-colors hover:text-[#252525]"
-      >
-        Discuss your project
-        <ArrowRight className="h-3.5 w-3.5" />
-      </Link>
-    </div>
-
-  </div>
-</motion.section>
-
+          </div>
+        </motion.section>
 
         {/* CTA */}
         <motion.section
