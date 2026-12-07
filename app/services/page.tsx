@@ -180,7 +180,6 @@ export default function ServicesPage() {
         </div>
       </motion.section>
 
-        
         {/* Service Navigation */}
         <section className="bg-[#FFF8EB] px-6 py-16 md:px-10 md:py-24">
           <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
@@ -210,10 +209,7 @@ export default function ServicesPage() {
                 <p className="max-w-[220px] text-sm leading-6 text-[#292929]/75">
                   From the first conversation to the final details, here's how we bring your space to life.
                 </p>
-
-                <span className="text-5xl font-medium tracking-tighter text-[#292929]/20 md:text-7xl">
-                  01—04
-                </span>
+            
               </div>
 
               <div className="absolute -bottom-24 -right-16 h-64 w-64 rounded-full border-[35px] border-[#292929]/[0.06]" />
@@ -239,7 +235,7 @@ export default function ServicesPage() {
                   >
                     <Link
                       href={card.href}
-                      className="group relative flex items-center gap-5 overflow-hidden border-b border-[#DCD3C3] py-7 transition-all duration-300 md:gap-8 md:py-9"
+                      className="group relative flex items-center gap-6 overflow-hidden border-b border-[#DCD3C3] py-7 transition-all duration-300 md:gap-10 md:py-9"
                     >
                       <span className="relative z-10 text-sm font-medium text-[#B18B4C] transition-colors duration-300 group-hover:text-[#292929]">
                         {card.number}
@@ -255,11 +251,7 @@ export default function ServicesPage() {
                         <p className="mt-2 max-w-md text-xs leading-5 text-[#77716A] md:text-sm">
                           {card.description}
                         </p>
-                      </div>
-
-                      <span className="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#EFE7D9] text-[#292929] transition-all duration-300 group-hover:bg-[#F5A623] group-hover:translate-x-1">
-                        <ArrowRight className="h-4 w-4" />
-                      </span>
+                      </div>            
 
                       <span className="absolute inset-0 translate-y-full bg-[#F5A623]/10 transition-transform duration-300 group-hover:translate-y-0" />
                     </Link>
@@ -270,8 +262,6 @@ export default function ServicesPage() {
 
           </div>
         </section>
-
-
         
           {/* Timing */}
           <motion.section
@@ -397,8 +387,7 @@ export default function ServicesPage() {
 
             </div>
           </motion.section>
-            
-        
+                    
         {/* Field Visit */}
         <motion.section
           id="field-visit"
