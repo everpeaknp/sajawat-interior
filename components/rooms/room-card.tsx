@@ -1,8 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { Heart, ArrowRight } from "lucide-react"
-import { cn } from "@/lib/utils"
+import { ArrowUpRight, Heart } from "lucide-react"
 
 interface RoomCardProps {
   room: {
@@ -10,114 +9,64 @@ interface RoomCardProps {
     title: string
     description: string
     image: string
+    category: string
     tags?: readonly string[]
   }
-  index: number
-  onLearnMore: (room: any) => void
-  size?: 'small' | 'medium' | 'large' | 'wide' | 'tall'
+  onLearnMore: (room: RoomCardProps["room"]) => void
 }
 
-// Grid span — how many cells the card occupies
-const gridSpanClasses = {
-  small:  'col-span-1 row-span-1',
-  medium: 'col-span-1 row-span-1',
-  large:  'col-span-2 row-span-2',
-  wide:   'col-span-2 row-span-1',
-  tall:   'col-span-1 row-span-2',
-}
-
-// Aspect ratio — drives the card's own height so no grid row height is needed
-const aspectClasses = {
-  small:  'aspect-square',
-  medium: 'aspect-[4/3]',
-  large:  'aspect-[4/3]',   // col+row span-2 so it fills a 2×2 area naturally
-  wide:   'aspect-[16/9]',
-  tall:   'aspect-[3/4]',
-}
-
-export function RoomCard({ room, index, onLearnMore, size = 'medium' }: RoomCardProps) {
-  const [isHovered, setIsHovered] = useState(false)
-  const [isLiked, setIsLiked]     = useState(false)
+export function RoomCard({ room, onLearnMore }: RoomCardProps) {
+  const [isLiked, setIsLiked] = useState(false)
 
   return (
-    <div
-      className={cn(
-        // Grid positioning
-        gridSpanClasses[size],
-        // Aspect ratio on the OUTER element — drives height, no fixed row needed
-        aspectClasses[size],
-        // Relative so absolute children fill it completely
-        "group relative overflow-hidden border border-border bg-card cursor-pointer",
-        "transition-all duration-500 hover:shadow-2xl",
-      )}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-      onClick={() => onLearnMore(room)}
-      role="button"
-      tabIndex={0}
-      onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') onLearnMore(room) }}
-      aria-label={`Explore ${room.title}`}
-    >
-      {/* ── Image fills entire card ── */}
-      <img
-        src={room.image}
-        alt={room.title}
-        className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-      />
-
-      {/* ── Permanent gradient so title is always readable ── */}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent pointer-events-none" />
-
-      {/* ── Like button ── */}
-      <button
-        onClick={(e) => { e.stopPropagation(); setIsLiked(!isLiked) }}
-        className="absolute top-3 right-3 z-20 flex size-8 items-center justify-center text-white transition-all hover:scale-110"
-        aria-label="Like design"
-      >
-        <Heart className={cn("h-4 w-4 drop-shadow", isLiked ? "fill-red-500 text-red-500" : "fill-white/30")} />
-      </button>
-
-      {/* ── Hover overlay ── */}
-      <div
-        className={cn(
-          "absolute inset-0 z-10 flex flex-col items-center justify-center gap-4 p-6 text-center",
-          "bg-[#e99816]/90 transition-opacity duration-400",
-          isHovered ? "opacity-100" : "opacity-0",
-        )}
-      >
-        <h3 className="text-xl font-light tracking-wide text-white">
-          {room.title}
-        </h3>
+    <article className="group min-w-0">
+      <div className="relative aspect-[4/3] overflow-hidden bg-neutral-200">
+        <img
+          src={room.image}
+          alt={room.title}
+          loading="lazy"
+          decoding="async"
+          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035]"
+        />
         <button
-          onClick={(e) => { e.stopPropagation(); onLearnMore(room) }}
-          className="flex items-center gap-2 border-2 border-white px-5 py-2.5 text-sm font-light text-white transition-all hover:bg-white hover:text-[#e99816]"
+          type="button"
+          onClick={() => setIsLiked((liked) => !liked)}
+          aria-label={isLiked ? `Unlike ${room.title}` : `Like ${room.title}`}
+          aria-pressed={isLiked}
+          className="absolute right-4 top-4 flex size-10 items-center justify-center rounded-full bg-white/90 text-neutral-700 shadow-sm backdrop-blur transition-colors hover:bg-white"
         >
-          Explore Design
-          <ArrowRight className="h-4 w-4" />
+          <Heart
+            className={`size-[18px] transition-colors ${
+              isLiked ? "fill-[#e99816] text-[#e99816]" : "text-neutral-700"
+            }`}
+          />
         </button>
       </div>
 
-      {/* ── Default bottom title ── */}
-      <div
-        className={cn(
-          "absolute bottom-0 left-0 right-0 z-10 px-4 py-3 pointer-events-none",
-          "transition-transform duration-400",
-          isHovered ? "translate-y-full" : "translate-y-0",
+      <div className="flex min-h-[218px] flex-col border-b border-neutral-300 py-5">
+        <div className="mb-2 flex items-start justify-between gap-4">
+          <h3 className="text-xl font-medium tracking-tight text-neutral-900">{room.title}</h3>
+          {room.tags?.[0] && (
+            <span className="mt-1 shrink-0 text-[10px] font-medium uppercase tracking-[0.16em] text-[#bd7410]">
+              {room.tags[0]}
+            </span>
+          )}
+        </div>
+        <p className="line-clamp-2 text-sm leading-6 text-neutral-600">{room.description}</p>
+        {room.tags && room.tags.length > 1 && (
+          <p className="mt-3 text-xs tracking-wide text-neutral-500">
+            {room.tags.slice(1).join(" · ")}
+          </p>
         )}
-      >
-        <h3 className="text-base font-semibold text-white drop-shadow">
-          {room.title}
-        </h3>
-        {room.tags && room.tags.length > 0 && (
-          <div className="mt-1 flex flex-wrap gap-1.5">
-            {room.tags.slice(0, 3).map((tag) => (
-              <span key={tag} className="border border-white/50 bg-black/20 px-2 py-0.5 text-[10px] text-white backdrop-blur-sm">
-                {tag}
-              </span>
-            ))}
-          </div>
-        )}
+        <button
+          type="button"
+          onClick={() => onLearnMore(room)}
+          className="mt-auto inline-flex w-fit items-center gap-2 pt-5 text-xs font-semibold uppercase tracking-[0.14em] text-neutral-800 transition-colors hover:text-[#bd7410]"
+        >
+          Learn more
+          <ArrowUpRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+        </button>
       </div>
-    </div>
+    </article>
   )
 }

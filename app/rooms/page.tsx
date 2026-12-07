@@ -27,8 +27,22 @@ export default async function RoomsPage() {
         <RoomsHero subtitle={pageData?.hero_subtitle} title={pageData?.hero_title} description={pageData?.hero_description} ctaText={pageData?.hero_cta_text} secondaryCtaText={pageData?.hero_secondary_cta_text} badgeText={pageData?.hero_badge_text} badgeSubtext={pageData?.hero_badge_subtext} />
 
         {/* Rooms Section */}
-        <section className="py-24 bg-gray-100">
+        <section className="bg-[#f7f5f1] py-20 md:py-28">
           <div className="mx-auto max-w-7xl px-6 md:px-10">
+            <div className="mb-12 flex flex-col gap-5 border-b border-neutral-300 pb-8 md:mb-14 md:flex-row md:items-end md:justify-between">
+              <div>
+                <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-[#bd7410]">
+                  The Sajawat collection
+                </p>
+                <h2 className="max-w-2xl text-3xl font-light tracking-tight text-neutral-900 md:text-5xl">
+                  Thoughtful spaces, made for living.
+                </h2>
+              </div>
+              <p className="max-w-md text-sm leading-6 text-neutral-600 md:text-right">
+                Explore considered interiors for every corner of your home and beyond.
+                Find a room to begin.
+              </p>
+            </div>
             <RoomsClient rooms={rooms} />
           </div>
         </section>
