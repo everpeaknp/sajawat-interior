@@ -3,6 +3,7 @@
 import Link from "next/link"
 import { FooterSection } from "@/components/sections/footer-section"
 import { rooms } from "@/lib/rooms-data-custom"
+import { getRoomStyles } from "@/components/rooms/room-style-data"
 
 interface RoomSubPageProps {
   roomType: string
@@ -13,23 +14,12 @@ interface RoomSubPageProps {
 
 export function RoomSubPage({ roomType, roomName, description, basePath }: RoomSubPageProps) {
   const room = rooms.find((item) => item.id === roomType)
-  const styleCards = [
-    { title: "Nepali Traditional", slug: "nepali-traditional", detail: "Warm materials and handcrafted cultural details." },
-    { title: "Himalayan Minimalist", slug: "himalayan-minimalist", detail: "Calm, uncluttered lines with natural textures." },
-    { title: "Newari Heritage", slug: "newari-heritage", detail: "Rich heritage motifs and traditional craftsmanship." },
-    { title: "Kathmandu Contemporary", slug: "kathmandu-contemporary", detail: "Modern comfort shaped by local character." },
-  ]
+  const styleCards = getRoomStyles(roomType)
   const locationCards = [
     { title: "Kathmandu City", slug: "kathmandu-city", detail: "Smart, space-efficient urban interiors." },
     { title: "Lalitpur Residence", slug: "lalitpur-residence", detail: "Family-friendly comfort with local heritage." },
     { title: "Pokhara Lakeside", slug: "pokhara-lakeside", detail: "Airy spaces inspired by calm lakeside living." },
     { title: "Chitwan Jungle", slug: "chitwan-jungle", detail: "Earthy textures and a grounded natural feel." },
-  ]
-  const styleImages = [
-    "/images/luxury-living-room.png",
-    "/images/luxury-living-room-white-wall.png",
-    "/images/hero-side-1.png",
-    "/images/hero-side-2.png",
   ]
   const locationImages = [
     "/images/hero-side-3.png",
@@ -86,7 +76,7 @@ export function RoomSubPage({ roomType, roomName, description, basePath }: RoomS
                   href={`${basePath}/style/${card.slug}`}
                   className={`group relative overflow-hidden ${index === 0 ? "sm:col-span-2 aspect-[16/10]" : "aspect-[4/5]"}`}
                 >
-                  <img src={styleImages[index]} alt={card.title} className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                  <img src={card.image} alt={card.title} className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
                   <div className="absolute bottom-0 left-0 p-5 text-white">
                     <h3 className="text-xl font-light">{card.title}</h3>

@@ -22,7 +22,7 @@ export default async function RoomsPage() {
   const ctaButtonLink = homePageData?.main_cta_button_link || '/contact'
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="sajawat-rooms-page flex min-h-screen flex-col">
       <main className="flex-grow">
         <RoomsHero subtitle={pageData?.hero_subtitle} title={pageData?.hero_title} description={pageData?.hero_description} ctaText={pageData?.hero_cta_text} secondaryCtaText={pageData?.hero_secondary_cta_text} badgeText={pageData?.hero_badge_text} badgeSubtext={pageData?.hero_badge_subtext} />
 
@@ -43,7 +43,34 @@ export default async function RoomsPage() {
                 Find a room to begin.
               </p>
             </div>
-            <RoomsClient rooms={rooms} />
+            <RoomsClient
+              rooms={rooms.filter((room) =>
+                [
+                  "living-room",
+                  "family-room",
+                  "lounge",
+                  "entertainment-room",
+                  "master-suite",
+                  "guest-bedroom",
+                  "kids-room",
+                  "single-bedroom",
+                  "kitchen",
+                  "dining-room",
+                  "open-kitchen",
+                  "kitchen-dining-area",
+                  "master-bathroom",
+                  "guest-bathroom",
+                  "powder-room",
+                  "home-office",
+                  "study-room",
+                  "creative-workspace",
+                  "cafe",
+                  "restaurant",
+                  "hotel-lobby",
+                  "office-reception",
+                ].includes(room.id)
+              )}
+            />
           </div>
         </section>
 
