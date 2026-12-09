@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { ArrowUpRight, Heart } from "lucide-react"
+import { ArrowRight, Heart } from "lucide-react"
 
 interface RoomCardProps {
   room: {
@@ -19,14 +19,14 @@ export function RoomCard({ room, onLearnMore }: RoomCardProps) {
   const [isLiked, setIsLiked] = useState(false)
 
   return (
-    <article className="group min-w-0">
+    <article className="group min-w-0 cursor-pointer">
       <div className="relative aspect-[4/3] overflow-hidden bg-neutral-200">
         <img
           src={room.image}
           alt={room.title}
           loading="lazy"
           decoding="async"
-          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035]"
+          className="h-full w-full cursor-pointer object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035]"
         />
         <button
           type="button"
@@ -64,7 +64,7 @@ export function RoomCard({ room, onLearnMore }: RoomCardProps) {
           className="mt-auto inline-flex w-fit items-center gap-2 pt-5 text-xs font-semibold uppercase tracking-[0.14em] text-neutral-800 transition-colors hover:text-[#bd7410]"
         >
           Learn more
-          <ArrowUpRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          <ArrowRight className="size-4 cursor-pointer transition-transform duration-200 group-hover:translate-x-0.5" />
         </button>
       </div>
     </article>

@@ -26,6 +26,7 @@ export default async function KitchenStyleGallery({
       collectionLabel="kitchen style collection"
       galleryTitle="Spaces in this style"
       galleryDescription={`Explore the textures, tones, and thoughtful details that bring ${style.title.toLowerCase()} to life.`}
+      relatedStyles={kitchenStyles.filter((item) => item.slug !== slug).slice(0, 3)}
       layout="3-col"
     />
   )

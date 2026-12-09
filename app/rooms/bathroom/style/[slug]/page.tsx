@@ -26,6 +26,7 @@ export default async function BathroomStyleGallery({
       collectionLabel="Bathroom style collection"
       galleryTitle="Spaces in this style"
       galleryDescription={`Explore the finishes and details that bring ${style.title.toLowerCase()} to the bathroom.`}
+      relatedStyles={bathroomStyles.filter((item) => item.slug !== slug).slice(0, 3)}
       layout="3-col"
     />
   )

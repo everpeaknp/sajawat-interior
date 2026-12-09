@@ -57,9 +57,7 @@ export default function RoomsClient({ rooms }: RoomsClientProps) {
     }
 
     const route = routeMap[room.id]
-    if (route) {
-      router.push(route)
-    }
+    router.push(route ?? `/rooms/${room.id}`)
   }
 
   const selectedCategory = roomCategories.find((category) => category.id === activeCategory)

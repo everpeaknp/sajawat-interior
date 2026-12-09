@@ -5,7 +5,7 @@ export default function MasterSuitePage() {
   return (
     <RoomSubPage
       roomType="master-suite"
-      roomName="Master Suite"
+      roomName="Master Bedroom"
       description="Luxurious master suites designed for ultimate comfort."
       basePath="/rooms/master-suite"
     />

@@ -5,7 +5,7 @@ export default function CafePage() {
   return (
     <RoomSubPage
       roomType="cafe"
-      roomName="Café"
+      roomName="Cafe"
       description="Create an inviting café atmosphere with the right design."
       basePath="/rooms/cafe"
     />
