@@ -4,8 +4,10 @@
   "private": true,
   "scripts": {
     "build": "next build",
-    "preview:cloudflare": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
-    "deploy:cloudflare": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "build:cloudflare": "opennextjs-cloudflare build && node scripts/worker-env.mjs",
+    "check:cloudflare": "npm run build:cloudflare && wrangler deploy --dry-run",
+    "preview:cloudflare": "npm run build:cloudflare && wrangler dev --local",
+    "deploy:cloudflare": "npm run build:cloudflare && opennextjs-cloudflare deploy",
     "dev": "next dev",
     "lint": "eslint .",
     "start": "next start"
@@ -70,6 +72,7 @@
     "zod": "3.25.76"
   },
   "devDependencies": {
+    "@cloudflare/workers-types": "5.20261208.1",
     "@tailwindcss/postcss": "^4.1.9",
     "@types/node": "^22",
     "@types/react": "^19",

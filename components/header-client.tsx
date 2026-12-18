@@ -13,7 +13,7 @@ export function HeaderClient({ navItems }: { navItems: NavItem[] }) {
   const [preview, setPreview] = useState<string>()
   const [open, setOpen] = useState<string | null>(null)
   const [mobile, setMobile] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
+  const [pastHero, setPastHero] = useState(false)
   const header = useRef<HTMLElement>(null)
   const toggle = useRef<HTMLButtonElement>(null)
   const hover = useRef<string | null>(null)
@@ -50,18 +50,28 @@ export function HeaderClient({ navItems }: { navItems: NavItem[] }) {
 
   useEffect(close, [pathname])
   useEffect(() => {
+    const hero = document.querySelector("main [data-hero]")
+    if (!hero) {
+      setPastHero(false)
+      return
+    }
+    // Observe the entire scroll section, including the time its contents stay pinned.
+    const observer = new IntersectionObserver(([entry]) => {
+      setPastHero(!entry.isIntersecting && entry.boundingClientRect.bottom <= 1)
+    }, { rootMargin: "-1px 0px 0px" })
+    observer.observe(hero)
+    return () => observer.disconnect()
+  }, [pathname])
+
+  useEffect(() => {
     const desktop = window.matchMedia("(min-width: 64rem)")
-    const scroll = () => setScrolled(window.scrollY > 24)
     const outside = (event: PointerEvent) => {
       if (!header.current?.contains(event.target as Node)) close()
     }
-    scroll()
     desktop.addEventListener("change", close)
-    window.addEventListener("scroll", scroll, { passive: true })
     document.addEventListener("pointerdown", outside)
     return () => {
       desktop.removeEventListener("change", close)
-      window.removeEventListener("scroll", scroll)
       document.removeEventListener("pointerdown", outside)
     }
   }, [])
@@ -84,7 +94,7 @@ export function HeaderClient({ navItems }: { navItems: NavItem[] }) {
 
   return (
     <header ref={header} className="site-header fixed inset-x-0 top-0 z-50"
-      data-solid={scrolled || mobile || !!open}
+      data-solid={pastHero}
       onBlur={event => { if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) close() }}
       onPointerLeave={event => {
         if (event.pointerType === "mouse" && !mobile && !header.current?.matches(":has(:focus-visible)")) {

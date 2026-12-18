@@ -11,7 +11,7 @@ export async function requestConsultation(form: FormData) {
   }
   try {
     const customer = await currentCustomer()
-    if (!addLead(result.data, customer?.id)) return { error: "Please wait a few minutes before making another request." }
+    if (!(await addLead(result.data, customer?.id))) return { error: "Please wait a few minutes before making another request." }
     return { error: "" }
   } catch {
     return { error: "We couldn’t save this request. Please try again later or email the studio." }

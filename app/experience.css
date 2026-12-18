@@ -56,11 +56,18 @@
 .header-bar { height: var(--header-height); }
 .header-booking { background: var(--foreground); color: white; }
 .header-booking:hover { background: #504b41; }
-body:has(main [data-hero="photo"]) .site-header[data-solid="false"] {
-  color: white;
+body:has(main [data-hero]) .site-header[data-solid="false"] {
   background: transparent;
   border-color: transparent;
 }
+body:has(main [data-hero="photo"]) .site-header[data-solid="false"] {
+  color: white;
+  text-shadow: 0 1px 4px rgb(0 0 0 / .6);
+}
+body:has(#hero[data-hero="light"]) .site-header[data-solid="false"] .header-bar {
+  text-shadow: 0 0 2px white, 0 0 5px white, 0 0 10px white;
+}
+.header-booking, .mega-menu { text-shadow: none; }
 body:has(main [data-hero="photo"]) .site-header[data-solid="false"] .header-booking {
   background: white;
   color: var(--foreground);
@@ -99,6 +106,8 @@ body:has(main [data-hero="photo"]) .site-header[data-solid="false"] .header-book
     overflow-y: auto;
     overscroll-behavior: contain;
     background: white;
+    color: var(--foreground);
+    text-shadow: none;
     padding: 0 clamp(1.5rem, 5vw, 5rem) 2rem;
     border-bottom: 1px solid var(--border);
   }
@@ -111,10 +120,20 @@ body:has(main [data-hero="photo"]) .site-header[data-solid="false"] .header-book
   *, *::before, *::after { transition-duration: 0s !important; animation-duration: .01ms !important; animation-delay: 0s !important; }
 }
 
-/* The homepage uses the original archive's hero-image-reveal and hero-caption-reveal keyframes. */
-body:has(#hero[data-hero="light"]) .site-header[data-solid="false"] {
-  background: linear-gradient(white, rgb(255 255 255 / .84) 55%, transparent);
-  border-color: transparent;
+/* The photos move behind the navigation only after the sticky gallery releases. */
+@supports (animation-timeline: view()) {
+  #hero { view-timeline-name: --home-hero; view-timeline-inset: 0; }
+  .hero-photos {
+    mask-image: linear-gradient(to bottom, rgb(0 0 0 / .28) 48%, black 50%);
+    mask-size: 100% 200%;
+    animation: hero-exit linear both;
+    animation-timeline: --home-hero;
+    animation-range: exit 0% exit 100%;
+  }
+  @keyframes hero-exit {
+    from { mask-position: 0 calc(100% + var(--header-height)); }
+    to { mask-position: 0 var(--header-height); }
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
   .archive-letter { opacity: 0; animation: archive-type .05s forwards; }
@@ -183,7 +202,5 @@ html:has(dialog[open]) { overflow: hidden; }
   to { transform: scaleY(0); }
 }
 
-/* Keep the stage controls clear on smaller screens. */
-@media (width < 80rem) {
-  body:has(#timing[data-visible="true"]) .scroll-to-top { visibility: hidden; }
-}
+/* Keep floating shortcuts clear of the stage controls. */
+body:has(#timing[data-visible="true"]) :is(.scroll-to-top, .floating-chat) { visibility: hidden; }

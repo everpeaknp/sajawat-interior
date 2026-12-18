@@ -5,6 +5,8 @@
   "compatibility_date": "2026-12-08",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "vars": { "STUDIO_DB_DRIVER": "d1" },
+  "d1_databases": [{ "binding": "DB", "database_name": "sajawat-interior-db" }],
   "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "sajawat-interior" }],
   "images": { "binding": "IMAGES" }
 }

@@ -1,18 +1,17 @@
 import "server-only"
-import { DatabaseSync } from "node:sqlite"
+import type { DatabaseSync } from "node:sqlite"
+import type { D1Database } from "@cloudflare/workers-types"
+import { getCloudflareContext } from "@opennextjs/cloudflare"
 import { mkdirSync } from "node:fs"
-import { dirname, resolve } from "node:path"
+import { dirname } from "node:path"
 
-let connection: DatabaseSync | undefined
+declare global {
+  interface CloudflareEnv {
+    DB: D1Database
+  }
+}
 
-export function db() {
-  if (connection) return connection
-  const path = resolve(process.env.LEADS_DB_PATH || ".data/leads.sqlite")
-  mkdirSync(dirname(path), { recursive: true, mode: 0o700 })
-  const sql = new DatabaseSync(path)
-  sql.exec(`
-    PRAGMA busy_timeout = 5000;
-    PRAGMA foreign_keys = ON;
+const schema = `
     CREATE TABLE IF NOT EXISTS leads (
       id INTEGER PRIMARY KEY, created TEXT DEFAULT CURRENT_TIMESTAMP,
       name TEXT NOT NULL, phone TEXT NOT NULL, email TEXT NOT NULL,
@@ -40,7 +39,68 @@ export function db() {
       customer_id INTEGER NOT NULL REFERENCES customers(id) ON DELETE CASCADE
     );
     CREATE INDEX IF NOT EXISTS requests_by_customer ON customer_requests(customer_id, lead_id);
-  `)
+`
+
+let connection: DatabaseSync | undefined
+let schemaReady = false
+
+function localDatabase() {
+  if (connection) return connection
+  // Keep the Node-only SQLite module out of the Worker bundle.
+  const { DatabaseSync } = process.getBuiltinModule("node:sqlite") as typeof import("node:sqlite")
+  const path = process.env.LEADS_DB_PATH || ".data/leads.sqlite"
+  mkdirSync(dirname(path), { recursive: true, mode: 0o700 })
+  const sql = new DatabaseSync(path)
+  sql.exec("PRAGMA busy_timeout = 5000; PRAGMA foreign_keys = ON;" + schema)
   connection = sql
   return sql
+}
+
+async function workerDatabase() {
+  if (process.env.STUDIO_DB_DRIVER !== "d1") return null
+  const { DB } = getCloudflareContext().env
+  if (!DB) throw new Error("Missing Cloudflare D1 binding DB")
+  // Keep bindings and pending I/O scoped to the current request.
+  if (!schemaReady) {
+    const statements = schema.split(";").map(s => s.trim()).filter(Boolean)
+    await DB.batch(statements.map(s => DB.prepare(s)))
+    schemaReady = true
+  }
+  return DB
+}
+
+type Value = string | number
+export type Statement = [string, ...Value[]]
+
+export async function all<T>(query: string, ...args: Value[]): Promise<T[]> {
+  const db = await workerDatabase()
+  if (db) return (await db.prepare(query).bind(...args).all<T>()).results
+  return localDatabase().prepare(query).all(...args) as T[]
+}
+
+export async function first<T = Record<string, Value>>(query: string, ...args: Value[]) {
+  return (await all<T>(query, ...args))[0]
+}
+
+// Both drivers commit the whole batch or roll it back, including account links.
+export async function batch(...statements: Statement[]) {
+  const db = await workerDatabase()
+  if (db) {
+    const results = await db.batch(statements.map(([query, ...args]) => db.prepare(query).bind(...args)))
+    return results.map(({ meta }) => ({ changes: meta.changes, lastInsertRowid: meta.last_row_id }))
+  }
+  const sql = localDatabase()
+  sql.exec("BEGIN IMMEDIATE")
+  try {
+    const results = statements.map(([query, ...args]) => sql.prepare(query).run(...args))
+    sql.exec("COMMIT")
+    return results
+  } catch (error) {
+    sql.exec("ROLLBACK")
+    throw error
+  }
+}
+
+export async function run(...statement: Statement) {
+  return (await batch(statement))[0]
 }

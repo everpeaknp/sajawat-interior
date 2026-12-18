@@ -80,7 +80,7 @@ export function HeroSection() {
     <section data-hero="light" id="hero" ref={sectionRef} className="relative bg-transparent">
       {/* Sticky container for scroll animation */}
       <div className="sticky top-0 h-svh min-h-140">
-        <div className="relative flex h-full w-full items-center justify-center overflow-hidden">
+        <div className="hero-photos relative flex h-full w-full items-center justify-center overflow-hidden">
           {/* Bento Grid Container */}
           <div
             className="relative flex h-full w-full items-stretch justify-center"

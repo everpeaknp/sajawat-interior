@@ -1,9 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   devIndicators: false,
-  typescript: {
-    ignoreBuildErrors: true,
-  },
+  outputFileTracingExcludes: { "/*": [".data/**/*", ".wrangler/**/*", ".env*"] },
   images: {
     unoptimized: false,
     remotePatterns: [

@@ -11,7 +11,7 @@ export function createKitchen(canvas: HTMLCanvasElement, initial: number) {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5))
   const scene = new THREE.Scene()
   const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 1, 2000)
-  const center = new THREE.Vector3(160, 63, 140)
+  const center = new THREE.Vector3(160, 68, 140)
   const cube = new THREE.BoxGeometry()
   const edges = new THREE.EdgesGeometry(cube)
   const outline = new THREE.LineBasicMaterial({ color: ink })
@@ -213,7 +213,7 @@ export function createKitchen(canvas: HTMLCanvasElement, initial: number) {
   function draw(p: number) {
     progress = p
     const angle = Math.PI / 4 - .24 * Math.sin(p * Math.PI / 2)
-    const pitch = .38 + .13 * Math.sin(p * Math.PI / 4)
+    const pitch = .34 + .09 * Math.sin(p * Math.PI / 4)
     const horizontal = Math.sqrt(1 - pitch ** 2)
     camera.position.set(Math.sin(angle)*horizontal, pitch, Math.cos(angle)*horizontal)
       .multiplyScalar(800).add(center)
@@ -245,7 +245,8 @@ export function createKitchen(canvas: HTMLCanvasElement, initial: number) {
     const w = canvas.clientWidth, h = canvas.clientHeight
     if (!w || !h) return
     renderer.setSize(w, h, false)
-    const scale = Math.max(490 / w, 388 / h)
+    // Fit the room and dimension labels throughout the camera sweep.
+    const scale = Math.max(472 / w, 348 / h)
     camera.left = -(camera.right = w * scale / 2)
     camera.bottom = -(camera.top = h * scale / 2)
     camera.updateProjectionMatrix()

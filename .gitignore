@@ -28,9 +28,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
-<<<<<<< HEAD
-=======
 
 # Local consultation enquiries and staff sessions
 /.data/
->>>>>>> a293113 (added service page in 3d model)

@@ -36,8 +36,8 @@ const visitSteps = [
 export default function ServicesPage() {
   return (
     <>
-      <main className="pt-(--header-height)">
-        <ProjectTimeline fullWidth />
+      <main>
+        <ProjectTimeline hero />
         <section className="bg-white">
           <div className="site-width grid items-center gap-10 py-12 md:grid-cols-2 md:py-16">
             <div className="services-intro">
