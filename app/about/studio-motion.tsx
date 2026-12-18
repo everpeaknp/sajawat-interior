@@ -27,25 +27,25 @@ export function StudioPanorama() {
   )
 }
 
-// The lines trace the mountain skyline and reflections as the story comes into view.
-export function PokharaProfile() {
+export function StoryPhotos() {
   const scene = useRef<HTMLDivElement>(null)
   const enabled = useMotionEnabled()
-  const { scrollYProgress } = useScroll({ target: scene, offset: ["start 95%", "end 55%"] })
-  const peaks = useTransform(scrollYProgress, [0, .72], [0, 1])
-  const hills = useTransform(scrollYProgress, [.18, .9], [0, 1])
-  const lake = useTransform(scrollYProgress, [.48, 1], [0, 1])
+  const { scrollYProgress } = useScroll({ target: scene, offset: ["start end", "end start"] })
+  const offset = useTransform(scrollYProgress, [0, 1], ["12%", "-12%"])
+
   return (
-    <div ref={scene} aria-hidden className="mt-6 max-w-sm md:mt-10">
-      <svg viewBox="0 0 450 170" fill="none" stroke="currentColor" strokeWidth="1.3"
-        strokeLinejoin="round" strokeLinecap="round" className="w-full text-[#8b745b]">
-        <motion.path style={enabled ? { pathLength: peaks } : {}}
-          d="M2 114 34 93 45 95 63 76 87 89 118 55 127 63 142 49 159 72 169 67 196 85 213 65 226 61 247 33 263 6 275 30 289 18 299 52 317 74 327 67 347 90 369 79 379 84 394 67 421 91 446 96" />
-        <motion.path style={enabled ? { pathLength: hills } : {}}
-          d="M262 9 260 45 241 60 234 82 215 92 M274 31 283 61 292 71 306 94 M142 50 130 88 117 92 M63 79 72 99 M395 69 387 101 M11 127Q41 98 98 97T212 116Q247 104 294 99T436 124 M45 132Q95 104 148 107T255 129Q365 95 423 132" />
-        <motion.path style={enabled ? { pathLength: lake } : {}}
-          d="M5 133H445 M113 142H251 M270 142H369 M173 151H306 M201 160H235" />
-      </svg>
+    <div ref={scene} className="relative mx-auto aspect-[6/5] w-full max-w-xl">
+      <div data-arrive="frame" className="absolute inset-0 bottom-[9%] left-[21%] overflow-hidden">
+        <Image src="/images/studio/worktable.webp" alt="Floor plans, timber samples and woven fabric on a designer’s worktable"
+          data-depth="photo" fill sizes="(min-width: 768px) 36vw, 70vw" className="object-cover object-top" />
+      </div>
+      <motion.div style={enabled ? { y: offset } : undefined}
+        className="absolute bottom-0 left-0 aspect-[4/3] w-[56%] bg-white p-1.5 sm:p-2.5">
+        <div className="relative size-full">
+          <Image src="/design-ideas/nepali-minimalist.jpg" alt="A sunlit sitting room with timber beams and woven chairs"
+            fill sizes="(min-width: 768px) 24vw, 50vw" className="object-cover" />
+        </div>
+      </motion.div>
     </div>
   )
 }

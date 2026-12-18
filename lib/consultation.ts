@@ -14,14 +14,6 @@ export function todayInNepal() {
   return new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Kathmandu" }).format(new Date())
 }
 
-export const visitSteps = [
-  { title: "Request a date", description: "Share the site address, rooms and preferred date. We’ll call to agree on a time and confirm the visit fee before travelling." },
-  { title: "Prepare the space", description: "Arrange access to each room and any required building permissions. Bring available floor plans, inspiration photos and a rough budget." },
-  { title: "Walk through together", description: "Show the designer what works, what you’d like to change and any furniture or finishes you want to keep." },
-  { title: "Measurements and photos", description: "We measure key dimensions, note daylight and existing fixtures, and photograph the space with your permission." },
-  { title: "Review the recommendations", description: "Allow 3–5 days after the visit for measurements, observations and initial recommendations. We then review the scope together before preparing a quotation." },
-]
-
 export const coreServices = [
   {
     title: "Space planning", image: "/images/hero-interior-left-2.png", path: "/services/space-planning",

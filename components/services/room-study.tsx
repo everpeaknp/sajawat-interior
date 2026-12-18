@@ -9,7 +9,7 @@ import { ImageIcon, PencilRuler } from "lucide-react"
 function RoomDrawing() {
   return (
     <svg aria-hidden viewBox="0 0 1376 768" preserveAspectRatio="xMidYMid slice"
-      className="absolute inset-0 size-full bg-[#f2eee4]" fill="none" stroke="#655744"
+      className="absolute inset-0 size-full bg-white" fill="none" stroke="#655744"
       strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <g strokeWidth="1.2" opacity=".5">
         <path d="M0 727 453 498H1189L1376 598M0 372 357 349V393M0 385 349 360"/>
@@ -72,7 +72,7 @@ export function RoomStudy() {
   }
 
   return (
-    <div className="relative isolate overflow-hidden bg-(--paper)">
+    <div className="relative isolate overflow-hidden bg-white">
       <div className="relative aspect-[4/3] w-full" ref={frame}>
         <Image src="/design-ideas/mongolian-modern.jpg" alt="Living room with timber ceiling and woven textiles"
           priority fill sizes="(min-width: 768px) 46vw, 90vw" className="object-cover" />

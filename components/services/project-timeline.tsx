@@ -211,6 +211,7 @@ export function ProjectTimeline({ fullWidth = false }: { fullWidth?: boolean }) 
           })}
         </ol>
         <div className={styles.steps}>
+          <span aria-hidden style={{ transform: `scaleX(${(stage + 1) / stages.length})` }} />
           {stages.map(({title}, i) => (
             <button key={title} type="button" aria-label={title} aria-current={stage === i ? "step" : undefined}
               onClick={() => select(i)} />

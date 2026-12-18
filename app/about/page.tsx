@@ -3,8 +3,8 @@
 import Link from "next/link"
 import { FooterSection } from "@/components/sections/footer-section"
 import { ArrowRight } from "lucide-react"
-import { PokharaProfile, StudioPanorama } from "./studio-motion"
-
+import { StoryPhotos, StudioPanorama } from "./studio-motion"
+import { TeamGallery } from "./team-gallery"
 import { Fragment, useState } from "react"
 import { PhotoTransition } from "@/components/photo-transition"
 
@@ -37,33 +37,6 @@ export default function AboutPage() {
     },
   ]
 
-  const team = [
-    {
-      name: "Aarav Sharma",
-      role: "Lead Designer",
-      description:
-        "Leads the design brief and turns daily routines into layouts, drawing on over ten years of experience.",
-    },
-    {
-      name: "Priya Rai",
-      role: "Architectural Specialist",
-      description:
-        "Reviews daylight, circulation and material choices to make each room comfortable throughout the day.",
-    },
-    {
-      name: "Kushagra Bhatta",
-      role: "Design Director",
-      description:
-        "Guides the project concept, from the first mood board to the final selection of furniture and finishes.",
-    },
-    {
-      name: "Rina Gurung",
-      role: "Interior Consultant",
-      description:
-        "Helps clients compare options, clarify priorities and prepare for their first site visit.",
-    },
-  ]
-
   return (
     <>
       <main>
@@ -92,34 +65,43 @@ export default function AboutPage() {
           </nav>
         </section>
 
-        <section id="story" className="site-width section-space grid gap-9 lg:grid-cols-[1fr_1.18fr] lg:gap-24">
-          <div className="self-start lg:sticky lg:top-32">
-            <p className="eyebrow mb-5 text-muted-foreground">Our story</p>
-            <h2 className="section-title max-w-md">How we started</h2>
-            <PokharaProfile />
-          </div>
-          <div className="max-w-2xl space-y-5 leading-7 text-muted-foreground">
-            <p data-arrive="">Sajawat began as a small studio with a simple question. How can a room feel unmistakably
-              yours and still change as your needs do? In a family home, that can mean a dining table
-              that doubles as a study space or a kitchen with room for several people to cook together.</p>
-            <p data-arrive="">That same attention to everyday use guides our commercial work. We trace the route from
-              a café counter to the tables, check where daylight falls on office desks and plan storage
-              before choosing finishes. We pair timber, woven textures and local motifs with clean, practical layouts.</p>
-            <div id="vision" data-arrive="list" className="grid gap-7 border-t pt-7 sm:grid-cols-2">
-              <div>
-                <h3 className="mb-3 text-xl text-foreground">Our mission</h3>
-                <p>We guide you from the first sketch to installation, reviewing layouts, samples and costs with you before work starts.</p>
-              </div>
-              <div>
-                <h3 className="mb-3 text-xl text-foreground">Our vision</h3>
-                <p>To create spaces that carry the character of Nepal and adapt to the people who use them over time.</p>
-              </div>
+        <section id="story" aria-labelledby="story-heading" className="site-width section-space">
+          <div className="grid items-center gap-10 md:grid-cols-[.92fr_1.08fr] lg:gap-20">
+            <div className="max-w-lg">
+              <h2 id="story-heading" className="section-title mb-6">Our story</h2>
+              <p data-arrive="" className="text-xl leading-snug tracking-tight lg:text-2xl">
+                Sajawat began in a small studio in Pokhara. We wanted to know how a room could feel
+                unmistakably yours and still change with you.
+              </p>
+              <p data-arrive="" className="mt-5 leading-7 text-muted-foreground">
+                We started with everyday routines. A dining table becomes a study desk after breakfast.
+                A kitchen needs space for two generations to cook together.
+              </p>
+              <p data-arrive="" className="mt-4 leading-7 text-muted-foreground">
+                We bring that same attention to cafés and offices. We walk the route from the counter
+                to the tables and follow the daylight across a desk before we choose the finishes.
+              </p>
             </div>
-            <div data-arrive="" className="border-t pt-7">
-              <h3 className="mb-3 text-xl text-foreground">Our approach</h3>
-              <p>We work with you to sketch different layouts, compare samples and decide which
-                details to keep. A family heirloom or a favourite textile can guide the proportions
-                and colours of a room.</p>
+            <StoryPhotos />
+          </div>
+          <div id="vision" data-arrive="list" className="mt-14 grid scroll-mt-10 gap-8 md:grid-cols-3 lg:mt-20 lg:gap-16">
+            <div>
+              <h3 className="mb-3 text-2xl">Our mission</h3>
+              <p className="leading-7 text-muted-foreground">
+                We guide you from the first sketch to installation, reviewing layouts, samples and costs with you before work starts.
+              </p>
+            </div>
+            <div>
+              <h3 className="mb-3 text-2xl">Our vision</h3>
+              <p className="leading-7 text-muted-foreground">
+                We want homes and workplaces to reflect the character of Nepal and adapt to the people who use them.
+              </p>
+            </div>
+            <div>
+              <h3 className="mb-3 text-2xl">Our approach</h3>
+              <p className="leading-7 text-muted-foreground">
+                We start with what you want to keep. A family heirloom or a favourite textile can guide the proportions and colours of a room.
+              </p>
             </div>
           </div>
         </section>
@@ -151,19 +133,13 @@ export default function AboutPage() {
         </section>
 
         <section id="team" className="site-width section-space">
-          <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+          <div className="mb-8 flex flex-wrap items-center justify-between gap-3 md:mb-10">
             <h2 className="section-title">Meet the team</h2>
-            <Link className="text-link" href="/services">Our services <ArrowRight size={18} /></Link>
+            <Link className="inline-flex items-center gap-2 py-2 text-sm hover:text-(--accent)" href="/services">
+              Our services <ArrowRight size={16} />
+            </Link>
           </div>
-          <div className="divide-y border-y" data-arrive="list">
-            {team.map(member => (
-              <article key={member.name} className="grid items-baseline gap-2 py-7 md:grid-cols-[1fr_1fr_2fr] md:gap-8">
-                <h3 className="text-2xl">{member.name}</h3>
-                <p className="text-sm text-[#80664b]">{member.role}</p>
-                <p className="max-w-lg leading-6 text-muted-foreground">{member.description}</p>
-              </article>
-            ))}
-          </div>
+          <TeamGallery />
         </section>
       </main>
       <FooterSection />
