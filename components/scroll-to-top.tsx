@@ -10,7 +10,7 @@ export function ScrollToTop() {
 
   // Scroll to top on page change
   useEffect(() => {
-    window.scrollTo(0, 0);
+    if (!window.location.hash) window.scrollTo(0, 0);
   }, [pathname]);
 
   // Show button on scroll
@@ -30,15 +30,16 @@ export function ScrollToTop() {
   const scrollToTop = () => {
     window.scrollTo({
       top: 0,
-      behavior: "smooth"
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"
     });
   };
 
   return (
     <button
       type="button"
+      disabled={!isVisible}
       onClick={scrollToTop}
-      className={`fixed bottom-8 right-6 md:right-10 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-foreground text-background shadow-lg transition-all duration-300 hover:scale-110 hover:bg-[#e99816] focus:outline-none focus:ring-2 focus:ring-[#e99816] focus:ring-offset-2 ${
+      className={`scroll-to-top fixed bottom-8 right-6 md:right-10 z-40 flex h-11 w-11 items-center justify-center rounded-full bg-foreground text-background transition-all duration-300 hover:bg-stone-700 focus:outline-none focus:ring-2 focus:ring-foreground focus:ring-offset-2 ${
         isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10 pointer-events-none"
       }`}
       aria-label="Scroll to top"

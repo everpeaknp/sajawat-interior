@@ -1,5 +1,3 @@
-"use client"
-
 import { FooterSection } from "@/components/sections/footer-section"
 import { AsymmetricGrid } from "@/components/ui/asymmetric-grid"
 
@@ -17,38 +15,20 @@ export default function OfficeWorkspacePage() {
   return (
     <div className="flex min-h-screen flex-col">
       <main className="flex-grow">
-        <section className="py-32 bg-gradient-to-br from-gray-50 via-white to-gray-100">
-          <div className="mx-auto max-w-7xl px-6 md:px-10">
+        <section className="pt-36 pb-16 md:pt-44 md:pb-20 bg-(--paper)">
+          <div className="site-width">
             <div className="text-center">
-              <h1
-                className="mb-6 text-5xl font-light text-foreground md:text-6xl"
-                style={{
-                  fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", sans-serif',
-                  WebkitFontSmoothing: 'antialiased',
-                  MozOsxFontSmoothing: 'grayscale',
-                  letterSpacing: '0.02em',
-                }}
-              >
-                Office & Workspace Design
-              </h1>
-              <p
-                className="mx-auto max-w-2xl text-lg text-muted-foreground"
-                style={{
-                  fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", sans-serif',
-                  WebkitFontSmoothing: 'antialiased',
-                  MozOsxFontSmoothing: 'grayscale',
-                  fontWeight: 300,
-                }}
-              >
-                Productive and inspiring workspaces designed for modern professionals and teams.
+              <h1 className="mb-6 page-title">Office & Workspace Design</h1>
+              <p className="mx-auto max-w-2xl text-lg text-muted-foreground">
+                We map where people work together, where they take calls and how daylight falls across their desks.
               </p>
             </div>
           </div>
         </section>
 
-        <section className="py-24 bg-white">
-          <div className="mx-auto max-w-7xl px-6 md:px-10">
-            <AsymmetricGrid images={officeWorkspaceImages} />
+        <section className="section-space bg-white">
+          <div className="site-width">
+            <AsymmetricGrid collection="workspace" images={officeWorkspaceImages} />
           </div>
         </section>
       </main>

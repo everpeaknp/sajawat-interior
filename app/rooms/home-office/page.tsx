@@ -6,7 +6,6 @@ export default function HomeOfficePage() {
     <RoomSubPage
       roomType="home-office"
       roomName="Home Office"
-      description="Productive and stylish home office designs."
       basePath="/rooms/home-office"
     />
   )

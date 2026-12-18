@@ -51,6 +51,7 @@ export default function TeamMemberCard({
         img.onload = () => {
           const canvas = document.createElement('canvas')
           const ctx = canvas.getContext('2d')
+          if (!ctx) return
           canvas.width = img.width
           canvas.height = img.height
           ctx.drawImage(img, 0, 0)
@@ -157,7 +158,7 @@ export default function TeamMemberCard({
               <ArrowRight
                 size={22}
                 className={cn(
-                  'text-white transition-all duration-300 group-hover:-rotate-45 group-hover:text-white',
+                  'text-white transition-all duration-300 group-hover:translate-x-1 group-hover:text-white',
                   isPositionRight && 'rotate-180 group-hover:rotate-225'
                 )}
               />

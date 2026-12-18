@@ -25,7 +25,6 @@ export default async function LivingRoomStyleGallery({
       backLabel="All living room styles"
       collectionLabel="Living room style collection"
       galleryTitle="Spaces in this style"
-      galleryDescription={`Explore the textures, tones, and thoughtful details that bring ${style.title.toLowerCase()} to life.`}
       relatedStyles={livingRoomStyles.filter((item) => item.slug !== slug).slice(0, 3)}
       layout="3-col"
     />

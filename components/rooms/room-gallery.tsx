@@ -1,10 +1,12 @@
 "use client"
 
+import { InteriorImage } from "@/components/interior-image"
 import Link from "next/link"
 import { FooterSection } from "@/components/sections/footer-section"
 import { rooms } from "@/lib/rooms-data-custom"
-import { ArrowLeft, Heart, Share2, ZoomIn } from "lucide-react"
-import { useEffect, useState } from "react"
+import { ArrowLeft, ArrowRight } from "lucide-react"
+import { PhotoButton, PhotoViewer } from "@/components/photo-viewer"
+import { useState } from "react"
 
 type GalleryImage = {
   image: string
@@ -14,7 +16,7 @@ type GalleryImage = {
   aspect?: string
 }
 
-// Matches backend GALLERY_LAYOUT_CHOICES and frontend GalleryLayout type
+// Supported gallery grid layouts.
 type GalleryLayout = "4-col" | "3-col" | "2-col" | "masonry"
 
 // Grid classes per layout — same as gallery.tsx
@@ -50,7 +52,6 @@ type RoomGalleryProps = {
   backLabel: string
   collectionLabel: string
   galleryTitle: string
-  galleryDescription: string
   showFilters?: boolean
   relatedStyles?: readonly {
     slug: string
@@ -69,12 +70,11 @@ export function RoomGallery({
   backLabel,
   collectionLabel,
   galleryTitle,
-  galleryDescription,
   showFilters = false,
   relatedStyles,
   layout = "masonry",
 }: RoomGalleryProps) {
-  const [selectedImage, setSelectedImage] = useState<GalleryImage | null>(null)
+  const [selectedImage, setSelectedImage] = useState<number | null>(null)
   const [activeFilter, setActiveFilter] = useState("all")
   const baseRoomHref = backHref.split("#")[0]
   const isStyleDetail = relatedStyles !== undefined
@@ -86,6 +86,9 @@ export function RoomGallery({
   ]
   const roomType = baseRoomHref.replace("/rooms/", "")
   const roomGalleryImages = rooms.find((room) => room.id === roomType)?.galleryImages ?? []
+  const fallbackImages = [...roomGalleryImages, "/design-ideas/nepali-minimalist.jpg", "/design-ideas/mongolian-modern.jpg",
+    "/design-ideas/newari-fusion.jpg", "/design-ideas/nepali-biophilic.jpg"]
+  const fallbackFor = (index: number) => fallbackImages[index % fallbackImages.length]
   const estimatedPriceRanges: Record<string, readonly [number, number]> = {
     "living-room": [350000, 1200000],
     bedroom: [250000, 800000],
@@ -161,40 +164,32 @@ export function RoomGallery({
   const visibleGallery = isStyleDetail ? distinctGallery : gallery
   const estimatedPrice = isStyleDetail ? getEstimatedPrice(roomType, title) : null
 
-  useEffect(() => {
-    if (!selectedImage) return
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setSelectedImage(null)
-    }
-    document.addEventListener("keydown", handleKeyDown)
-    return () => document.removeEventListener("keydown", handleKeyDown)
-  }, [selectedImage])
-
   const categories = ["all", ...new Set(visibleGallery.map(i => i.category).filter(Boolean))]
 
   const filteredGallery = activeFilter === "all"
     ? visibleGallery
     : visibleGallery.filter(i => i.category === activeFilter || i.location === activeFilter)
 
-  const gridClass = layoutGrid[layout]
-  const defaultAspect = layoutAspect[layout]
+  const photos = filteredGallery.map((item, i) => ({ ...item, fallback: fallbackFor(i) }))
+  const gridClass = photos.length === 1 ? "grid-cols-1" : layoutGrid[photos.length === 4 ? "2-col" : layout]
+  const defaultAspect = photos.length === 1 ? "aspect-[4/3] md:aspect-[2/1]" : photos.length === 4 ? "aspect-[4/3]" : layoutAspect[layout]
 
   return (
     <div className="flex min-h-screen flex-col">
       <main className="flex-grow">
 
         {/* ── Hero ── */}
-        <section className="relative isolate flex min-h-[520px] items-end overflow-hidden bg-stone-900 md:min-h-[620px]">
-          <div className="absolute inset-0 -z-20 h-full w-full">
-            <img
+        <section data-hero="photo" className="relative isolate flex min-h-[520px] items-end overflow-hidden bg-stone-900 md:min-h-[620px]">
+          <div data-depth="hero" className="absolute inset-0 -z-20 h-full w-full">
+            <InteriorImage fallback={fallbackFor(0)}
               src={visibleGallery[0]?.image || "/images/luxury-living-room.png"}
               alt={visibleGallery[0]?.alt || title}
-              className="h-full w-full object-cover scale-105 animate-[kenBurns_1.5s_ease-out_forwards]"
+              className="h-full w-full object-cover"
             />
           </div>
           <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/75 via-black/25 to-black/10" />
 
-          <div className="mx-auto w-full max-w-7xl px-6 pb-14 pt-36 md:px-10 md:pb-20 animate-[fadeInUp_0.8s_ease-out_0.3s_forwards] opacity-0">
+          <div className="mx-auto w-full max-w-7xl px-6 pb-14 pt-36 md:px-10 md:pb-20" data-arrive="list">
             <Link
               href={backHref}
               className="mb-10 inline-flex items-center gap-2 text-sm text-white/80 transition hover:text-white"
@@ -202,47 +197,38 @@ export function RoomGallery({
               <ArrowLeft className="h-4 w-4" />
               {backLabel}
             </Link>
-            <p className="mb-4 text-xs font-medium uppercase tracking-[0.28em] text-white/75">
+            <p className="mb-4 text-xs font-medium uppercase tracking-[.14em] text-white/75">
               {collectionLabel}
             </p>
-            <h1 className="mb-5 max-w-3xl text-4xl font-light tracking-tight text-white md:text-6xl">
+            <h1 className="mb-5 max-w-3xl text-4xl font-normal tracking-tight text-white md:text-6xl">
               {title}
             </h1>
-            <p className="max-w-2xl text-base leading-7 text-white/85 font-light md:text-lg">
+            <p className="max-w-2xl text-base leading-7 text-white/85 font-normal md:text-lg">
               {description}
             </p>
           </div>
         </section>
 
         {/* ── Gallery ── */}
-        <section className="bg-[#faf9f6] px-6 py-16 md:px-10 md:py-24">
+        <section className="bg-(--paper) px-6 py-16 md:px-10 md:py-24">
           <div className="mx-auto max-w-7xl">
 
-            {/* Header */}
-            <div className="mb-10 flex flex-col justify-between gap-4 md:mb-14 md:flex-row md:items-end">
-              <div>
-                <p className="mb-3 text-xs font-medium uppercase tracking-[0.24em] text-stone-500">
-                  The inspiration gallery
-                </p>
-                <h2 className="text-3xl font-light text-stone-900 md:text-4xl">
-                  {galleryTitle}
-                </h2>
-              </div>
-              <p className="max-w-md text-sm leading-6 text-stone-600 font-light">
-                {galleryDescription}
-              </p>
+            <div className="mb-9 flex flex-wrap items-end justify-between gap-3">
+              <h2 className="section-title">{galleryTitle}</h2>
+              <p aria-live="polite" className="text-sm text-muted-foreground">{photos.length} {photos.length === 1 ? "photo" : "photos"}</p>
             </div>
 
             {/* Filters */}
-            {showFilters && categories.length > 1 && (
+            {showFilters && categories.length > 2 && (
               <div className="mb-8 flex flex-wrap gap-3">
                 {categories.map((cat) => (
                   <button
                     key={cat}
+                    aria-pressed={activeFilter === cat}
                     onClick={() => setActiveFilter(cat!)}
                     className={`px-4 py-2 text-sm font-medium transition-all ${
                       activeFilter === cat
-                        ? "bg-[#e99816] text-white"
+                        ? "bg-foreground text-white"
                         : "bg-white text-stone-700 hover:bg-stone-100"
                     }`}
                   >
@@ -261,61 +247,13 @@ export function RoomGallery({
                   : defaultAspect
 
                 // Masonry: first card spans 2 cols
-                const spanClass = layout === "masonry" && index === 0
+                const spanClass = layout === "masonry" && photos.length > 4 && index === 0
                   ? "sm:col-span-2"
                   : ""
 
                 return (
-                  <figure
-                    key={`${item.image}-${index}`}
-                    className={`group relative block overflow-hidden bg-stone-200 cursor-pointer transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl ${aspect} ${spanClass}`}
-                    onClick={() => setSelectedImage(item)}
-                  >
-                    <img
-                      src={item.image}
-                      alt={item.alt}
-                      loading={index < 4 ? "eager" : "lazy"}
-                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-
-                    {/* Gradient */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent pointer-events-none" />
-
-                    {/* Hover overlay */}
-                    <div className="absolute inset-0 flex flex-col justify-end p-5
-                      bg-gradient-to-t from-black/80 to-transparent
-                      opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                      <div className="flex items-end justify-between
-                        translate-y-3 opacity-0 transition-all duration-300
-                        group-hover:translate-y-0 group-hover:opacity-100">
-                        <figcaption className="text-sm text-white font-light">
-                          {item.alt}
-                        </figcaption>
-                        <div className="flex gap-1.5">
-                          <button
-                            onClick={(e) => { e.stopPropagation(); setSelectedImage(item) }}
-                            className="p-1.5 bg-white/20 rounded-full backdrop-blur-sm hover:bg-white/30"
-                          >
-                            <ZoomIn className="h-3.5 w-3.5 text-white" />
-                          </button>
-                          <button
-                            onClick={(e) => e.stopPropagation()}
-                            className="p-1.5 bg-white/20 rounded-full backdrop-blur-sm hover:bg-white/30"
-                          >
-                            <Heart className="h-3.5 w-3.5 text-white" />
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Default bottom label */}
-                    <div className="absolute bottom-0 left-0 right-0 px-4 py-3 pointer-events-none
-                      transition-transform duration-300 group-hover:translate-y-full">
-                      <span className="text-sm font-medium text-white tracking-wide drop-shadow-sm">
-                        {item.alt}
-                      </span>
-                    </div>
-                  </figure>
+                  <PhotoButton key={item.image + index} photo={photos[index]} className={aspect + " " + spanClass}
+                    onOpen={() => setSelectedImage(index)} />
                 )
               })}
             </div>
@@ -323,10 +261,10 @@ export function RoomGallery({
             {isStyleDetail && (
               <>
                 <section className="mt-14 border-t border-stone-200 pt-8" aria-labelledby="estimated-price-heading">
-                  <h2 id="estimated-price-heading" className="mb-3 text-xs font-medium uppercase tracking-[0.24em] text-stone-500">
+                  <h2 id="estimated-price-heading" className="mb-3 text-xs font-medium uppercase tracking-[.14em] text-stone-500">
                     Estimated Price
                   </h2>
-                  <p className="text-2xl font-light text-stone-900">
+                  <p className="text-2xl font-normal text-stone-900">
                     {estimatedPrice}
                   </p>
                   <p className="mt-3 max-w-2xl text-sm leading-6 text-stone-600">
@@ -335,20 +273,20 @@ export function RoomGallery({
                 </section>
 
                 <section className="mt-14 border-t border-stone-200 pt-8" aria-labelledby="you-may-also-like-heading">
-                  <p className="mb-4 text-xs font-medium uppercase tracking-[0.24em] text-stone-500">
+                  <p className="mb-4 text-xs font-medium uppercase tracking-[.14em] text-stone-500">
                     You May Also Like
                   </p>
                   <h2 id="you-may-also-like-heading" className="sr-only">
                     Related styles
                   </h2>
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                    {styleRecommendations.slice(0, 3).map((style) => (
+                    {styleRecommendations.slice(0, 3).map((style, index) => (
                       <Link
                         key={style.slug}
                         href={`${baseRoomHref}/style/${style.slug}`}
                         className="group relative aspect-[4/3] overflow-hidden"
                       >
-                        <img
+                        <InteriorImage fallback={fallbackFor(index + 1)}
                           src={style.image}
                           alt={style.title}
                           loading="lazy"
@@ -368,21 +306,21 @@ export function RoomGallery({
             {/* CTA */}
             <div className="mt-14 flex flex-col items-start justify-between gap-6
               border-t border-stone-200 pt-8 sm:flex-row sm:items-center">
-              <p className="max-w-xl text-sm leading-6 text-stone-600 font-light">
-                Found a look you love? Let's shape this inspiration around your home.
+              <p className="max-w-xl text-sm leading-6 text-stone-600 font-normal">
+                Bring a photo of your room and its measurements to your consultation.
               </p>
               <Link
-                href="/contact"
+                href={baseRoomHref.startsWith("/rooms/") ? "/contact?room=" + roomType : "/contact"}
                 className="inline-flex items-center gap-3 bg-stone-900 px-6 py-3 text-sm text-white
                   transition hover:bg-stone-700"
               >
-                Book Consultation <span aria-hidden="true">→</span>
+                Book Consultation <ArrowRight size={17} aria-hidden />
               </Link>
             </div>
 
             {!isStyleDetail && (
               <div className="mt-8 border-t border-stone-200 pt-8">
-                <p className="mb-4 text-xs font-medium uppercase tracking-[0.24em] text-stone-500">
+                <p className="mb-4 text-xs font-medium uppercase tracking-[.14em] text-stone-500">
                   Related interior styles
                 </p>
                 <div className="flex flex-wrap gap-3">
@@ -402,43 +340,7 @@ export function RoomGallery({
         </section>
 
         {/* ── Lightbox ── */}
-        {selectedImage && (
-          <div
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4"
-            onClick={() => setSelectedImage(null)}
-          >
-            <div
-              className="relative max-w-5xl max-h-[90vh]"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <button
-                onClick={() => setSelectedImage(null)}
-                className="absolute -top-11 right-0 text-white/70 hover:text-white"
-                aria-label="Close"
-              >
-                <svg className="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                </svg>
-              </button>
-              <img
-                src={selectedImage.image}
-                alt={selectedImage.alt}
-                className="max-h-[80vh] w-auto object-contain rounded"
-              />
-              <div className="mt-3 flex items-center justify-between">
-                <p className="text-white/80 text-sm">{selectedImage.alt}</p>
-                <div className="flex gap-2">
-                  <button className="p-2 bg-white/20 rounded-full backdrop-blur-sm hover:bg-white/30">
-                    <Heart className="h-4 w-4 text-white" />
-                  </button>
-                  <button className="p-2 bg-white/20 rounded-full backdrop-blur-sm hover:bg-white/30">
-                    <Share2 className="h-4 w-4 text-white" />
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
+        {selectedImage !== null && <PhotoViewer photos={photos} initial={selectedImage} onClose={() => setSelectedImage(null)} />}
       </main>
       <FooterSection />
     </div>

@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 const workflowSteps = [
   {
@@ -126,7 +126,7 @@ export function HowItWorksSection() {
 
                   <button className="flex items-center gap-2 text-sm font-semibold tracking-wide text-black hover:text-primary transition-colors group w-fit">
                     Explore process 
-                    <ArrowUpRight className="w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                   </button>
                 </motion.div>
               </AnimatePresence>

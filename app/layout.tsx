@@ -1,30 +1,22 @@
 import React from "react"
 import type { Metadata } from 'next'
-import { Inter, DM_Sans } from 'next/font/google'
+import "@fontsource-variable/dm-sans"
 import { Analytics } from '@vercel/analytics/next'
 import { Header } from '@/components/header'
 import { ScrollToTop } from '@/components/scroll-to-top'
-import './globals.css'
-// Header is an async server component — it must live here in the layout,
-// NOT inside any "use client" page. All pages share this single instance.
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: '--font-sans',
-});
-
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  variable: '--font-display',
-});
+import { ChatNow } from '@/components/chat-now'
+import { PageMotion } from "@/components/page-motion"
+import "lenis/dist/lenis.css"
+import "./globals.css"
+import "./experience.css"
 
 export const metadata: Metadata = {
   title: 'Sajawat Interiors | Pokhara',
-  description: 'Immersive interior design for homes, cafés, offices, and hospitality spaces in Pokhara, Nepal.',
+  description: 'Sajawat Interiors designs and furnishes homes, offices, cafés and hotels in Pokhara, Nepal. Browse rooms and book a consultation.',
   icons: {
-    icon: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/logo-BXFvUsoRqPfmQg9wVzT7VpQnkxJzMn.png',
-    shortcut: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/logo-BXFvUsoRqPfmQg9wVzT7VpQnkxJzMn.png',
-    apple: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/logo-BXFvUsoRqPfmQg9wVzT7VpQnkxJzMn.png',
+    icon: '/images/sajawat-logo.png',
+    shortcut: '/images/sajawat-logo.png',
+    apple: '/images/sajawat-logo.png',
   },
 }
 
@@ -34,11 +26,13 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className="scroll-smooth">
-      <body className={`${inter.variable} ${dmSans.variable} font-sans antialiased bg-background text-foreground`}>
+    <html lang="en">
+      <body className="font-sans antialiased bg-background text-foreground">
+        <PageMotion />
         <Header />
         {children}
-        <Analytics />
+        {process.env.VERCEL && <Analytics />}
+        <ChatNow floating />
         <ScrollToTop />
       </body>
     </html>

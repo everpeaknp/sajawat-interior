@@ -1,15 +1,15 @@
-import { bathroomStyles } from "@/components/rooms/bathroom-styles"
-import { bedroomStyles } from "@/components/rooms/bedroom-styles"
-import { cafeStyles } from "@/components/rooms/cafe-styles"
-import { diningRoomStyles } from "@/components/rooms/dining-room-styles"
-import { familyRoomStyles } from "@/components/rooms/family-room-styles"
-import { homeOfficeStyles } from "@/components/rooms/home-office-styles"
-import { kitchenStyles } from "@/components/rooms/kitchen-styles"
-import { laundryRoomStyles } from "@/components/rooms/laundry-room-styles"
-import { livingRoomStyles } from "@/components/rooms/living-room-styles"
-import { masterSuiteStyles } from "@/components/rooms/master-suite-styles"
-import { officeSpaceStyles } from "@/components/rooms/office-space-styles"
-import { restaurantStyles } from "@/components/rooms/restaurant-styles"
+import { bathroomStyles, bathroomLocations } from "@/components/rooms/bathroom-styles"
+import { bedroomStyles, bedroomLocations } from "@/components/rooms/bedroom-styles"
+import { cafeStyles, cafeLocations } from "@/components/rooms/cafe-styles"
+import { diningRoomStyles, diningRoomLocations } from "@/components/rooms/dining-room-styles"
+import { familyRoomStyles, familyRoomLocations } from "@/components/rooms/family-room-styles"
+import { homeOfficeStyles, homeOfficeLocations } from "@/components/rooms/home-office-styles"
+import { kitchenStyles, kitchenLocations } from "@/components/rooms/kitchen-styles"
+import { laundryRoomStyles, laundryRoomLocations } from "@/components/rooms/laundry-room-styles"
+import { livingRoomStyles, livingRoomLocations } from "@/components/rooms/living-room-styles"
+import { masterSuiteStyles, masterSuiteLocations } from "@/components/rooms/master-suite-styles"
+import { officeSpaceStyles, officeSpaceLocations } from "@/components/rooms/office-space-styles"
+import { restaurantStyles, restaurantLocations } from "@/components/rooms/restaurant-styles"
 
 export interface RoomStyle {
   slug: string
@@ -56,4 +56,19 @@ export function getRoomStyles(roomType: string): readonly RoomStyle[] {
   const styles = stylesByRoom[roomType]
   if (!styles) throw new Error(`Missing style collection for room: ${roomType}`)
   return styles
+}
+
+export const locationsByRoom: Record<string, readonly RoomStyle[]> = {
+  "bathroom": bathroomLocations,
+  "bedroom": bedroomLocations,
+  "cafe": cafeLocations,
+  "dining-room": diningRoomLocations,
+  "family-room": familyRoomLocations,
+  "home-office": homeOfficeLocations,
+  "kitchen": kitchenLocations,
+  "laundry-room": laundryRoomLocations,
+  "living-room": livingRoomLocations,
+  "master-suite": masterSuiteLocations,
+  "office-space": officeSpaceLocations,
+  "restaurant": restaurantLocations,
 }

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { Star, ArrowUpRight, X, MapPin, Globe, CheckCircle2 } from "lucide-react";
+import { Star, ArrowRight, X, MapPin, Globe, CheckCircle2 } from "lucide-react";
 
 export interface StaffMember {
   id: string;
@@ -139,7 +139,7 @@ export function StaffCard({ staff, index }: StaffCardProps) {
                 transition={{ duration: 0.3 }}
                 className="mt-1 w-8 h-8 border border-[#E8E8E8] flex items-center justify-center flex-shrink-0"
               >
-                <ArrowUpRight className="w-4 h-4 text-gray-400" />
+                <ArrowRight className="w-4 h-4 text-gray-400" />
               </motion.div>
             </div>
 
@@ -317,10 +317,10 @@ export function StaffCard({ staff, index }: StaffCardProps) {
                 {/* CTAs */}
                 <div className="flex gap-3 pt-2">
                   <button className="flex-1 bg-black text-white py-3.5 text-sm font-bold tracking-wide hover:bg-black/80 transition-colors focus-visible:ring-2 focus-visible:ring-black outline-none">
-                    Contact Designer →
+                    Contact Designer <ArrowRight className="inline size-4" />
                   </button>
                   <button className="flex-1 border border-[#E8E8E8] text-black py-3.5 text-sm font-bold tracking-wide hover:bg-gray-50 transition-colors focus-visible:ring-2 focus-visible:ring-black outline-none">
-                    View Full Profile ↗
+                    View Full Profile <ArrowRight className="inline size-4" />
                   </button>
                 </div>
               </div>

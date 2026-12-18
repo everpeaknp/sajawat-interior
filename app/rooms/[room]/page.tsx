@@ -38,7 +38,6 @@ export default async function RoomPage({
     <RoomSubPage
       roomType={room.id}
       roomName={room.title}
-      description={room.description}
       basePath={`/rooms/${room.id}`}
     />
   )

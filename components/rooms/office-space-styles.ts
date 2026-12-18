@@ -3,8 +3,8 @@ export const officeSpaceStyles = [
     "slug": "nepali-traditional",
     "title": "Nepali Traditional",
     "image": "https://images.unsplash.com/photo-1497215728101-856f4ea42174?q=80&w=800&auto=format&fit=crop",
-    "detail": "Warm earthy tones with traditional Nepali patterns and handcrafted wooden elements.",
-    "description": "Warm earthy tones with traditional Nepali patterns and handcrafted wooden elements.",
+    "detail": "Bring a timber meeting table and woven panels into a shared workspace.",
+    "description": "Bring a timber meeting table and woven panels into a shared workspace.",
     "gallery": [
       {
         "image": "https://images.unsplash.com/photo-1497215728101-856f4ea42174?q=80&w=800&auto=format&fit=crop",
@@ -36,8 +36,8 @@ export const officeSpaceStyles = [
     "slug": "himalayan-minimalist",
     "title": "Himalayan Minimalist",
     "image": "https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?q=80&w=800&auto=format&fit=crop",
-    "detail": "Clean lines inspired by mountain landscapes with natural materials and serene colors.",
-    "description": "Clean lines inspired by mountain landscapes with natural materials and serene colors.",
+    "detail": "Keep partitions low along the windows so the second row of desks gets daylight.",
+    "description": "Keep partitions low along the windows so the second row of desks gets daylight.",
     "gallery": [
       {
         "image": "https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?q=80&w=800&auto=format&fit=crop",
@@ -69,8 +69,8 @@ export const officeSpaceStyles = [
     "slug": "newari-heritage",
     "title": "Newari Heritage",
     "image": "https://images.unsplash.com/photo-1505693314120-0d443867891c?q=80&w=800&auto=format&fit=crop",
-    "detail": "Traditional Newari office design with intricate wood carvings and rich cultural motifs.",
-    "description": "Traditional Newari office design with intricate wood carvings and rich cultural motifs.",
+    "detail": "Use a timber lattice at reception to screen desks from the front door.",
+    "description": "Use a timber lattice at reception to screen desks from the front door.",
     "gallery": [
       {
         "image": "https://images.unsplash.com/photo-1505693314120-0d443867891c?q=80&w=800&auto=format&fit=crop",
@@ -102,8 +102,8 @@ export const officeSpaceStyles = [
     "slug": "kathmandu-contemporary",
     "title": "Kathmandu Contemporary",
     "image": "https://images.unsplash.com/photo-1524758631624-e2822e304c36?q=80&w=800&auto=format&fit=crop",
-    "detail": "Modern design blended with traditional Nepali textiles and vibrant cultural colors.",
-    "description": "Modern design blended with traditional Nepali textiles and vibrant cultural colors.",
+    "detail": "Put power outlets within reach of shared desks and route cables below the surface.",
+    "description": "Put power outlets within reach of shared desks and route cables below the surface.",
     "gallery": [
       {
         "image": "https://images.unsplash.com/photo-1524758631624-e2822e304c36?q=80&w=800&auto=format&fit=crop",
@@ -138,8 +138,8 @@ export const officeSpaceLocations = [
     "slug": "kathmandu-city",
     "title": "Kathmandu City",
     "image": "https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?q=80&w=800&auto=format&fit=crop",
-    "detail": "Space-efficient design perfect for Kathmandu business district with smart solutions.",
-    "description": "Space-efficient design perfect for Kathmandu business district with smart solutions.",
+    "detail": "Set aside a small enclosed space for calls beside the open work area.",
+    "description": "Set aside a small enclosed space for calls beside the open work area.",
     "gallery": [
       {
         "image": "https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?q=80&w=800&auto=format&fit=crop",
@@ -171,8 +171,8 @@ export const officeSpaceLocations = [
     "slug": "lalitpur-business",
     "title": "Lalitpur Business",
     "image": "https://images.unsplash.com/photo-1530018607912-eff2daa1bac4?q=80&w=800&auto=format&fit=crop",
-    "detail": "Spacious layout with room for productivity and traditional Newari elements.",
-    "description": "Spacious layout with room for productivity and traditional Newari elements.",
+    "detail": "A meeting room near reception keeps visitors from crossing the desk area.",
+    "description": "A meeting room near reception keeps visitors from crossing the desk area.",
     "gallery": [
       {
         "image": "https://images.unsplash.com/photo-1530018607912-eff2daa1bac4?q=80&w=800&auto=format&fit=crop",
@@ -204,8 +204,8 @@ export const officeSpaceLocations = [
     "slug": "pokhara-business",
     "title": "Pokhara Business",
     "image": "https://images.unsplash.com/photo-1497215728101-856f4ea42174?q=80&w=800&auto=format&fit=crop",
-    "detail": "Professional design with natural materials and lakeside inspiration.",
-    "description": "Professional design with natural materials and lakeside inspiration.",
+    "detail": "Plan a window seat for short breaks and turn screens away from direct light.",
+    "description": "Plan a window seat for short breaks and turn screens away from direct light.",
     "gallery": [
       {
         "image": "https://images.unsplash.com/photo-1497215728101-856f4ea42174?q=80&w=800&auto=format&fit=crop",
@@ -237,8 +237,8 @@ export const officeSpaceLocations = [
     "slug": "chitwan-business",
     "title": "Chitwan Business",
     "image": "https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?q=80&w=800&auto=format&fit=crop",
-    "detail": "Flexible layout designed for collaboration with earthy colors inspired by Terai region.",
-    "description": "Flexible layout designed for collaboration with earthy colors inspired by Terai region.",
+    "detail": "Place storage along the sunniest wall to shade desks from afternoon glare.",
+    "description": "Place storage along the sunniest wall to shade desks from afternoon glare.",
     "gallery": [
       {
         "image": "https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?q=80&w=800&auto=format&fit=crop",

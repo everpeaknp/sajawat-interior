@@ -1,6 +1,7 @@
 'use client'
 
 interface FluidCard {
+  slug?: string
   title: string
   image: string
   detail: string

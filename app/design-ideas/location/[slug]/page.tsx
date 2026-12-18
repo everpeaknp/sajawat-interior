@@ -1,10 +1,10 @@
 import { notFound } from "next/navigation"
 import { RoomGallery } from "@/components/rooms/room-gallery"
-import { getDesignIdeasLocationPage } from "@/lib/api-client"
+import { designIdeasItems } from "@/lib/design-ideas-data"
 
 export async function generateStaticParams() {
-  // Dynamic params - will be generated at request time
-  return []
+  return [...new Set(designIdeasItems.map((idea) => idea.location).filter((slug): slug is string => Boolean(slug)))]
+    .map((slug) => ({ slug }))
 }
 
 export default async function DesignIdeasLocationGallery({
@@ -13,40 +13,27 @@ export default async function DesignIdeasLocationGallery({
   params: Promise<{ slug: string }>
 }) {
   const { slug } = await params
-  
-  // Fetch from widget-based API
-  const pageData = await getDesignIdeasLocationPage(slug)
-  
-  if (!pageData) {
-    notFound()
-  }
-  
-  // Find the gallery widget
-  const galleryWidget = pageData.widgets?.find((w: any) => w.content_type === 'gallery')
-  const widgetData = galleryWidget?.data
-  
-  if (!widgetData) {
-    notFound()
-  }
-  
-  // Transform widget data to match RoomGallery component format
-  const galleryItems = widgetData.custom_items?.map((item: any) => ({
-    image: item.image,
-    alt: item.alt,
-    category: item.category,
-  })) || []
+  const ideas = designIdeasItems.filter((idea) => idea.location === slug)
+  const firstIdea = ideas[0]
+  if (!firstIdea) notFound()
+
+  const galleryItems = ideas.map((idea) => ({
+    image: idea.src || "/images/luxury-living-room.png",
+    alt: idea.alt || idea.title,
+    category: idea.category,
+    location: slug,
+  }))
 
   return (
     <RoomGallery
-      title={pageData.title}
-      description={pageData.description}
+      title={firstIdea.title}
+      description={firstIdea.description || ""}
       gallery={galleryItems}
-      backHref={widgetData.back_href || '/design-ideas'}
-      backLabel={widgetData.back_label || 'Back'}
-      collectionLabel={widgetData.gallery_title || 'Design Collection'}
-      galleryTitle={widgetData.gallery_title || 'Gallery'}
-      galleryDescription={widgetData.gallery_description || ''}
-      showFilters={widgetData.show_filter !== false}
+      backHref="/design-ideas"
+      backLabel="Back to Design Ideas"
+      collectionLabel="Design Collection"
+      galleryTitle={`${firstIdea.title} Collection`}
+      showFilters
     />
   )
 }

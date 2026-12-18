@@ -3,8 +3,8 @@ export const diningRoomStyles = [
     "slug": "nepali-traditional",
     "title": "Nepali Traditional",
     "image": "https://images.unsplash.com/photo-1617806118233-18e1de247200?q=80&w=800&auto=format&fit=crop",
-    "detail": "Warm earthy tones with traditional Nepali patterns and handcrafted wooden dining sets.",
-    "description": "Warm earthy tones with traditional Nepali patterns and handcrafted wooden dining sets.",
+    "detail": "Match a timber table with woven seats and a narrow patterned runner.",
+    "description": "Match a timber table with woven seats and a narrow patterned runner.",
     "gallery": [
       {
         "image": "https://images.unsplash.com/photo-1617806118233-18e1de247200?q=80&w=800&auto=format&fit=crop",
@@ -36,8 +36,8 @@ export const diningRoomStyles = [
     "slug": "himalayan-minimalist",
     "title": "Himalayan Minimalist",
     "image": "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&w=800&auto=format&fit=crop",
-    "detail": "Clean lines inspired by mountain landscapes with natural materials and serene colors.",
-    "description": "Clean lines inspired by mountain landscapes with natural materials and serene colors.",
+    "detail": "A simple pendant defines the table without closing off the view across the room.",
+    "description": "A simple pendant defines the table without closing off the view across the room.",
     "gallery": [
       {
         "image": "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&w=800&auto=format&fit=crop",
@@ -69,8 +69,8 @@ export const diningRoomStyles = [
     "slug": "newari-heritage",
     "title": "Newari Heritage",
     "image": "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=800&auto=format&fit=crop",
-    "detail": "Traditional Newari dining design with intricate wood carvings and rich cultural motifs.",
-    "description": "Traditional Newari dining design with intricate wood carvings and rich cultural motifs.",
+    "detail": "Place a carved sideboard against a plain wall with serving dishes within reach.",
+    "description": "Place a carved sideboard against a plain wall with serving dishes within reach.",
     "gallery": [
       {
         "image": "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=800&auto=format&fit=crop",
@@ -102,8 +102,8 @@ export const diningRoomStyles = [
     "slug": "kathmandu-contemporary",
     "title": "Kathmandu Contemporary",
     "image": "https://images.unsplash.com/photo-1618220179428-22790b461013?q=80&w=800&auto=format&fit=crop",
-    "detail": "Modern design blended with traditional Nepali textiles and vibrant cultural colors.",
-    "description": "Modern design blended with traditional Nepali textiles and vibrant cultural colors.",
+    "detail": "Mix a solid timber top with slim black legs to leave more space for chairs.",
+    "description": "Mix a solid timber top with slim black legs to leave more space for chairs.",
     "gallery": [
       {
         "image": "https://images.unsplash.com/photo-1618220179428-22790b461013?q=80&w=800&auto=format&fit=crop",
@@ -138,8 +138,8 @@ export const diningRoomLocations = [
     "slug": "kathmandu-city",
     "title": "Kathmandu City",
     "image": "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=800&auto=format&fit=crop",
-    "detail": "Space-efficient design perfect for Kathmandu living with smart storage solutions.",
-    "description": "Space-efficient design perfect for Kathmandu living with smart storage solutions.",
+    "detail": "A wall bench lets the table sit closer to one side of a narrow room.",
+    "description": "A wall bench lets the table sit closer to one side of a narrow room.",
     "gallery": [
       {
         "image": "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=800&auto=format&fit=crop",
@@ -171,8 +171,8 @@ export const diningRoomLocations = [
     "slug": "lalitpur-residence",
     "title": "Lalitpur Residence",
     "image": "https://images.unsplash.com/photo-1615529182904-14819c35db37?q=80&w=800&auto=format&fit=crop",
-    "detail": "Family-friendly layout with comfortable seating and traditional Newari elements.",
-    "description": "Family-friendly layout with comfortable seating and traditional Newari elements.",
+    "detail": "Keep the ends of the table clear for extra chairs at family gatherings.",
+    "description": "Keep the ends of the table clear for extra chairs at family gatherings.",
     "gallery": [
       {
         "image": "https://images.unsplash.com/photo-1615529182904-14819c35db37?q=80&w=800&auto=format&fit=crop",
@@ -204,8 +204,8 @@ export const diningRoomLocations = [
     "slug": "pokhara-lakeside",
     "title": "Pokhara Lakeside",
     "image": "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=800&auto=format&fit=crop",
-    "detail": "Breezy, light-filled spaces inspired by lakeside living with natural materials.",
-    "description": "Breezy, light-filled spaces inspired by lakeside living with natural materials.",
+    "detail": "Run the table alongside the windows so every seat gets some daylight.",
+    "description": "Run the table alongside the windows so every seat gets some daylight.",
     "gallery": [
       {
         "image": "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=800&auto=format&fit=crop",
@@ -237,8 +237,8 @@ export const diningRoomLocations = [
     "slug": "chitwan-jungle",
     "title": "Chitwan Jungle",
     "image": "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=800&auto=format&fit=crop",
-    "detail": "Rustic charm with natural materials and earthy colors inspired by Terai region.",
-    "description": "Rustic charm with natural materials and earthy colors inspired by Terai region.",
+    "detail": "Use a wide opening to connect the dining table to a shaded terrace.",
+    "description": "Use a wide opening to connect the dining table to a shaded terrace.",
     "gallery": [
       {
         "image": "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=800&auto=format&fit=crop",

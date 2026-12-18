@@ -4,25 +4,27 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
+  --studio-font: 'DM Sans Variable', Arial, sans-serif;
+  --paper: #f6f5f1;
   --background: #FFFFFF;
-  --foreground: #0A0A0A;
+  --foreground: #25251f;
   --card: #FFFFFF;
   --card-foreground: #0A0A0A;
   --popover: #FFFFFF;
   --popover-foreground: #0A0A0A;
-  --primary: #e99816;
+  --primary: #25251f;
   --primary-foreground: #FFFFFF;
   --secondary: #F5F5F5;
   --secondary-foreground: #0A0A0A;
   --muted: #F5F5F5;
-  --muted-foreground: #737373;
-  --accent: #e99816;
+  --muted-foreground: #65655e;
+  --accent: #826444;
   --accent-foreground: #FFFFFF;
   --destructive: #DC2626;
   --destructive-foreground: #FFFFFF;
   --border: #E5E5E5;
   --input: #F5F5F5;
-  --ring: #e99816;
+  --ring: #826444;
   --chart-1: #e99816;
   --chart-2: #525252;
   --chart-3: #737373;
@@ -75,9 +77,9 @@
 }
 
 @theme inline {
-  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+  --font-sans: var(--studio-font);
   --font-mono: 'JetBrains Mono', monospace;
-  --font-display: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+  --font-display: var(--studio-font);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -122,14 +124,12 @@
   }
   body {
     @apply bg-background text-foreground;
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+    font-family: var(--studio-font);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
-  html {
-    scroll-behavior: smooth;
-  }
+
 }
 
 .surface-carousel-scrollbar {
@@ -207,25 +207,10 @@
   will-change: opacity, transform, filter;
 }
 
-@keyframes typewriter {
-  0% {
-    opacity: 0;
-  }
-  100% {
-    opacity: 1;
-  }
-}
-
-.animate-typewriter {
-  opacity: 0;
-  animation: typewriter 0.05s forwards;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .hero-image-reveal,
   .hero-caption-reveal,
-  .hero-text-slide,
-  .animate-typewriter {
+  .hero-text-slide {
     animation: none;
   }
 }
@@ -449,7 +434,7 @@
   border-radius: 2px;
   color: white;
   font-weight: 300;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+  font-family: var(--studio-font);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   opacity: 1;
@@ -492,7 +477,7 @@
   color: white;
   text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
   font-weight: 300;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+  font-family: var(--studio-font);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -505,7 +490,7 @@
   line-height: 1.6;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
   font-weight: 300;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+  font-family: var(--studio-font);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -521,7 +506,7 @@
   font-weight: 300;
   transition: background-color .2s ease, transform .2s ease;
   border: none;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+  font-family: var(--studio-font);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -575,7 +560,7 @@
   padding: 16px 32px !important;
   height: auto !important;
   border-radius: 2px !important;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif !important;
+  font-family: var(--studio-font) !important;
   -webkit-font-smoothing: antialiased !important;
   -moz-osx-font-smoothing: grayscale !important;
   letter-spacing: 0.02em !important;
@@ -669,7 +654,7 @@
   line-height: 1.1;
   font-weight: 700;
   letter-spacing: -.04em;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+  font-family: var(--studio-font);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -680,7 +665,7 @@
   color: #767676;
   font-size: 12px;
   line-height: 1.35;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+  font-family: var(--studio-font);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -699,7 +684,7 @@
   color: #696969;
   font-size: 10px;
   white-space: nowrap;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+  font-family: var(--studio-font);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -714,7 +699,7 @@
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+  font-family: var(--studio-font);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   transition: background 0.3s ease;
@@ -927,30 +912,3 @@
     transform: scale(1);
   }
 }
-.process-step {
-  transition: all 0.3s ease;
-}
-
-.process-step:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
-}
-
-.process-step:hover .step-number {
-  color: #c9790b;
-}
-
-/* Button Micro-interactions */
-.button-hover {
-  transition: all 0.3s ease;
-}
-
-.button-hover:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(233, 152, 22, 0.3);
-}
-
-.button-hover:active {
-  transform: translateY(0);
-}
-

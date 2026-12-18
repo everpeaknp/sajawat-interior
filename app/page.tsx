@@ -1,4 +1,5 @@
 import { HeroSection } from "@/components/sections/hero-section";
+import { ProjectTimeline } from "@/components/services/project-timeline";
 import { HeroTextSection } from "@/components/sections/hero-text-section";
 import { FeaturedProductsSection } from "@/components/sections/featured-products-section";
 import { TechnologySection } from "@/components/sections/technology-section";
@@ -12,6 +13,7 @@ export default function Home() {
       <HeroTextSection />
       <FeaturedProductsSection />
       <TechnologySection />
+      <ProjectTimeline />
       <CollectionSection />
       <FooterSection />
     </main>

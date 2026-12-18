@@ -1,48 +1,39 @@
-"use client";
+"use client"
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react"
+import { useInView } from "framer-motion"
+import { useMotionEnabled } from "@/hooks/use-motion-enabled"
 
 const phrases = [
-  "Spaces with soul",
-  "Crafted for living",
-  "Interiors with feeling",
-  "Your story, beautifully framed",
-];
+  "A kitchen for two cooks.",
+  "A window seat for one.",
+  "A table for the whole family.",
+]
 
 export function HeroTextSection() {
-  const [phraseIndex, setPhraseIndex] = useState(0);
+  const [index, setIndex] = useState(0)
+  const section = useRef<HTMLElement>(null)
+  const visible = useInView(section, { amount: .5 })
+  const enabled = useMotionEnabled()
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setPhraseIndex((current) => (current + 1) % phrases.length);
-    }, 3500);
-
-    return () => clearInterval(interval);
-  }, []);
+    if (!visible || !enabled) return
+    const timer = window.setInterval(() => setIndex(i => (i + 1) % phrases.length), 3500)
+    return () => window.clearInterval(timer)
+  }, [visible, enabled])
 
   return (
-    <section className="flex items-center justify-center overflow-hidden bg-background px-6 pt-20 pb-12 text-center text-foreground">
-      <div className="max-w-4xl">
-        <p className="mb-5 text-[10px] uppercase tracking-[0.45em] text-muted-foreground">
-          Sajawat Interior · Pokhara
-        </p>
-        <p
-          key={phraseIndex}
-          className="text-4xl font-light leading-tight md:text-6xl lg:text-7xl"
-        >
-          {`${phrases[phraseIndex]}, made for living.`.split("").map((char, index) => (
-            <span
-              key={index}
-              className="animate-typewriter"
-              style={{ animationDelay: `${index * 0.04}s` }}
-            >
-              {char}
-            </span>
+    <section ref={section} className="site-width pt-20 pb-10 text-center md:pt-28">
+      <h1 className="eyebrow mb-6 text-muted-foreground">Sajawat Interiors · Pokhara</h1>
+      <div className="grid items-center text-[clamp(2.15rem,4.6vw,4.6rem)] leading-[1.1] tracking-[-.045em]">
+        {/* Reserve the tallest line wrap so changing text never moves the gallery. */}
+        {phrases.map(phrase => <p key={phrase} aria-hidden className="invisible col-start-1 row-start-1">{phrase}</p>)}
+        <p key={index} className="col-start-1 row-start-1">
+          {Array.from(phrases[index]).map((letter, i) => (
+            <span key={i} className="archive-letter" style={{ animationDelay: i * .04 + "s" }}>{letter}</span>
           ))}
         </p>
       </div>
     </section>
-  );
+  )
 }
-
-export default HeroTextSection;

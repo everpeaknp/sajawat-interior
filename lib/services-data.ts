@@ -14,8 +14,8 @@ export const serviceCategories: { id: string; label: string }[] = [
 ]
 
 /**
- * Service items. Replace `src`, `title`, `category`, etc. with your own data,
- * or fetch this list from an API and pass it into <Gallery items={...} />.
+ * Locally maintained service items. Replace `src`, `title`, `category`, etc.
+ * with the site's own data.
  * Items with an empty `src` render a neutral placeholder tile.
  */
 export const serviceItems: ServiceItem[] = [

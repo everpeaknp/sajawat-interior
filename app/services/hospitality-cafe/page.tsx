@@ -1,5 +1,3 @@
-"use client"
-
 import { FooterSection } from "@/components/sections/footer-section"
 import { AsymmetricGrid } from "@/components/ui/asymmetric-grid"
 
@@ -16,38 +14,20 @@ export default function HospitalityCafePage() {
   return (
     <div className="flex min-h-screen flex-col">
       <main className="flex-grow">
-        <section className="py-32 bg-gradient-to-br from-gray-50 via-white to-gray-100">
-          <div className="mx-auto max-w-7xl px-6 md:px-10">
+        <section className="pt-36 pb-16 md:pt-44 md:pb-20 bg-(--paper)">
+          <div className="site-width">
             <div className="text-center">
-              <h1
-                className="mb-6 text-5xl font-light text-foreground md:text-6xl"
-                style={{
-                  fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", sans-serif',
-                  WebkitFontSmoothing: 'antialiased',
-                  MozOsxFontSmoothing: 'grayscale',
-                  letterSpacing: '0.02em',
-                }}
-              >
-                Hospitality & Café Design
-              </h1>
-              <p
-                className="mx-auto max-w-2xl text-lg text-muted-foreground"
-                style={{
-                  fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", sans-serif',
-                  WebkitFontSmoothing: 'antialiased',
-                  MozOsxFontSmoothing: 'grayscale',
-                  fontWeight: 300,
-                }}
-              >
-                Inviting hospitality spaces that create memorable guest experiences.
+              <h1 className="mb-6 page-title">Hospitality & Café Design</h1>
+              <p className="mx-auto max-w-2xl text-lg text-muted-foreground">
+                We plan the path from the door to the counter and from the kitchen to each table, leaving room to queue and serve.
               </p>
             </div>
           </div>
         </section>
 
-        <section className="py-24 bg-white">
-          <div className="mx-auto max-w-7xl px-6 md:px-10">
-            <AsymmetricGrid images={hospitalityCafeImages} />
+        <section className="section-space bg-white">
+          <div className="site-width">
+            <AsymmetricGrid collection="hospitality" images={hospitalityCafeImages} />
           </div>
         </section>
       </main>

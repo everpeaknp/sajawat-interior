@@ -10,7 +10,7 @@ export const rooms = [
     filter: 'home',
     tags: ['Modern', 'Comfort', 'Social'],
     height: 'large',
-    description: 'Transform your living space into a warm, inviting gathering place. From cozy minimalism to luxurious entertaining spaces, find the perfect style for your lifestyle.',
+    description: 'Arrange sofas for conversation and leave a clear path to the windows.',
     image: '/images/luxury-living-room.png',
     galleryImages: [
       '/images/luxury-living-room-white-wall.png',
@@ -24,7 +24,7 @@ export const rooms = [
     filter: 'home',
     tags: ['Elegant', 'Hosting', 'Traditional'],
     height: 'wide',
-    description: 'Elevate your dining experience with elegant dining room designs. Create memorable spaces for family dinners and entertaining.',
+    description: 'Check the space behind each chair when everyone is at the table.',
     image: '/images/luxury-dining-room.png',
     galleryImages: [
       '/images/hero-interior-left-2.png',
@@ -38,7 +38,7 @@ export const rooms = [
     filter: 'home',
     tags: ['Calm', 'Minimal', 'Retreat'],
     height: 'medium',
-    description: 'Create your personal sanctuary with bedroom designs that prioritize comfort, tranquility, and personal style.',
+    description: 'Plan bedside lighting and wardrobe doors around the way you move through the room.',
     image: '/images/luxury-bedroom.png',
     galleryImages: [
       '/images/hero-interior-right-2.png',
@@ -47,15 +47,15 @@ export const rooms = [
   },
   {
     id: 'kitchen',
-    title: 'Kitchen',
+    title: 'Modular Kitchen',
     category: 'kitchen',
     filter: 'home',
     tags: ['Functional', 'Contemporary', 'Warm'],
     height: 'medium',
-    description: 'Design the heart of your home with functional, beautiful kitchen spaces, smart storage solutions, and stunning aesthetics.',
+    description: 'Compare corner units, pull-outs and islands for one or two people cooking.',
     image: '/images/luxury-kitchen.png',
     galleryImages: [
-      '/images/b2401fa5-4eac-465f-b1f9-014aadc182ee.png',
+      '/images/hero-interior-right-1.png',
       '/images/luxury-kitchen.png'
     ]
   },
@@ -66,7 +66,7 @@ export const rooms = [
     filter: 'home',
     tags: ['Spa', 'Clean', 'Relaxing'],
     height: 'tall',
-    description: 'Transform your bathroom into a spa-like retreat with luxurious fixtures, calming colors, and smart design.',
+    description: 'Keep towels close to the shower and toiletries within reach of the basin.',
     image: '/images/rooms/bathroom-1.jpeg',
     galleryImages: [
       '/images/rooms/bathroom-1.jpeg',
@@ -84,7 +84,7 @@ export const rooms = [
     filter: 'family',
     tags: ['Cozy', 'Family', 'Casual'],
     height: 'tall',
-    description: 'Design comfortable and inviting family rooms for quality time together. Create spaces that bring families together in comfort and style.',
+    description: 'Leave a patch of floor for play and tuck games under a window seat.',
     image: '/images/luxury-living-room-white-wall.png',
     galleryImages: [
       '/images/hero-living-room.jpg',
@@ -98,7 +98,7 @@ export const rooms = [
     filter: 'family',
     tags: ['Focused', 'Modern', 'Ergonomic'],
     height: 'wide',
-    description: 'Create productive, inspiring workspaces at home with ergonomic design, natural lighting, and organizational solutions.',
+    description: 'Turn the desk sideways to the window to cut glare on your screen.',
     image: '/images/rooms/home-office-1.jpeg',
     galleryImages: [
       '/images/rooms/home-office-1.jpeg',
@@ -112,7 +112,7 @@ export const rooms = [
     filter: 'family',
     tags: ['Playful', 'Creative', 'Comfortable'],
     height: 'medium',
-    description: 'Create playful and inspiring spaces for children to learn, play, and grow.',
+    description: 'Low shelves put toys in reach. A desk by the window leaves space to play.',
     image: '/images/rooms/kids-room-1.jpeg',
     galleryImages: [
       '/images/rooms/kids-room-1.jpeg',
@@ -130,7 +130,7 @@ export const rooms = [
     filter: 'business',
     tags: ['Social', 'Warm', 'Brand-led'],
     height: 'large',
-    description: 'Design inviting cafe spaces that blend comfort with functionality and create atmospheres that keep customers coming back.',
+    description: 'Give customers a spot to wait for coffee away from the entrance.',
     image: '/images/rooms/cafe-1.jpeg',
     galleryImages: [
       '/images/rooms/cafe-1.jpeg',
@@ -144,7 +144,7 @@ export const rooms = [
     filter: 'business',
     tags: ['Dining', 'Atmospheric', 'Statement'],
     height: 'medium',
-    description: 'Create memorable dining experiences with restaurant interiors that enhance every culinary journey.',
+    description: 'Trace the walk from kitchen to table before settling on a seating plan.',
     image: '/images/rooms/restaurant-1.jpeg',
     galleryImages: [
       '/images/rooms/restaurant-1.jpeg',
@@ -158,7 +158,7 @@ export const rooms = [
     filter: 'business',
     tags: ['Collaborative', 'Professional', 'Flexible'],
     height: 'tall',
-    description: 'Design productive and inspiring commercial office spaces with modern layouts, collaborative areas, and professional aesthetics.',
+    description: 'Group desks by team and give calls a separate place away from the desks.',
     image: '/images/rooms/office-space-1.jpeg',
     galleryImages: [
       '/images/rooms/office-space-1.jpeg',
@@ -172,7 +172,7 @@ export const rooms = [
     filter: 'home',
     tags: ['Relaxed', 'Layered', 'Welcoming'],
     height: 'medium',
-    description: 'Create a relaxed lounge with comfortable seating, soft lighting, and natural textures for everyday unwinding.',
+    description: 'Pair a low seat with a reading light and a small table for tea.',
     image: '/images/luxury-living-room-white-wall.png',
     galleryImages: ['/images/luxury-living-room.png', '/images/hero-side-1.png']
   },
@@ -183,7 +183,7 @@ export const rooms = [
     filter: 'home',
     tags: ['Media', 'Comfort', 'Social'],
     height: 'large',
-    description: 'Plan an inviting entertainment room with flexible seating, considered lighting, and space for shared activities.',
+    description: 'Try the view of the screen from every seat. Leave a path behind the sofa.',
     image: '/images/hero-living-room.jpg',
     galleryImages: ['/images/hero-side-2.png', '/images/luxury-living-room.png']
   },
@@ -194,7 +194,7 @@ export const rooms = [
     filter: 'home',
     tags: ['Restful', 'Tailored', 'Private'],
     height: 'large',
-    description: 'Shape a restful master bedroom with generous storage, layered textiles, and a calm, personal atmosphere.',
+    description: 'Use a run of wardrobes to separate the bed from a dressing area.',
     image: '/images/luxury-bedroom.png',
     galleryImages: ['/images/hero-interior-right-2.png', '/images/luxury-bedroom.png']
   },
@@ -205,7 +205,7 @@ export const rooms = [
     filter: 'home',
     tags: ['Comfortable', 'Welcoming', 'Practical'],
     height: 'medium',
-    description: 'Welcome visitors with a comfortable guest bedroom, thoughtful bedside lighting, and practical storage.',
+    description: 'A shelf for a suitcase can double as a bench when guests leave.',
     image: '/images/hero-interior-right-2.png',
     galleryImages: ['/images/luxury-bedroom.png', '/images/hero-interior-right-1.png']
   },
@@ -216,7 +216,7 @@ export const rooms = [
     filter: 'home',
     tags: ['Compact', 'Personal', 'Calm'],
     height: 'medium',
-    description: 'Make a single bedroom feel considered and spacious with efficient storage, soft finishes, and a flexible layout.',
+    description: 'A narrow desk beside the bed can serve as a nightstand, too.',
     image: '/images/hero-interior-right-1.png',
     galleryImages: ['/images/luxury-bedroom.png', '/images/hero-interior-right-2.png']
   },
@@ -227,7 +227,7 @@ export const rooms = [
     filter: 'home',
     tags: ['Open-plan', 'Functional', 'Social'],
     height: 'wide',
-    description: 'Connect cooking and gathering with an open kitchen, clear circulation, durable surfaces, and integrated storage.',
+    description: 'Face the prep counter towards the table so the cook can join the conversation.',
     image: '/images/luxury-kitchen.png',
     galleryImages: ['/images/b2401fa5-4eac-465f-b1f9-014aadc182ee.png', '/images/luxury-kitchen.png']
   },
@@ -238,7 +238,7 @@ export const rooms = [
     filter: 'home',
     tags: ['Connected', 'Family', 'Functional'],
     height: 'wide',
-    description: 'Bring meal preparation and dining together with a cohesive palette, practical storage, and a comfortable table setting.',
+    description: 'Keep everyday plates and glasses between the kitchen and the table.',
     image: '/images/luxury-dining-room.png',
     galleryImages: ['/images/luxury-kitchen.png', '/images/hero-interior-left-2.png']
   },
@@ -249,7 +249,7 @@ export const rooms = [
     filter: 'home',
     tags: ['Spa', 'Refined', 'Relaxing'],
     height: 'tall',
-    description: 'Create a private retreat with considered lighting, refined fixtures, and calming, easy-care finishes.',
+    description: 'Give each person a drawer and leave a shared stretch of counter by the basin.',
     image: '/images/rooms/bathroom-1.jpeg',
     galleryImages: ['/images/rooms/bathroom-2.jpeg', '/images/hero-side-3.png']
   },
@@ -260,7 +260,7 @@ export const rooms = [
     filter: 'home',
     tags: ['Welcoming', 'Practical', 'Clean'],
     height: 'medium',
-    description: 'Make guests feel at ease with an uncluttered bathroom, practical storage, and durable, welcoming finishes.',
+    description: 'A clear shelf and an extra hook give guests space to unpack.',
     image: '/images/rooms/bathroom-2.jpeg',
     galleryImages: ['/images/rooms/bathroom-1.jpeg', '/images/hero-side-4.png']
   },
@@ -271,7 +271,7 @@ export const rooms = [
     filter: 'home',
     tags: ['Compact', 'Distinctive', 'Practical'],
     height: 'medium',
-    description: 'Give a compact powder room a polished feel with space-saving fixtures, layered light, and tactile details.',
+    description: 'A shallow basin leaves more room for the door to swing open.',
     image: '/images/rooms/bathroom-1.jpeg',
     galleryImages: ['/images/rooms/bathroom-2.jpeg', '/images/interior-view.png']
   },
@@ -282,7 +282,7 @@ export const rooms = [
     filter: 'family',
     tags: ['Focused', 'Organized', 'Quiet'],
     height: 'medium',
-    description: 'Support focused work with an ergonomic desk, useful storage, task lighting, and a calm study environment.',
+    description: 'Keep books beside the desk and angle the lamp away from your writing hand.',
     image: '/images/rooms/home-office-1.jpeg',
     galleryImages: ['/images/rooms/home-office-2.jpeg', '/images/hero-side-1.png']
   },
@@ -293,7 +293,7 @@ export const rooms = [
     filter: 'family',
     tags: ['Flexible', 'Expressive', 'Inspiring'],
     height: 'wide',
-    description: 'Make room for ideas with adaptable work surfaces, accessible materials, and balanced task and ambient lighting.',
+    description: 'Store tools along the wall to keep the full worktable free for large projects.',
     image: '/images/rooms/home-office-2.jpeg',
     galleryImages: ['/images/rooms/home-office-1.jpeg', '/images/hero-side-2.png']
   },
@@ -304,7 +304,7 @@ export const rooms = [
     filter: 'business',
     tags: ['Hospitality', 'Welcoming', 'Distinctive'],
     height: 'large',
-    description: 'Set a welcoming first impression with clear arrival points, comfortable seating, and durable hospitality finishes.',
+    description: 'Make the desk visible from the entrance and leave space for luggage beside each seat.',
     image: '/images/hero-interior-left-1.png',
     galleryImages: ['/images/hero-interior-left-2.png', '/images/interior-view.png']
   },
@@ -315,7 +315,7 @@ export const rooms = [
     filter: 'business',
     tags: ['Professional', 'Welcoming', 'Functional'],
     height: 'wide',
-    description: 'Create a professional reception with clear visitor flow, an accessible welcome desk, and comfortable waiting space.',
+    description: 'Place waiting chairs within sight of the desk and clear of the entrance.',
     image: '/images/rooms/office-space-1.jpeg',
     galleryImages: ['/images/rooms/office-space-2.jpeg', '/images/hero-interior-left-2.png']
   }

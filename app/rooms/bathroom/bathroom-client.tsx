@@ -35,7 +35,6 @@ export default function BathroomClient({ byStyleCards, isLocation = false }: Bat
     setSelectedRoom(null)
   }
 
-  const galleryType = isLocation ? 'location' : 'style'
   const basePath = isLocation ? '/rooms/bathroom/location/' : '/rooms/bathroom/style/'
 
   return (
@@ -43,7 +42,6 @@ export default function BathroomClient({ byStyleCards, isLocation = false }: Bat
       <div className="flex justify-center">
         <FluidCardStack 
           cards={byStyleCards} 
-          galleryType={galleryType} 
           onCardClick={(card) => {
             const slug = card.slug || card.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')
             router.push(`${basePath}${slug}`)

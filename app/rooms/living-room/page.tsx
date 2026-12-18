@@ -6,7 +6,6 @@ export default function LivingRoomPage() {
     <RoomSubPage
       roomType="living-room"
       roomName="Living Room"
-      description="Transform your living space into a warm, inviting haven."
       basePath="/rooms/living-room"
     />
   )

@@ -25,7 +25,6 @@ export default async function BathroomLocationGallery({
       backLabel="All bathroom locations"
       collectionLabel="Bathroom by location"
       galleryTitle={`Bathrooms in ${location.title}`}
-      galleryDescription={`Explore bathroom inspiration shaped by the character and lifestyle of ${location.title}.`}
       layout="3-col"
     />
   )

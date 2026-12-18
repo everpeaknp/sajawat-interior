@@ -1,173 +1,77 @@
-"use client";
+"use client"
 
-import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import Image from "next/image"
+import Link from "next/link"
+import { useRef } from "react"
+import { ArrowRight } from "lucide-react"
+import { motion, useScroll, useTransform, type MotionValue } from "framer-motion"
+import { useMotionEnabled } from "@/hooks/use-motion-enabled"
 
-const textCycles = [
-  "Design & Feeling.",
-  "Warm Light.",
-  "Crafted Details.",
-];
+const rooms = [
+  { id: "living-room", name: "Living room", title: "A seat by the window." },
+  { id: "dining-room", name: "Dining room", title: "At the table." },
+  { id: "bedroom", name: "Bedroom", title: "Morning light." },
+  { id: "kitchen", name: "Kitchen", title: "Around the island." },
+]
 
-export function TechnologySection() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const [scrollProgress, setScrollProgress] = useState(0);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      if (!sectionRef.current) return;
-      
-      const rect = sectionRef.current.getBoundingClientRect();
-      const scrollableHeight = window.innerHeight * 4; // Increased for 3 text cycles
-      const scrolled = -rect.top;
-      const progress = Math.max(0, Math.min(1, scrolled / scrollableHeight));
-      
-      setScrollProgress(progress);
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
-    
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, []);
+function RoomFrame({ index, progress }: { index: number; progress: MotionValue<number> }) {
+  const start = index / rooms.length
+  const end = (index + 1) / rooms.length
+  const room = rooms[index]
+  const fade = useTransform(progress, [start - .07, start + .07], [0, 1])
+  const scale = useTransform(progress, [start - .06, end + .06], [1.09, 1])
+  const text = useTransform(progress, [start - .005, start + .06, end - .06, end + .005], [0, 1, 1, 0])
+  const y = useTransform(progress, [start, end], [16, -16])
+  const fill = useTransform(progress, [start, end], [0, 1])
 
   return (
-    <section ref={sectionRef} id="technology" className="relative bg-foreground">
-      {/* Sticky container for scroll animation */}
-      <div className="sticky top-0 h-screen overflow-hidden">
-        <div className="flex h-full w-full items-center justify-center">
-          
-          <div className="relative flex h-full w-full items-stretch justify-center">
-            
-            {/* Main Center Image - Full Bleed always (Removed the copied bento-split animation) */}
-            <div 
-              className="relative overflow-hidden will-change-transform w-full h-full"
-            >
-              {/* Layered Images - Progressive Fade In */}
-              {/* Image 1 */}
-              <Image
-                src="/images/luxury-living-room.png"
-                alt="Luxury living room interior"
-                fill
-                className="object-cover"
-                style={{ opacity: 1 }}
-                priority
-              />
-              
-              {/* Image 2 - Fades in during first text cycle */}
-              <Image
-                src="/images/luxury-dining-room.png"
-                alt="Luxury dining room interior"
-                fill
-                className="absolute inset-0 object-cover"
-                style={{
-                  opacity: Math.max(0, Math.min(1, (scrollProgress - 0.1) / 0.2)),
-                  transition: 'opacity 0.3s ease',
-                }}
-              />
-              
-              {/* Image 3 - Fades in during second text cycle */}
-              <Image
-                src="/images/luxury-bedroom.png"
-                alt="Luxury bedroom interior"
-                fill
-                className="absolute inset-0 object-cover"
-                style={{
-                  opacity: Math.max(0, Math.min(1, (scrollProgress - 0.4) / 0.2)),
-                  transition: 'opacity 0.3s ease',
-                }}
-              />
-              
-              {/* Image 4 - Fades in during third text cycle */}
-              <Image
-                src="/images/luxury-kitchen.png"
-                alt="Luxury kitchen interior"
-                fill
-                className="absolute inset-0 object-cover"
-                style={{
-                  opacity: Math.max(0, Math.min(1, (scrollProgress - 0.7) / 0.2)),
-                  transition: 'opacity 0.3s ease',
-                }}
-              />
-              
-              <div className="absolute inset-0 bg-foreground/40" />
-              
-              {/* Title Text - Cycles through 3 texts exactly like original */}
-              <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center">
-                {textCycles.map((text, cycleIndex) => {
-                  const cycleStart = cycleIndex / textCycles.length;
-                  const cycleEnd = (cycleIndex + 1) / textCycles.length;
-                  const words = text.split(" ");
-                  
-                  return (
-                    <h2 
-                      key={cycleIndex}
-                      className="absolute max-w-3xl font-medium leading-tight tracking-tight text-white md:text-5xl lg:text-7xl text-5xl"
-                    >
-                      {words.map((word, wordIndex) => {
-                        let wordOpacity = 0;
-                        
-                        if (scrollProgress >= cycleStart && scrollProgress < cycleEnd) {
-                          const localProgress = (scrollProgress - cycleStart) / (cycleEnd - cycleStart);
-                          
-                          if (localProgress < 0.5) {
-                            const appearProgress = (localProgress / 0.5) * (words.length + 1);
-                            const wordAppearProgress = Math.max(0, Math.min(1, appearProgress - wordIndex));
-                            wordOpacity = wordAppearProgress;
-                          } else {
-                            const disappearProgress = ((localProgress - 0.5) / 0.5) * (words.length + 1);
-                            const wordDisappearProgress = Math.max(0, Math.min(1, disappearProgress - wordIndex));
-                            wordOpacity = 1 - wordDisappearProgress;
-                          }
-                        }
-                        
-                        return (
-                          <span
-                            key={wordIndex}
-                            className="inline-block"
-                            style={{
-                              opacity: wordOpacity,
-                              transition: 'opacity 0.3s ease',
-                              marginRight: '0.3em',
-                            }}
-                          >
-                            {word}
-                          </span>
-                        );
-                      })}
-                    </h2>
-                  );
-                })}
-              </div>
-            </div>
+    <>
+      <motion.div className="absolute inset-0" style={{ opacity: index === 0 ? 1 : fade, scale }} aria-hidden>
+        <Image src={`/images/luxury-${room.id}.png`} fill alt="" sizes="100vw" className="object-cover" />
+      </motion.div>
+      <motion.p aria-hidden style={{ opacity: text, y }}
+        className="absolute inset-0 z-10 grid place-items-center px-6 text-center text-[clamp(2.75rem,6.5vw,6.5rem)] leading-[1.05] tracking-[-.045em] text-balance">
+        {room.title}
+      </motion.p>
+      <Link href={"/rooms/" + room.id} className="group relative z-20 flex flex-col gap-4 py-3 text-xs sm:text-base">
+        <span className="h-px bg-white/40">
+          <motion.span style={{ scaleX: fill }} className="block size-full origin-left bg-white" />
+        </span>
+        <span className="flex items-center justify-between gap-1 max-[370px]:text-[11px]">
+          {room.name} <ArrowRight className="hidden size-4 transition-transform group-hover:translate-x-1 md:block" />
+        </span>
+      </Link>
+    </>
+  )
+}
 
-            {/* Scroll Down Indicator - Premium Minimal */}
-            <div 
-              className="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4 transition-opacity duration-700 pointer-events-none"
-              style={{ opacity: scrollProgress > 0.85 ? 0 : 1 }}
-            >
-              <span className="text-[9px] font-medium uppercase tracking-[0.4em] text-white/50">
-                Scroll
-              </span>
-              <div className="relative h-16 w-[1px] bg-white/20 overflow-hidden">
-                <div 
-                  className="absolute left-0 top-0 w-full bg-white/90" 
-                  style={{ 
-                    height: '30%', 
-                    animation: 'scroll-down 2s cubic-bezier(0.77, 0, 0.175, 1) infinite' 
-                  }} 
-                />
-              </div>
-            </div>
+export function TechnologySection() {
+  const section = useRef<HTMLElement>(null)
+  const enabled = useMotionEnabled()
+  const { scrollYProgress } = useScroll({ target: section, offset: ["start start", "end end"] })
+  const progress = useTransform(scrollYProgress, [0, 1], [.065, .935])
 
+  return (
+    <section ref={section} id="technology" data-running={enabled} aria-label="Explore by room" className="room-sequence relative bg-foreground text-white">
+      {enabled ? (
+        <div className="sticky top-0 isolate flex h-svh items-end overflow-hidden">
+          <div className="site-width grid grid-cols-4 gap-3 pb-24 sm:gap-6 md:pb-20">
+            {rooms.map((room, index) => <RoomFrame key={room.id} index={index} progress={progress} />)}
           </div>
+          <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/70 via-black/40 to-black/15" />
         </div>
-      </div>
-
-      {/* Scroll space to enable animation */}
-      <div className="h-[400vh]" />
+      ) : (
+        <div className="grid sm:grid-cols-2">
+          {rooms.map(room => (
+            <Link key={room.id} className="relative flex aspect-[4/3] items-end" href={"/rooms/" + room.id}>
+              <Image src={`/images/luxury-${room.id}.png`} fill alt="" sizes="(min-width: 640px) 50vw, 100vw" className="object-cover" />
+              <span className="relative flex w-full items-center justify-between bg-linear-to-t from-black/75 p-7 text-xl">
+                {room.name}<ArrowRight size={18} />
+              </span>
+            </Link>
+          ))}
+        </div>
+      )}
     </section>
-  );
+  )
 }

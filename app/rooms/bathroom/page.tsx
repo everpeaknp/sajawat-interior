@@ -6,7 +6,6 @@ export default function BathroomPage() {
     <RoomSubPage
       roomType="bathroom"
       roomName="Bathroom"
-      description="Spa-like bathrooms designed for relaxation and rejuvenation."
       basePath="/rooms/bathroom"
     />
   )

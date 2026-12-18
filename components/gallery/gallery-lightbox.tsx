@@ -1,7 +1,7 @@
 "use client"
 
 import { useCallback, useEffect } from "react"
-import { ChevronLeft, ChevronRight, ImageIcon, Play, X } from "lucide-react"
+import { ArrowLeft, ArrowRight, ImageIcon, Play, X } from "lucide-react"
 import type { GalleryItem } from "@/lib/gallery-data"
 
 type ExtendedGalleryItem = GalleryItem & { features?: string[] }
@@ -73,7 +73,7 @@ export function GalleryLightbox({ items, index, onClose, onNavigate }: GalleryLi
           className="absolute left-4 z-10 flex size-10 items-center justify-center rounded-full border border-border bg-background/70 text-foreground transition-colors hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           aria-label="Previous"
         >
-          <ChevronLeft className="size-5" />
+          <ArrowLeft className="size-5" />
         </button>
 
         <div className="flex max-h-full max-w-3xl flex-1 items-center justify-center">
@@ -106,7 +106,7 @@ export function GalleryLightbox({ items, index, onClose, onNavigate }: GalleryLi
           className="absolute right-4 z-10 flex size-10 items-center justify-center rounded-full border border-border bg-background/70 text-foreground transition-colors hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           aria-label="Next"
         >
-          <ChevronRight className="size-5" />
+          <ArrowRight className="size-5" />
         </button>
       </div>
 

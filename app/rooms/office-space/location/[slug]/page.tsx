@@ -25,7 +25,6 @@ export default async function OfficeSpaceLocationGallery({
       backLabel="All office space locations"
       collectionLabel="office space by location"
       galleryTitle={`OfficeSpaces in ${location.title}`}
-      galleryDescription={`Explore office space inspiration shaped by the character and lifestyle of ${location.title}.`}
       layout="3-col"
     />
   )

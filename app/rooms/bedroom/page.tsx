@@ -6,7 +6,6 @@ export default function BedroomPage() {
     <RoomSubPage
       roomType="bedroom"
       roomName="Bedroom"
-      description="Transform your bedroom into a peaceful sanctuary."
       basePath="/rooms/bedroom"
     />
   )

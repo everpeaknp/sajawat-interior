@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils";
-import { MoveRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 
 interface CinematicItemProps {
@@ -82,7 +82,7 @@ function CinematicListItem({
               "group-hover:scale-110" // Subtle pop
             )}
           >
-            <MoveRight className="h-5 w-5 transition-transform duration-500 group-hover:-rotate-45" />
+            <ArrowRight className="h-5 w-5 transition-transform duration-500 group-hover:translate-x-1" />
           </div>
         </div>
       </div>

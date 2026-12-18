@@ -3,8 +3,8 @@ export const cafeStyles = [
     "slug": "nepali-traditional",
     "title": "Nepali Traditional",
     "image": "https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=800&auto=format&fit=crop",
-    "detail": "Warm earthy tones with traditional Nepali patterns and handcrafted wooden elements.",
-    "description": "Warm earthy tones with traditional Nepali patterns and handcrafted wooden elements.",
+    "detail": "Combine small timber tables with a long bench in a woven fabric.",
+    "description": "Combine small timber tables with a long bench in a woven fabric.",
     "gallery": [
       {
         "image": "https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=800&auto=format&fit=crop",
@@ -36,8 +36,8 @@ export const cafeStyles = [
     "slug": "himalayan-minimalist",
     "title": "Himalayan Minimalist",
     "image": "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=800&auto=format&fit=crop",
-    "detail": "Clean lines inspired by mountain landscapes with natural materials and serene colors.",
-    "description": "Clean lines inspired by mountain landscapes with natural materials and serene colors.",
+    "detail": "Leave space between window seats for a clear view through the café.",
+    "description": "Leave space between window seats for a clear view through the café.",
     "gallery": [
       {
         "image": "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=800&auto=format&fit=crop",
@@ -69,8 +69,8 @@ export const cafeStyles = [
     "slug": "newari-heritage",
     "title": "Newari Heritage",
     "image": "https://images.unsplash.com/photo-1559925393-8be0ec4767c8?q=80&w=800&auto=format&fit=crop",
-    "detail": "Traditional Newari cafe design with intricate wood carvings and rich cultural motifs.",
-    "description": "Traditional Newari cafe design with intricate wood carvings and rich cultural motifs.",
+    "detail": "Use a carved screen to separate the counter queue from seated guests.",
+    "description": "Use a carved screen to separate the counter queue from seated guests.",
     "gallery": [
       {
         "image": "https://images.unsplash.com/photo-1559925393-8be0ec4767c8?q=80&w=800&auto=format&fit=crop",
@@ -102,8 +102,8 @@ export const cafeStyles = [
     "slug": "kathmandu-contemporary",
     "title": "Kathmandu Contemporary",
     "image": "https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=800&auto=format&fit=crop",
-    "detail": "Modern design blended with traditional Nepali textiles and vibrant cultural colors.",
-    "description": "Modern design blended with traditional Nepali textiles and vibrant cultural colors.",
+    "detail": "Run a slim counter along the window for customers stopping for a quick coffee.",
+    "description": "Run a slim counter along the window for customers stopping for a quick coffee.",
     "gallery": [
       {
         "image": "https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=800&auto=format&fit=crop",
@@ -138,8 +138,8 @@ export const cafeLocations = [
     "slug": "kathmandu-city",
     "title": "Kathmandu City",
     "image": "https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=800&auto=format&fit=crop",
-    "detail": "Space-efficient design perfect for Kathmandu's Thamel area with smart seating solutions.",
-    "description": "Space-efficient design perfect for Kathmandu's Thamel area with smart seating solutions.",
+    "detail": "Place the pickup shelf past the till so new arrivals can reach the counter.",
+    "description": "Place the pickup shelf past the till so new arrivals can reach the counter.",
     "gallery": [
       {
         "image": "https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=800&auto=format&fit=crop",
@@ -171,8 +171,8 @@ export const cafeLocations = [
     "slug": "lalitpur-cafe",
     "title": "Lalitpur Cafe",
     "image": "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=800&auto=format&fit=crop",
-    "detail": "Spacious layout with comfortable seating and traditional Newari elements.",
-    "description": "Spacious layout with comfortable seating and traditional Newari elements.",
+    "detail": "Use a courtyard bench for larger groups and small tables along the walls.",
+    "description": "Use a courtyard bench for larger groups and small tables along the walls.",
     "gallery": [
       {
         "image": "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=800&auto=format&fit=crop",
@@ -204,8 +204,8 @@ export const cafeLocations = [
     "slug": "pokhara-lakeside",
     "title": "Pokhara Lakeside",
     "image": "https://images.unsplash.com/photo-1559925393-8be0ec4767c8?q=80&w=800&auto=format&fit=crop",
-    "detail": "Breezy, light-filled spaces inspired by lakeside living with natural materials.",
-    "description": "Breezy, light-filled spaces inspired by lakeside living with natural materials.",
+    "detail": "Keep the furniture low along the windows and put the menu on the side wall.",
+    "description": "Keep the furniture low along the windows and put the menu on the side wall.",
     "gallery": [
       {
         "image": "https://images.unsplash.com/photo-1559925393-8be0ec4767c8?q=80&w=800&auto=format&fit=crop",
@@ -237,8 +237,8 @@ export const cafeLocations = [
     "slug": "chitwan-jungle",
     "title": "Chitwan Jungle",
     "image": "https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=800&auto=format&fit=crop",
-    "detail": "Rustic charm with natural materials and earthy colors inspired by Terai region.",
-    "description": "Rustic charm with natural materials and earthy colors inspired by Terai region.",
+    "detail": "Choose light cane chairs that staff can bring indoors when it rains.",
+    "description": "Choose light cane chairs that staff can bring indoors when it rains.",
     "gallery": [
       {
         "image": "https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=800&auto=format&fit=crop",

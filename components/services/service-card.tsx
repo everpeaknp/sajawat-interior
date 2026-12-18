@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { ArrowRight, ChevronRight } from "lucide-react"
+import { ArrowRight } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 interface ServiceCardProps {
@@ -153,7 +153,7 @@ export function ServiceCard({ service, index, onLearnMore }: ServiceCardProps) {
           }}
         >
           Learn More
-          <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
         </button>
       </div>
     </div>

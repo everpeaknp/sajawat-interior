@@ -1,5 +1,7 @@
 'use client'
 
+import { ArrowLeft, ArrowRight } from "lucide-react"
+
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { sheets } from './rooms-book-data'
 import { BookFace } from './book-face'
@@ -134,13 +136,12 @@ export function FlipBook() {
             prev()
           }}
           disabled={!canPrev}
-          className="border border-neutral-300 px-5 py-2 text-sm tracking-wide transition-colors hover:bg-[#e99816] hover:text-white hover:border-[#e99816] disabled:cursor-not-allowed disabled:opacity-30"
-          style={{ fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", sans-serif' }}
+          className="border border-neutral-300 px-5 py-2 text-sm tracking-wide transition-colors hover:bg-[#25251f] hover:text-white hover:border-[#25251f] disabled:cursor-not-allowed disabled:opacity-30"
           aria-label="Previous page"
         >
-          ← Prev
+          <ArrowLeft size={16} className="inline" /> Prev
         </button>
-        <span className="w-16 text-center text-sm tabular-nums text-neutral-500" style={{ fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", sans-serif' }}>
+        <span className="w-16 text-center text-sm tabular-nums text-neutral-500">
           {location} / {NUM}
         </span>
         <button
@@ -150,11 +151,10 @@ export function FlipBook() {
             next()
           }}
           disabled={!canNext}
-          className="border border-neutral-300 px-5 py-2 text-sm tracking-wide transition-colors hover:bg-[#e99816] hover:text-white hover:border-[#e99816] disabled:cursor-not-allowed disabled:opacity-30"
-          style={{ fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", sans-serif' }}
+          className="border border-neutral-300 px-5 py-2 text-sm tracking-wide transition-colors hover:bg-[#25251f] hover:text-white hover:border-[#25251f] disabled:cursor-not-allowed disabled:opacity-30"
           aria-label="Next page"
         >
-          Next →
+          Next <ArrowRight size={16} className="inline" />
         </button>
       </div>
     </div>

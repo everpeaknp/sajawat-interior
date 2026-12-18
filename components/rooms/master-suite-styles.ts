@@ -3,8 +3,8 @@ export const masterSuiteStyles = [
     "slug": "nepali-traditional",
     "title": "Nepali Traditional",
     "image": "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?q=80&w=800&auto=format&fit=crop",
-    "detail": "Warm earthy tones with traditional Nepali patterns and handcrafted wooden bed frames.",
-    "description": "Warm earthy tones with traditional Nepali patterns and handcrafted wooden bed frames.",
+    "detail": "Fold a patterned blanket across the foot of a solid timber bed.",
+    "description": "Fold a patterned blanket across the foot of a solid timber bed.",
     "gallery": [
       {
         "image": "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?q=80&w=800&auto=format&fit=crop",
@@ -36,8 +36,8 @@ export const masterSuiteStyles = [
     "slug": "himalayan-minimalist",
     "title": "Himalayan Minimalist",
     "image": "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?q=80&w=800&auto=format&fit=crop",
-    "detail": "Clean lines inspired by mountain landscapes with natural materials and serene colors.",
-    "description": "Clean lines inspired by mountain landscapes with natural materials and serene colors.",
+    "detail": "Run one low shelf behind the bed in place of two separate nightstands.",
+    "description": "Run one low shelf behind the bed in place of two separate nightstands.",
     "gallery": [
       {
         "image": "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?q=80&w=800&auto=format&fit=crop",
@@ -69,8 +69,8 @@ export const masterSuiteStyles = [
     "slug": "newari-heritage",
     "title": "Newari Heritage",
     "image": "https://images.unsplash.com/photo-1616137466211-f939a420be84?q=80&w=800&auto=format&fit=crop",
-    "detail": "Traditional Newari master suite with intricate wood carvings and rich cultural motifs.",
-    "description": "Traditional Newari master suite with intricate wood carvings and rich cultural motifs.",
+    "detail": "Use a carved screen to mark the entrance to the dressing area.",
+    "description": "Use a carved screen to mark the entrance to the dressing area.",
     "gallery": [
       {
         "image": "https://images.unsplash.com/photo-1616137466211-f939a420be84?q=80&w=800&auto=format&fit=crop",
@@ -102,8 +102,8 @@ export const masterSuiteStyles = [
     "slug": "kathmandu-contemporary",
     "title": "Kathmandu Contemporary",
     "image": "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=800&auto=format&fit=crop",
-    "detail": "Modern design blended with traditional Nepali textiles and vibrant cultural colors.",
-    "description": "Modern design blended with traditional Nepali textiles and vibrant cultural colors.",
+    "detail": "Fit reading lights to the headboard so each side can be lit independently.",
+    "description": "Fit reading lights to the headboard so each side can be lit independently.",
     "gallery": [
       {
         "image": "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=800&auto=format&fit=crop",
@@ -138,8 +138,8 @@ export const masterSuiteLocations = [
     "slug": "kathmandu-city",
     "title": "Kathmandu City",
     "image": "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?q=80&w=800&auto=format&fit=crop",
-    "detail": "Space-efficient design perfect for Kathmandu living with smart storage solutions.",
-    "description": "Space-efficient design perfect for Kathmandu living with smart storage solutions.",
+    "detail": "Carry the wardrobe up to the ceiling and store spare bedding on the highest shelf.",
+    "description": "Carry the wardrobe up to the ceiling and store spare bedding on the highest shelf.",
     "gallery": [
       {
         "image": "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?q=80&w=800&auto=format&fit=crop",
@@ -171,8 +171,8 @@ export const masterSuiteLocations = [
     "slug": "lalitpur-residence",
     "title": "Lalitpur Residence",
     "image": "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?q=80&w=800&auto=format&fit=crop",
-    "detail": "Spacious layout with luxurious amenities and traditional Newari elements.",
-    "description": "Spacious layout with luxurious amenities and traditional Newari elements.",
+    "detail": "A seat between two wardrobes gives you somewhere to put on shoes.",
+    "description": "A seat between two wardrobes gives you somewhere to put on shoes.",
     "gallery": [
       {
         "image": "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?q=80&w=800&auto=format&fit=crop",
@@ -204,8 +204,8 @@ export const masterSuiteLocations = [
     "slug": "pokhara-lakeside",
     "title": "Pokhara Lakeside",
     "image": "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=800&auto=format&fit=crop",
-    "detail": "Breezy, light-filled spaces inspired by lakeside living with natural materials.",
-    "description": "Breezy, light-filled spaces inspired by lakeside living with natural materials.",
+    "detail": "Leave the window wall open for a reading chair and a small table.",
+    "description": "Leave the window wall open for a reading chair and a small table.",
     "gallery": [
       {
         "image": "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=800&auto=format&fit=crop",
@@ -237,8 +237,8 @@ export const masterSuiteLocations = [
     "slug": "chitwan-jungle",
     "title": "Chitwan Jungle",
     "image": "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&w=800&auto=format&fit=crop",
-    "detail": "Rustic charm with natural materials and earthy colors inspired by Terai region.",
-    "description": "Rustic charm with natural materials and earthy colors inspired by Terai region.",
+    "detail": "Slatted doors let air move through the dressing area while keeping clothes out of sight.",
+    "description": "Slatted doors let air move through the dressing area while keeping clothes out of sight.",
     "gallery": [
       {
         "image": "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&w=800&auto=format&fit=crop",

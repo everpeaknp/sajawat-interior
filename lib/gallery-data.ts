@@ -18,12 +18,12 @@ export type GalleryItem = {
   /**
    * Grid span — controls how many grid columns / rows this card occupies.
    * "tall"  → 2 rows,  "wide" → 2 cols,  "large" → 2 cols + 2 rows.
-   * Set from Django admin (RoomGallery span field).
+   * Controls the number of grid columns and rows occupied by a card.
    */
   span?: "tall" | "wide" | "large"
   /**
    * Card shape / aspect ratio — controls the card's own height independent of span.
-   * Set from Django admin per-image.
+   * Controls the card's aspect ratio independently of its grid span.
    *   "square"    → 1:1
    *   "portrait"  → 3:4  (default — like the card in the screenshot)
    *   "landscape" → 4:3
@@ -54,8 +54,8 @@ export const galleryCategories: { id: string; label: string }[] = [
 ]
 
 /**
- * Placeholder items. Replace `src`, `title`, `category`, etc. with your own data,
- * or fetch this list from an API and pass it into <Gallery items={...} />.
+ * Locally maintained placeholder items. Replace `src`, `title`, `category`, etc.
+ * with the site's own data.
  * Items with an empty `src` render a neutral placeholder tile.
  */
 export const galleryItems: GalleryItem[] = [

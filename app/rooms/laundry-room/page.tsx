@@ -6,7 +6,7 @@ export default function LaundryRoomPage() {
     <RoomSubPage
       roomType="laundry-room"
       roomName="Laundry Room"
-      description="Efficient and stylish laundry room designs."
+      description="Plan a place to sort, wash, dry and fold clothes without blocking the door."
       basePath="/rooms/laundry-room"
     />
   )

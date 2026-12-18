@@ -3,8 +3,8 @@ export const bedroomStyles = [
     "slug": "nepali-traditional",
     "title": "Nepali Traditional",
     "image": "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?q=80&w=800&auto=format&fit=crop",
-    "detail": "Warm earthy tones with traditional Nepali patterns and handcrafted wooden bed frames.",
-    "description": "Warm earthy tones with traditional Nepali patterns and handcrafted wooden bed frames.",
+    "detail": "Let a woven bedcover carry the pattern. Pair it with plain cotton sheets.",
+    "description": "Let a woven bedcover carry the pattern. Pair it with plain cotton sheets.",
     "gallery": [
       {
         "image": "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?q=80&w=800&auto=format&fit=crop",
@@ -36,8 +36,8 @@ export const bedroomStyles = [
     "slug": "himalayan-minimalist",
     "title": "Himalayan Minimalist",
     "image": "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?q=80&w=800&auto=format&fit=crop",
-    "detail": "Clean lines inspired by mountain landscapes with natural materials and serene colors.",
-    "description": "Clean lines inspired by mountain landscapes with natural materials and serene colors.",
+    "detail": "A pale headboard and wall lights keep both bedside tables clear.",
+    "description": "A pale headboard and wall lights keep both bedside tables clear.",
     "gallery": [
       {
         "image": "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?q=80&w=800&auto=format&fit=crop",
@@ -69,8 +69,8 @@ export const bedroomStyles = [
     "slug": "newari-heritage",
     "title": "Newari Heritage",
     "image": "https://images.unsplash.com/photo-1616137466211-f939a420be84?q=80&w=800&auto=format&fit=crop",
-    "detail": "Traditional Newari carving patterns with rich cultural motifs and wooden elements.",
-    "description": "Traditional Newari carving patterns with rich cultural motifs and wooden elements.",
+    "detail": "Echo a carved bed frame in the small brass handles on the wardrobe.",
+    "description": "Echo a carved bed frame in the small brass handles on the wardrobe.",
     "gallery": [
       {
         "image": "https://images.unsplash.com/photo-1616137466211-f939a420be84?q=80&w=800&auto=format&fit=crop",
@@ -102,8 +102,8 @@ export const bedroomStyles = [
     "slug": "kathmandu-contemporary",
     "title": "Kathmandu Contemporary",
     "image": "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=800&auto=format&fit=crop",
-    "detail": "Modern design blended with traditional Nepali textiles and vibrant cultural colors.",
-    "description": "Modern design blended with traditional Nepali textiles and vibrant cultural colors.",
+    "detail": "Run a narrow shelf above the headboard for a book, a lamp and a glass of water.",
+    "description": "Run a narrow shelf above the headboard for a book, a lamp and a glass of water.",
     "gallery": [
       {
         "image": "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=800&auto=format&fit=crop",
@@ -138,8 +138,8 @@ export const bedroomLocations = [
     "slug": "kathmandu-city",
     "title": "Kathmandu City",
     "image": "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?q=80&w=800&auto=format&fit=crop",
-    "detail": "Space-efficient design perfect for Kathmandu living with smart storage solutions.",
-    "description": "Space-efficient design perfect for Kathmandu living with smart storage solutions.",
+    "detail": "Sliding wardrobe doors leave more room to walk beside the bed.",
+    "description": "Sliding wardrobe doors leave more room to walk beside the bed.",
     "gallery": [
       {
         "image": "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?q=80&w=800&auto=format&fit=crop",
@@ -171,8 +171,8 @@ export const bedroomLocations = [
     "slug": "lalitpur-residence",
     "title": "Lalitpur Residence",
     "image": "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?q=80&w=800&auto=format&fit=crop",
-    "detail": "Spacious layout with comfortable seating and traditional Newari elements.",
-    "description": "Spacious layout with comfortable seating and traditional Newari elements.",
+    "detail": "Turn a deep window recess into a reading seat with blanket storage.",
+    "description": "Turn a deep window recess into a reading seat with blanket storage.",
     "gallery": [
       {
         "image": "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?q=80&w=800&auto=format&fit=crop",
@@ -204,8 +204,8 @@ export const bedroomLocations = [
     "slug": "pokhara-lakeside",
     "title": "Pokhara Lakeside",
     "image": "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=800&auto=format&fit=crop",
-    "detail": "Breezy, light-filled spaces inspired by lakeside living with natural materials.",
-    "description": "Breezy, light-filled spaces inspired by lakeside living with natural materials.",
+    "detail": "Layer sheer curtains under lined ones to control the morning light.",
+    "description": "Layer sheer curtains under lined ones to control the morning light.",
     "gallery": [
       {
         "image": "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=800&auto=format&fit=crop",
@@ -237,8 +237,8 @@ export const bedroomLocations = [
     "slug": "chitwan-jungle",
     "title": "Chitwan Jungle",
     "image": "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&w=800&auto=format&fit=crop",
-    "detail": "Rustic charm with natural materials and earthy colors inspired by Terai region.",
-    "description": "Rustic charm with natural materials and earthy colors inspired by Terai region.",
+    "detail": "Choose cotton bedding and a slatted wardrobe that lets air circulate.",
+    "description": "Choose cotton bedding and a slatted wardrobe that lets air circulate.",
     "gallery": [
       {
         "image": "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&w=800&auto=format&fit=crop",

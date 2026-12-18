@@ -5,8 +5,7 @@ export default function KitchenPage() {
   return (
     <RoomSubPage
       roomType="kitchen"
-      roomName="Kitchen"
-      description="Modern kitchens that blend function with beautiful form."
+      roomName="Modular Kitchen"
       basePath="/rooms/kitchen"
     />
   )

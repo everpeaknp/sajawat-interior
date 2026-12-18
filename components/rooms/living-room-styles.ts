@@ -3,9 +3,8 @@ export const livingRoomStyles = [
     slug: "nepali-traditional",
     title: "Nepali Traditional",
     image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=1200&auto=format&fit=crop",
-    detail: "Warm earthy tones, handcrafted wood, and timeless Nepali patterns.",
-    description:
-      "Bring the warmth of Nepali craftsmanship into the heart of your home. Rich timber, tactile textiles, and thoughtful details create a welcoming room made for gathering.",
+    detail: "Pair a timber armchair with a woven rug. Repeat one thread colour in the cushions.",
+    description: "Pair a timber armchair with a woven rug. Repeat one thread colour in the cushions.",
     gallery: [
       { image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=1600&auto=format&fit=crop", alt: "Warm Nepali-inspired living room with natural wood details" },
       { image: "https://images.unsplash.com/photo-1600210491369-e753d80a41f3?q=80&w=1200&auto=format&fit=crop", alt: "Traditional living room with layered natural textures" },
@@ -19,9 +18,8 @@ export const livingRoomStyles = [
     slug: "himalayan-minimalist",
     title: "Himalayan Minimalist",
     image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1200&auto=format&fit=crop",
-    detail: "Quiet forms, mountain-inspired tones, and natural materials.",
-    description:
-      "Inspired by the calm of the mountains, this look pairs uncluttered forms with honest materials and soft, grounded colors. Every piece earns its place, leaving room to breathe.",
+    detail: "A low sofa leaves the window clear. Pale wood picks up the colour of the floor.",
+    description: "A low sofa leaves the window clear. Pale wood picks up the colour of the floor.",
     gallery: [
       { image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1600&auto=format&fit=crop", alt: "Serene minimalist living room with natural light" },
       { image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=1200&auto=format&fit=crop", alt: "Simple living space in a natural palette" },
@@ -35,9 +33,8 @@ export const livingRoomStyles = [
     slug: "newari-heritage",
     title: "Newari Heritage",
     image: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?q=80&w=1200&auto=format&fit=crop",
-    detail: "Intricate woodwork and cultural details with a sense of history.",
-    description:
-      "Celebrate the artistry of Newari design with richly detailed woodwork, heritage motifs, and carefully chosen materials. Traditional character meets the comfort of modern living.",
+    detail: "Give a carved window frame some space by keeping the curtains plain.",
+    description: "Give a carved window frame some space by keeping the curtains plain.",
     gallery: [
       { image: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?q=80&w=1600&auto=format&fit=crop", alt: "Heritage-inspired living room with ornate details" },
       { image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=1200&auto=format&fit=crop", alt: "Traditional timber accents in a welcoming lounge" },
@@ -51,9 +48,8 @@ export const livingRoomStyles = [
     slug: "kathmandu-contemporary",
     title: "Kathmandu Contemporary",
     image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1200&auto=format&fit=crop",
-    detail: "Modern city living enriched with Nepali color and character.",
-    description:
-      "A fresh take on city living: clean contemporary shapes balanced with expressive color, locally inspired textiles, and thoughtful solutions for everyday life in Kathmandu.",
+    detail: "Try a slim metal shelf against plaster, with a single woven panel above the sofa.",
+    description: "Try a slim metal shelf against plaster, with a single woven panel above the sofa.",
     gallery: [
       { image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1600&auto=format&fit=crop", alt: "Contemporary Kathmandu-inspired living room" },
       { image: "https://images.unsplash.com/photo-1600573472591-ee6c563aaec5?q=80&w=1200&auto=format&fit=crop", alt: "Modern apartment living area with considered details" },
@@ -70,9 +66,8 @@ export const livingRoomLocations = [
     slug: "kathmandu-city",
     title: "Kathmandu City",
     image: "https://images.unsplash.com/photo-1600573472591-ee6c563aaec5?q=80&w=1200&auto=format&fit=crop",
-    detail: "Space-smart city living with considered storage and modern comfort.",
-    description:
-      "Make the most of city living with flexible layouts, clever storage, and comfortable spaces that feel open and welcoming. This collection brings practical Kathmandu living together with a polished contemporary look.",
+    detail: "Two nesting tables free up floor space when guests pull their chairs closer.",
+    description: "Two nesting tables free up floor space when guests pull their chairs closer.",
     gallery: [
       { image: "https://images.unsplash.com/photo-1600573472591-ee6c563aaec5?q=80&w=1600&auto=format&fit=crop", alt: "Space-smart Kathmandu living room with contemporary finishes" },
       { image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1200&auto=format&fit=crop", alt: "Modern city apartment with a bright open living area" },
@@ -86,9 +81,8 @@ export const livingRoomLocations = [
     slug: "lalitpur-residence",
     title: "Lalitpur Residence",
     image: "https://images.unsplash.com/photo-1600210491369-e753d80a41f3?q=80&w=1200&auto=format&fit=crop",
-    detail: "Family-friendly comfort layered with Lalitpur’s Newari character.",
-    description:
-      "A relaxed family home shaped by local character. Comfortable seating, durable natural finishes, and handcrafted accents create a warm living room that works beautifully for everyday life and time together.",
+    detail: "Fit a bench below the window and tuck blankets into drawers underneath.",
+    description: "Fit a bench below the window and tuck blankets into drawers underneath.",
     gallery: [
       { image: "https://images.unsplash.com/photo-1600210491369-e753d80a41f3?q=80&w=1600&auto=format&fit=crop", alt: "Welcoming family living room with warm natural textures" },
       { image: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?q=80&w=1200&auto=format&fit=crop", alt: "Crafted interior details inspired by Lalitpur heritage" },
@@ -102,9 +96,8 @@ export const livingRoomLocations = [
     slug: "pokhara-lakeside",
     title: "Pokhara Lakeside",
     image: "https://images.unsplash.com/photo-1600566752355-35792bedcfea?q=80&w=1200&auto=format&fit=crop",
-    detail: "Breezy, light-filled rooms inspired by lakeside calm and mountain views.",
-    description:
-      "Capture Pokhara’s easy pace with an airy palette, natural textures, and generous light. These living rooms feel connected to the outdoors and made for slow mornings and relaxed evenings.",
+    detail: "Angle two chairs towards the view, close enough to share a small tea table.",
+    description: "Angle two chairs towards the view, close enough to share a small tea table.",
     gallery: [
       { image: "https://images.unsplash.com/photo-1600566752355-35792bedcfea?q=80&w=1600&auto=format&fit=crop", alt: "Airy lakeside-inspired living room with soft natural colors" },
       { image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1200&auto=format&fit=crop", alt: "Sunlit living space with a calm mountain-inspired palette" },
@@ -118,9 +111,8 @@ export const livingRoomLocations = [
     slug: "chitwan-jungle",
     title: "Chitwan Jungle",
     image: "https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?q=80&w=1200&auto=format&fit=crop",
-    detail: "Earthy colors, organic materials, and a grounded Terai-inspired feel.",
-    description:
-      "Inspired by Chitwan’s lush landscape, this collection pairs earthy color with organic materials and inviting textures. The result is a grounded, restful retreat with a strong connection to nature.",
+    detail: "Draw a shaded terrace into the seating area with folding doors and cane chairs.",
+    description: "Draw a shaded terrace into the seating area with folding doors and cane chairs.",
     gallery: [
       { image: "https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?q=80&w=1600&auto=format&fit=crop", alt: "Earth-toned living room with a grounded natural feel" },
       { image: "https://images.unsplash.com/photo-1600210491369-e753d80a41f3?q=80&w=1200&auto=format&fit=crop", alt: "Rustic-inspired lounge with natural textures" },

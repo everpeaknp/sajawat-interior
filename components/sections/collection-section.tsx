@@ -1,185 +1,109 @@
-"use client";
+"use client"
 
-import { FadeImage } from "@/components/fade-image";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
+import Image from "next/image"
+import { ArrowLeft, ArrowRight } from "lucide-react"
+import { useEffect, useRef, useState } from "react"
+import { motion } from "framer-motion"
+import { useMotionEnabled } from "@/hooks/use-motion-enabled"
 
-const DEFAULT_ACCESSORY_ID = 1;
-
-const accessories = [
-  {
-    id: 1,
-    name: "Compact Model",
-    description: "120m² living space with optimal energy efficiency",
-    price: "NRs 285,000",
-    image: "/images/luxury-living-room.png",
-  },
-  {
-    id: 2,
-    name: "Standard Model",
-    description: "180m² perfect balance of space and sustainability",
-    price: "NRs 395,000",
-    image: "/images/luxury-dining-room.png",
-  },
-  {
-    id: 3,
-    name: "Premium Model",
-    description: "250m² expansive design with maximum comfort",
-    price: "NRs 525,000",
-    image: "/images/luxury-bedroom.png",
-  },
-  {
-    id: 4,
-    name: "Warm Minimal",
-    description: "Natural textures and soft light for quiet interiors",
-    price: "NRs 460,000",
-    image: "/images/luxury-kitchen.png",
-  },
-  {
-    id: 5,
-    name: "Earth & Stone",
-    description: "Grounded materials with a calm, tactile character",
-    price: "NRs 485,000",
-    image: "/images/rusted-metal.png",
-  },
-  {
-    id: 6,
-    name: "Light & Line",
-    description: "Clean forms and open views for modern living",
-    price: "NRs 560,000",
-    image: "/images/luxury-living-room-white-wall.png",
-  },
-  {
-    id: 7,
-    name: "Signature Model",
-    description: "Thoughtful details and layered finishes made for you",
-    price: "NRs 650,000",
-    image: "/images/interior-view.png",
-  },
-];
+const surfaces = [
+  { name: "Compact Model", price: "NRs 285,000", image: "luxury-living-room",
+    notes: "120 m² · Ivory upholstery, a pale rug and a low oak table.", colours: ["#eceae2", "#d0cabe", "#b19370", "#42413c"] },
+  { name: "Standard Model", price: "NRs 395,000", image: "luxury-dining-room",
+    notes: "180 m² · A solid timber table framed by black mullions.", colours: ["#f1eee6", "#cdc3ae", "#967558", "#272923"] },
+  { name: "Premium Model", price: "NRs 525,000", image: "luxury-bedroom",
+    notes: "250 m² · Linen curtains and chalk walls soften the morning light.", colours: ["#f5f2ec", "#e5dccb", "#c1ad95", "#83664d"] },
+  { name: "Warm Minimal", price: "NRs 460,000", image: "luxury-kitchen",
+    notes: "Light stone counters over flat oak cabinet fronts.", colours: ["#ede7d9", "#caba9c", "#ac957d", "#677254"] },
+  { name: "Earth & Stone", price: "NRs 485,000", image: "rusted-metal",
+    notes: "Weathered steel panels with a deep red patina.", colours: ["#c87e4b", "#a54d28", "#713820", "#37271f"] },
+  { name: "Light & Line", price: "NRs 560,000", image: "luxury-living-room-white-wall",
+    notes: "Dark window frames against plaster and walnut.", colours: ["#f7f5ee", "#ccd4d5", "#865f48", "#35312d"] },
+  { name: "Signature Model", price: "NRs 650,000", image: "interior-view",
+    notes: "Sheer curtains against deep brown wall panels.", colours: ["#ebd1b0", "#b07747", "#765039", "#342721"] },
+]
 
 export function CollectionSection() {
-  const [activeId, setActiveId] = useState(DEFAULT_ACCESSORY_ID);
-  const sliderRef = useRef<HTMLDivElement>(null);
-  const cardRefs = useRef<Record<number, HTMLButtonElement | null>>({});
-  const activeAccessory = accessories.find((item) => item.id === activeId) ?? accessories[0];
-  const activeIndex = accessories.findIndex((item) => item.id === activeId);
-
-  const isMounted = useRef(false);
+  const slider = useRef<HTMLDivElement>(null)
+  const [active, setActive] = useState(0)
+  const [selected, setSelected] = useState<number | null>(null)
+  const enabled = useMotionEnabled()
 
   useEffect(() => {
-    if (!isMounted.current) {
-      isMounted.current = true;
-      return;
+    const list = slider.current!
+    const update = () => {
+      const width = list.children[1].getBoundingClientRect().left - list.children[0].getBoundingClientRect().left
+      setActive(Math.round(list.scrollLeft / width))
     }
-    
-    const container = sliderRef.current;
-    const card = cardRefs.current[activeId];
-    
-    if (container && card) {
-      // Calculate position to center the card horizontally
-      const scrollLeft = card.offsetLeft - container.offsetLeft - (container.clientWidth - card.clientWidth) / 2;
-      
-      container.scrollTo({
-        left: scrollLeft,
-        behavior: "smooth"
-      });
+    const resize = new ResizeObserver(update)
+    resize.observe(list)
+    list.addEventListener("scroll", update, { passive: true })
+    return () => {
+      resize.disconnect()
+      list.removeEventListener("scroll", update)
     }
-  }, [activeId]);
+  }, [])
 
-
-  const moveSelection = (direction: "next" | "previous") => {
-    const nextIndex = direction === "next"
-      ? (activeIndex + 1) % accessories.length
-      : (activeIndex - 1 + accessories.length) % accessories.length;
-
-    setActiveId(accessories[nextIndex].id);
-  };
+  function move(step: number) {
+    const list = slider.current!
+    const width = list.children[1].getBoundingClientRect().left - list.children[0].getBoundingClientRect().left
+    const target = list.scrollLeft + step * width
+    const end = list.scrollWidth - list.clientWidth
+    const left = target < -1 ? end : target > end + 1 ? 0 : target
+    list.scrollTo({ left, behavior: enabled ? "smooth" : "instant" })
+  }
 
   return (
-    <section id="accessories" className="bg-background overflow-hidden">
-      <div className="px-6 py-20 md:px-12 md:py-10 lg:px-20">
-        <motion.div 
-          className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between"
-          initial={{ opacity: 0, y: 80 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <div className="max-w-xl">
-            <p className="mb-3 text-xs uppercase tracking-[0.28em] text-muted-foreground">Explore the collection</p>
-            <h2 className="text-3xl font-medium tracking-tight text-foreground md:text-4xl">Surface Options</h2>
-            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-              Shape your interior around a palette, material, and mood that feels like home.
-            </p>
-          </div>
-          <div className="flex shrink-0 gap-2 mt-4 md:mt-0">
-            <button
-              type="button"
-              onClick={() => moveSelection("previous")}
-              className="flex h-10 w-10 items-center justify-center border border-border text-foreground transition-colors hover:bg-foreground hover:text-background"
-              aria-label="Previous surface option"
-            >
-              <ArrowLeft className="h-4 w-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => moveSelection("next")}
-              className="flex h-10 w-10 items-center justify-center bg-foreground text-background transition-colors hover:bg-[#e99816]"
-              aria-label="Next surface option"
-            >
-              <ArrowRight className="h-4 w-4" />
-            </button>
-          </div>
-        </motion.div>
-      </div>
-
-      <motion.div 
-        className="overflow-hidden pb-24"
-        initial={{ opacity: 0, y: 100 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-100px" }}
-        transition={{ duration: 1.2, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-      >
-        <div
-          ref={sliderRef}
-          className="surface-carousel-scrollbar flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth px-6 pb-4 md:px-12 lg:px-20"
-          aria-label="Surface options carousel"
-        >
-          {accessories.map((accessory) => (
-            <button
-              key={accessory.id}
-              ref={(element) => { cardRefs.current[accessory.id] = element; }}
-              type="button"
-              onClick={() => setActiveId(accessory.id)}
-              aria-pressed={activeId === accessory.id}
-              className={`group w-[68vw] max-w-[280px] shrink-0 snap-center text-left transition-all duration-500 md:w-[30vw] md:max-w-[340px] lg:w-[28vw] lg:max-w-[360px] ${activeId === accessory.id ? "-translate-y-2" : "opacity-70 hover:-translate-y-1 hover:opacity-100"}`}
-            >
-              <div className="relative aspect-[4/5] overflow-hidden bg-secondary">
-                <FadeImage
-                  src={accessory.image}
-                  alt={accessory.name}
-                  fill
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-              </div>
-              <div className="py-6">
-                <div className="flex items-start justify-between gap-4">
-                  <div className="flex-1">
-                    <h3 className="text-lg font-medium leading-snug text-foreground">{accessory.name}</h3>
-                    <p className="mt-2 text-sm text-muted-foreground">{accessory.description}</p>
-                  </div>
-                  <span className="text-lg font-medium text-foreground md:text-2xl">{accessory.price}</span>
-                </div>
-              </div>
-              <span className="mt-2 inline-flex items-center gap-1 text-xs uppercase tracking-[0.2em] text-[#e99816]">
-                View palette <ArrowUpRight className="h-3 w-3" />
-              </span>
+    <section id="accessories" className="site-width section-space">
+      <div className="mb-8 flex flex-wrap items-end justify-between gap-5">
+        <div>
+          <h2 className="section-title">Surface options</h2>
+          <p className="mt-3 text-muted-foreground">Select a finish to see its colour palette.</p>
+        </div>
+        <div className="flex gap-2">
+          {[-1, 1].map(step => (
+            <button key={step} type="button" onClick={() => move(step)}
+              aria-label={step < 0 ? "Previous surface option" : "Next surface option"}
+              className="grid size-11 place-items-center border border-stone-300 transition-colors hover:bg-foreground hover:text-white">
+              {step < 0 ? <ArrowLeft size={18} /> : <ArrowRight size={18} />}
             </button>
           ))}
         </div>
-      </motion.div>
+      </div>
+      <div ref={slider} role="group" aria-label="Surface options carousel"
+        className="surface-strip grid snap-x snap-mandatory grid-flow-col gap-5 overflow-x-auto pb-6 pt-1 [scrollbar-width:none]">
+        {surfaces.map((surface, index) => (
+          <button key={surface.name} aria-pressed={selected === index}
+            onClick={() => setSelected(selected === index ? null : index)}
+            className="group snap-start text-left focus-visible:-outline-offset-2">
+            <div className="relative aspect-[4/5] overflow-hidden bg-(--paper)">
+              <Image src={`/images/${surface.image}.png`} alt="" fill
+                sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 85vw"
+                className="object-cover transition-transform duration-700 group-hover:scale-105" />
+              <div className="absolute inset-x-0 bottom-0 flex h-[20%]" aria-hidden>
+                {surface.colours.map((colour, i) => (
+                  <motion.span key={colour} className="flex-1" style={{ backgroundColor: colour }}
+                    initial={false} animate={{ y: selected === index ? "0%" : "102%" }}
+                    transition={{ duration: enabled ? .45 : 0, delay: enabled ? i * .05 : 0, ease: [.22, 1, .36, 1] }} />
+                ))}
+              </div>
+            </div>
+            <div className="mt-5 flex flex-wrap items-baseline justify-between gap-2">
+              <span className="text-xl tracking-tight">{surface.name}</span>
+              <span className="text-sm tabular-nums">{surface.price}</span>
+            </div>
+            <span className="mt-2 block min-h-12 text-sm leading-6 text-muted-foreground">
+              {selected === index ? surface.colours.join("  ·  ") : surface.notes}
+            </span>
+            <span className="mt-3 inline-flex items-center gap-3 text-sm font-medium">
+              {selected === index ? "Hide palette" : "View palette"} <ArrowRight size={16} />
+            </span>
+          </button>
+        ))}
+      </div>
+      <div aria-hidden className="surface-track h-px bg-stone-200">
+        <div style={{ transform: `translateX(${active * 100}%)` }} className="h-full bg-foreground transition-transform duration-500" />
+      </div>
     </section>
-  );
+  )
 }

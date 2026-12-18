@@ -25,7 +25,6 @@ export default async function CafeLocationGallery({
       backLabel="All cafe locations"
       collectionLabel="cafe by location"
       galleryTitle={`Cafes in ${location.title}`}
-      galleryDescription={`Explore cafe inspiration shaped by the character and lifestyle of ${location.title}.`}
       layout="3-col"
     />
   )

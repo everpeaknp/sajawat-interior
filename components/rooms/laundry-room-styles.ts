@@ -3,8 +3,8 @@ export const laundryRoomStyles = [
     "slug": "nepali-traditional",
     "title": "Nepali Traditional",
     "image": "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?q=80&w=800&auto=format&fit=crop",
-    "detail": "Warm earthy tones with traditional Nepali patterns and handcrafted wooden elements.",
-    "description": "Warm earthy tones with traditional Nepali patterns and handcrafted wooden elements.",
+    "detail": "Sort washing into woven baskets that slide under a timber counter.",
+    "description": "Sort washing into woven baskets that slide under a timber counter.",
     "gallery": [
       {
         "image": "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?q=80&w=800&auto=format&fit=crop",
@@ -36,8 +36,8 @@ export const laundryRoomStyles = [
     "slug": "himalayan-minimalist",
     "title": "Himalayan Minimalist",
     "image": "https://images.unsplash.com/photo-1556910103-1c02745a30bf?q=80&w=800&auto=format&fit=crop",
-    "detail": "Clean lines inspired by mountain landscapes with natural materials and serene colors.",
-    "description": "Clean lines inspired by mountain landscapes with natural materials and serene colors.",
+    "detail": "A single pale worktop gives folded clothes a clear landing place.",
+    "description": "A single pale worktop gives folded clothes a clear landing place.",
     "gallery": [
       {
         "image": "https://images.unsplash.com/photo-1556910103-1c02745a30bf?q=80&w=800&auto=format&fit=crop",
@@ -69,8 +69,8 @@ export const laundryRoomStyles = [
     "slug": "newari-heritage",
     "title": "Newari Heritage",
     "image": "https://images.unsplash.com/photo-1556911420-5319542279dc?q=80&w=800&auto=format&fit=crop",
-    "detail": "Traditional Newari laundry design with intricate wood carvings and rich cultural motifs.",
-    "description": "Traditional Newari laundry design with intricate wood carvings and rich cultural motifs.",
+    "detail": "A lattice door hides the laundry shelves and allows air through.",
+    "description": "A lattice door hides the laundry shelves and allows air through.",
     "gallery": [
       {
         "image": "https://images.unsplash.com/photo-1556911420-5319542279dc?q=80&w=800&auto=format&fit=crop",
@@ -102,8 +102,8 @@ export const laundryRoomStyles = [
     "slug": "kathmandu-contemporary",
     "title": "Kathmandu Contemporary",
     "image": "https://images.unsplash.com/photo-1556912679-8c2c5d913f65?q=80&w=800&auto=format&fit=crop",
-    "detail": "Modern design blended with traditional Nepali textiles and vibrant cultural colors.",
-    "description": "Modern design blended with traditional Nepali textiles and vibrant cultural colors.",
+    "detail": "Pull a drying rail out from the wall when needed and fold it flat afterwards.",
+    "description": "Pull a drying rail out from the wall when needed and fold it flat afterwards.",
     "gallery": [
       {
         "image": "https://images.unsplash.com/photo-1556912679-8c2c5d913f65?q=80&w=800&auto=format&fit=crop",
@@ -138,8 +138,8 @@ export const laundryRoomLocations = [
     "slug": "kathmandu-city",
     "title": "Kathmandu City",
     "image": "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?q=80&w=800&auto=format&fit=crop",
-    "detail": "Space-efficient design perfect for Kathmandu living with smart storage solutions.",
-    "description": "Space-efficient design perfect for Kathmandu living with smart storage solutions.",
+    "detail": "Use the narrow gap beside the washer for a pull-out shelf for detergent.",
+    "description": "Use the narrow gap beside the washer for a pull-out shelf for detergent.",
     "gallery": [
       {
         "image": "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?q=80&w=800&auto=format&fit=crop",
@@ -171,8 +171,8 @@ export const laundryRoomLocations = [
     "slug": "lalitpur-residence",
     "title": "Lalitpur Residence",
     "image": "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?q=80&w=800&auto=format&fit=crop",
-    "detail": "Spacious layout with ample storage and traditional Newari elements.",
-    "description": "Spacious layout with ample storage and traditional Newari elements.",
+    "detail": "Separate clean linen from washing with labelled shelves and baskets.",
+    "description": "Separate clean linen from washing with labelled shelves and baskets.",
     "gallery": [
       {
         "image": "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?q=80&w=800&auto=format&fit=crop",
@@ -204,8 +204,8 @@ export const laundryRoomLocations = [
     "slug": "pokhara-lakeside",
     "title": "Pokhara Lakeside",
     "image": "https://images.unsplash.com/photo-1556910103-1c02745a30bf?q=80&w=800&auto=format&fit=crop",
-    "detail": "Breezy, light-filled spaces inspired by lakeside living with natural materials.",
-    "description": "Breezy, light-filled spaces inspired by lakeside living with natural materials.",
+    "detail": "Put the drying rack near a window and keep the folding counter in reach.",
+    "description": "Put the drying rack near a window and keep the folding counter in reach.",
     "gallery": [
       {
         "image": "https://images.unsplash.com/photo-1556910103-1c02745a30bf?q=80&w=800&auto=format&fit=crop",
@@ -237,8 +237,8 @@ export const laundryRoomLocations = [
     "slug": "chitwan-jungle",
     "title": "Chitwan Jungle",
     "image": "https://images.unsplash.com/photo-1556911420-5319542279dc?q=80&w=800&auto=format&fit=crop",
-    "detail": "Rustic charm with natural materials and earthy colors inspired by Terai region.",
-    "description": "Rustic charm with natural materials and earthy colors inspired by Terai region.",
+    "detail": "Leave a clear route from the washer to an outdoor drying line.",
+    "description": "Leave a clear route from the washer to an outdoor drying line.",
     "gallery": [
       {
         "image": "https://images.unsplash.com/photo-1556911420-5319542279dc?q=80&w=800&auto=format&fit=crop",

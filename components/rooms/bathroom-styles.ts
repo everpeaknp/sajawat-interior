@@ -3,8 +3,8 @@ export const bathroomStyles = [
     "slug": "nepali-traditional",
     "title": "Nepali Traditional",
     "image": "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?q=80&w=800&auto=format&fit=crop",
-    "detail": "Warm earthy tones with traditional Nepali patterns and handcrafted stone elements.",
-    "description": "Warm earthy tones with traditional Nepali patterns and handcrafted stone elements.",
+    "detail": "Pick a patterned tile for the basin wall and repeat one of its colours on the floor.",
+    "description": "Pick a patterned tile for the basin wall and repeat one of its colours on the floor.",
     "gallery": [
       {
         "image": "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?q=80&w=800&auto=format&fit=crop",
@@ -36,8 +36,8 @@ export const bathroomStyles = [
     "slug": "himalayan-spa",
     "title": "Himalayan Spa",
     "image": "https://images.unsplash.com/photo-1552321557-5fefe8c9ef14?q=80&w=800&auto=format&fit=crop",
-    "detail": "Calming colors inspired by mountain hot springs with natural materials for rejuvenation.",
-    "description": "Calming colors inspired by mountain hot springs with natural materials for rejuvenation.",
+    "detail": "Soft light behind the mirror brings out the grain of a stone counter.",
+    "description": "Soft light behind the mirror brings out the grain of a stone counter.",
     "gallery": [
       {
         "image": "https://images.unsplash.com/photo-1552321557-5fefe8c9ef14?q=80&w=800&auto=format&fit=crop",
@@ -69,8 +69,8 @@ export const bathroomStyles = [
     "slug": "newari-heritage",
     "title": "Newari Heritage",
     "image": "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=800&auto=format&fit=crop",
-    "detail": "Traditional Newari bathroom design with intricate stone carvings and rich cultural motifs.",
-    "description": "Traditional Newari bathroom design with intricate stone carvings and rich cultural motifs.",
+    "detail": "A carved mirror frame works well against a plain plaster wall outside the splash zone.",
+    "description": "A carved mirror frame works well against a plain plaster wall outside the splash zone.",
     "gallery": [
       {
         "image": "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=800&auto=format&fit=crop",
@@ -102,8 +102,8 @@ export const bathroomStyles = [
     "slug": "kathmandu-contemporary",
     "title": "Kathmandu Contemporary",
     "image": "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=800&auto=format&fit=crop",
-    "detail": "Modern design blended with traditional Nepali textiles and vibrant cultural colors.",
-    "description": "Modern design blended with traditional Nepali textiles and vibrant cultural colors.",
+    "detail": "Recess the bathroom cabinet so the mirror sits flush with the wall.",
+    "description": "Recess the bathroom cabinet so the mirror sits flush with the wall.",
     "gallery": [
       {
         "image": "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=800&auto=format&fit=crop",
@@ -138,8 +138,8 @@ export const bathroomLocations = [
     "slug": "kathmandu-city",
     "title": "Kathmandu City",
     "image": "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?q=80&w=800&auto=format&fit=crop",
-    "detail": "Space-efficient design perfect for Kathmandu living with smart storage solutions.",
-    "description": "Space-efficient design perfect for Kathmandu living with smart storage solutions.",
+    "detail": "Use the space above the basin for toiletries and hang towels behind the door.",
+    "description": "Use the space above the basin for toiletries and hang towels behind the door.",
     "gallery": [
       {
         "image": "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?q=80&w=800&auto=format&fit=crop",
@@ -171,8 +171,8 @@ export const bathroomLocations = [
     "slug": "lalitpur-residence",
     "title": "Lalitpur Residence",
     "image": "https://images.unsplash.com/photo-1552321557-5fefe8c9ef14?q=80&w=800&auto=format&fit=crop",
-    "detail": "Spacious layout with luxurious fixtures and traditional Newari elements.",
-    "description": "Spacious layout with luxurious fixtures and traditional Newari elements.",
+    "detail": "Give two basins a shared counter and a separate drawer for each person.",
+    "description": "Give two basins a shared counter and a separate drawer for each person.",
     "gallery": [
       {
         "image": "https://images.unsplash.com/photo-1552321557-5fefe8c9ef14?q=80&w=800&auto=format&fit=crop",
@@ -204,8 +204,8 @@ export const bathroomLocations = [
     "slug": "pokhara-lakeside",
     "title": "Pokhara Lakeside",
     "image": "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=800&auto=format&fit=crop",
-    "detail": "Breezy, light-filled spaces inspired by lakeside living with natural materials.",
-    "description": "Breezy, light-filled spaces inspired by lakeside living with natural materials.",
+    "detail": "Frost the lower pane for privacy and leave the upper pane clear for daylight.",
+    "description": "Frost the lower pane for privacy and leave the upper pane clear for daylight.",
     "gallery": [
       {
         "image": "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=800&auto=format&fit=crop",
@@ -237,8 +237,8 @@ export const bathroomLocations = [
     "slug": "chitwan-jungle",
     "title": "Chitwan Jungle",
     "image": "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=800&auto=format&fit=crop",
-    "detail": "Rustic charm with natural materials and earthy colors inspired by Terai region.",
-    "description": "Rustic charm with natural materials and earthy colors inspired by Terai region.",
+    "detail": "Open shelving keeps towels aired. A tiled ledge gives plants a place by the window.",
+    "description": "Open shelving keeps towels aired. A tiled ledge gives plants a place by the window.",
     "gallery": [
       {
         "image": "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=800&auto=format&fit=crop",

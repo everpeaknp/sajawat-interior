@@ -53,7 +53,6 @@ export default async function RoomStyleGallery({
       backLabel={`All ${room.title.toLowerCase()} styles`}
       collectionLabel={`${room.title} style collection`}
       galleryTitle="Spaces in this style"
-      galleryDescription={`Explore the textures, tones, and thoughtful details that bring ${style.title.toLowerCase()} to life.`}
       relatedStyles={styles.filter((item) => item.slug !== slug).slice(0, 3)}
       layout="3-col"
     />

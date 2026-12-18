@@ -25,7 +25,6 @@ export default async function DiningRoomLocationGallery({
       backLabel="All dining room locations"
       collectionLabel="dining room by location"
       galleryTitle={`Dining rooms in ${location.title}`}
-      galleryDescription={`Explore dining room inspiration shaped by the character and lifestyle of ${location.title}.`}
       layout="3-col"
     />
   )

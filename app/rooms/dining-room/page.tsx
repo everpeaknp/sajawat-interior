@@ -6,7 +6,6 @@ export default function DiningRoomPage() {
     <RoomSubPage
       roomType="dining-room"
       roomName="Dining Room"
-      description="Elegant dining spaces for memorable meals together."
       basePath="/rooms/dining-room"
     />
   )

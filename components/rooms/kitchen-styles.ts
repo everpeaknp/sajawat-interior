@@ -3,8 +3,8 @@ export const kitchenStyles = [
     "slug": "nepali-traditional",
     "title": "Nepali Traditional",
     "image": "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?q=80&w=800&auto=format&fit=crop",
-    "detail": "Warm earthy tones with traditional Nepali patterns and handcrafted wooden elements.",
-    "description": "Warm earthy tones with traditional Nepali patterns and handcrafted wooden elements.",
+    "detail": "Set a timber shelf above the worktop for the brass and copper vessels you use most.",
+    "description": "Set a timber shelf above the worktop for the brass and copper vessels you use most.",
     "gallery": [
       {
         "image": "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?q=80&w=800&auto=format&fit=crop",
@@ -36,8 +36,8 @@ export const kitchenStyles = [
     "slug": "himalayan-minimalist",
     "title": "Himalayan Minimalist",
     "image": "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?q=80&w=800&auto=format&fit=crop",
-    "detail": "Clean lines inspired by mountain landscapes with natural materials and serene colors.",
-    "description": "Clean lines inspired by mountain landscapes with natural materials and serene colors.",
+    "detail": "Use pale worktops and recessed pulls to keep a long run of cabinets simple.",
+    "description": "Use pale worktops and recessed pulls to keep a long run of cabinets simple.",
     "gallery": [
       {
         "image": "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?q=80&w=800&auto=format&fit=crop",
@@ -69,8 +69,8 @@ export const kitchenStyles = [
     "slug": "newari-heritage",
     "title": "Newari Heritage",
     "image": "https://images.unsplash.com/photo-1556910103-1c02745a30bf?q=80&w=800&auto=format&fit=crop",
-    "detail": "Traditional Newari kitchen design with intricate wood carvings and rich cultural motifs.",
-    "description": "Traditional Newari kitchen design with intricate wood carvings and rich cultural motifs.",
+    "detail": "Try a small lattice panel in the pantry door alongside plain cabinet fronts.",
+    "description": "Try a small lattice panel in the pantry door alongside plain cabinet fronts.",
     "gallery": [
       {
         "image": "https://images.unsplash.com/photo-1556910103-1c02745a30bf?q=80&w=800&auto=format&fit=crop",
@@ -102,8 +102,8 @@ export const kitchenStyles = [
     "slug": "kathmandu-contemporary",
     "title": "Kathmandu Contemporary",
     "image": "https://images.unsplash.com/photo-1556912967-9c9b48df3c16?q=80&w=800&auto=format&fit=crop",
-    "detail": "Modern design blended with traditional Nepali textiles and vibrant cultural colors.",
-    "description": "Modern design blended with traditional Nepali textiles and vibrant cultural colors.",
+    "detail": "Pair flat cupboard doors with a slim dark rail for utensils.",
+    "description": "Pair flat cupboard doors with a slim dark rail for utensils.",
     "gallery": [
       {
         "image": "https://images.unsplash.com/photo-1556912967-9c9b48df3c16?q=80&w=800&auto=format&fit=crop",
@@ -138,8 +138,8 @@ export const kitchenLocations = [
     "slug": "kathmandu-city",
     "title": "Kathmandu City",
     "image": "https://images.unsplash.com/photo-1556911420-5319542279dc?q=80&w=800&auto=format&fit=crop",
-    "detail": "Space-efficient design perfect for Kathmandu living with smart storage solutions.",
-    "description": "Space-efficient design perfect for Kathmandu living with smart storage solutions.",
+    "detail": "Deep pull-outs make it easier to reach pots at the back of a narrow kitchen.",
+    "description": "Deep pull-outs make it easier to reach pots at the back of a narrow kitchen.",
     "gallery": [
       {
         "image": "https://images.unsplash.com/photo-1556911420-5319542279dc?q=80&w=800&auto=format&fit=crop",
@@ -171,8 +171,8 @@ export const kitchenLocations = [
     "slug": "lalitpur-residence",
     "title": "Lalitpur Residence",
     "image": "https://images.unsplash.com/photo-1556912679-8c2c5d913f65?q=80&w=800&auto=format&fit=crop",
-    "detail": "Spacious layout with ample counter space and traditional Newari elements.",
-    "description": "Spacious layout with ample counter space and traditional Newari elements.",
+    "detail": "A wide end to the island gives a second cook a place to chop vegetables.",
+    "description": "A wide end to the island gives a second cook a place to chop vegetables.",
     "gallery": [
       {
         "image": "https://images.unsplash.com/photo-1556912679-8c2c5d913f65?q=80&w=800&auto=format&fit=crop",
@@ -204,8 +204,8 @@ export const kitchenLocations = [
     "slug": "pokhara-lakeside",
     "title": "Pokhara Lakeside",
     "image": "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?q=80&w=800&auto=format&fit=crop",
-    "detail": "Breezy, light-filled spaces inspired by lakeside living with natural materials.",
-    "description": "Breezy, light-filled spaces inspired by lakeside living with natural materials.",
+    "detail": "Position the sink beneath the window and move tall cupboards to the side wall.",
+    "description": "Position the sink beneath the window and move tall cupboards to the side wall.",
     "gallery": [
       {
         "image": "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?q=80&w=800&auto=format&fit=crop",
@@ -237,8 +237,8 @@ export const kitchenLocations = [
     "slug": "chitwan-jungle",
     "title": "Chitwan Jungle",
     "image": "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?q=80&w=800&auto=format&fit=crop",
-    "detail": "Rustic charm with natural materials and earthy colors inspired by Terai region.",
-    "description": "Rustic charm with natural materials and earthy colors inspired by Terai region.",
+    "detail": "A serving ledge facing the veranda shortens the walk to an outdoor table.",
+    "description": "A serving ledge facing the veranda shortens the walk to an outdoor table.",
     "gallery": [
       {
         "image": "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?q=80&w=800&auto=format&fit=crop",

@@ -3,8 +3,8 @@ export const familyRoomStyles = [
     "slug": "nepali-traditional",
     "title": "Nepali Traditional",
     "image": "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=800&auto=format&fit=crop",
-    "detail": "Warm earthy tones with traditional Nepali patterns and handcrafted wooden elements.",
-    "description": "Warm earthy tones with traditional Nepali patterns and handcrafted wooden elements.",
+    "detail": "Group floor cushions and a short timber bench around a low table for tea.",
+    "description": "Group floor cushions and a short timber bench around a low table for tea.",
     "gallery": [
       {
         "image": "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=800&auto=format&fit=crop",
@@ -36,8 +36,8 @@ export const familyRoomStyles = [
     "slug": "himalayan-minimalist",
     "title": "Himalayan Minimalist",
     "image": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=800&auto=format&fit=crop",
-    "detail": "Clean lines inspired by mountain landscapes with natural materials and serene colors.",
-    "description": "Clean lines inspired by mountain landscapes with natural materials and serene colors.",
+    "detail": "A long seat with drawers underneath keeps games close to the floor.",
+    "description": "A long seat with drawers underneath keeps games close to the floor.",
     "gallery": [
       {
         "image": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=800&auto=format&fit=crop",
@@ -69,8 +69,8 @@ export const familyRoomStyles = [
     "slug": "newari-heritage",
     "title": "Newari Heritage",
     "image": "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?q=80&w=800&auto=format&fit=crop",
-    "detail": "Traditional Newari family room with intricate wood carvings and rich cultural motifs.",
-    "description": "Traditional Newari family room with intricate wood carvings and rich cultural motifs.",
+    "detail": "Use an open timber screen to separate the sitting area from the stairs.",
+    "description": "Use an open timber screen to separate the sitting area from the stairs.",
     "gallery": [
       {
         "image": "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?q=80&w=800&auto=format&fit=crop",
@@ -102,8 +102,8 @@ export const familyRoomStyles = [
     "slug": "kathmandu-contemporary",
     "title": "Kathmandu Contemporary",
     "image": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=800&auto=format&fit=crop",
-    "detail": "Modern design blended with traditional Nepali textiles and vibrant cultural colors.",
-    "description": "Modern design blended with traditional Nepali textiles and vibrant cultural colors.",
+    "detail": "Mix a fixed sofa with light stools that children can move around.",
+    "description": "Mix a fixed sofa with light stools that children can move around.",
     "gallery": [
       {
         "image": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=800&auto=format&fit=crop",
@@ -138,8 +138,8 @@ export const familyRoomLocations = [
     "slug": "kathmandu-city",
     "title": "Kathmandu City",
     "image": "https://images.unsplash.com/photo-1600573472591-ee6c563aaec5?q=80&w=800&auto=format&fit=crop",
-    "detail": "Space-efficient design perfect for Kathmandu living with smart storage solutions.",
-    "description": "Space-efficient design perfect for Kathmandu living with smart storage solutions.",
+    "detail": "Fit shelves around the doorway to free up wall space for the sofa.",
+    "description": "Fit shelves around the doorway to free up wall space for the sofa.",
     "gallery": [
       {
         "image": "https://images.unsplash.com/photo-1600573472591-ee6c563aaec5?q=80&w=800&auto=format&fit=crop",
@@ -171,8 +171,8 @@ export const familyRoomLocations = [
     "slug": "lalitpur-residence",
     "title": "Lalitpur Residence",
     "image": "https://images.unsplash.com/photo-1600210491369-e753d80a41f3?q=80&w=800&auto=format&fit=crop",
-    "detail": "Family-friendly layout with comfortable seating and traditional Newari elements.",
-    "description": "Family-friendly layout with comfortable seating and traditional Newari elements.",
+    "detail": "Add a small writing desk where a child can study within sight of the seating area.",
+    "description": "Add a small writing desk where a child can study within sight of the seating area.",
     "gallery": [
       {
         "image": "https://images.unsplash.com/photo-1600210491369-e753d80a41f3?q=80&w=800&auto=format&fit=crop",
@@ -204,8 +204,8 @@ export const familyRoomLocations = [
     "slug": "pokhara-lakeside",
     "title": "Pokhara Lakeside",
     "image": "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=800&auto=format&fit=crop",
-    "detail": "Breezy, light-filled spaces inspired by lakeside living with natural materials.",
-    "description": "Breezy, light-filled spaces inspired by lakeside living with natural materials.",
+    "detail": "A swivel chair can face the windows in the morning and the sofa in the evening.",
+    "description": "A swivel chair can face the windows in the morning and the sofa in the evening.",
     "gallery": [
       {
         "image": "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=800&auto=format&fit=crop",
@@ -237,8 +237,8 @@ export const familyRoomLocations = [
     "slug": "chitwan-jungle",
     "title": "Chitwan Jungle",
     "image": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=800&auto=format&fit=crop",
-    "detail": "Rustic charm with natural materials and earthy colors inspired by Terai region.",
-    "description": "Rustic charm with natural materials and earthy colors inspired by Terai region.",
+    "detail": "Choose washable cotton covers for seats near the garden doors.",
+    "description": "Choose washable cotton covers for seats near the garden doors.",
     "gallery": [
       {
         "image": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=800&auto=format&fit=crop",

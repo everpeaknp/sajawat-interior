@@ -105,14 +105,14 @@ export function CommentRain() {
               initial={{
                 y: -100,
                 x: comment.x + '%',
-                rotation: comment.rotation,
+                rotate: comment.rotation,
                 scale: comment.scale,
                 opacity: 0
               }}
               animate={{
                 y: '110vh',
                 x: comment.x + '%',
-                rotation: comment.rotation,
+                rotate: comment.rotation,
                 scale: comment.scale,
                 opacity: 1
               }}

@@ -1,97 +1,36 @@
-"use client";
+import Image from "next/image"
+import Link from "next/link"
+import { ArrowRight } from "lucide-react"
+import { designIdeasItems } from "@/lib/design-ideas-data"
 
-import { FadeImage } from "@/components/fade-image";
-import { motion } from "framer-motion";
-
-const features = [
-  {
-    image: "/images/luxury-living-room-white-wall.png",
-    span: "col-span-2 row-span-2", // Large
-  },
-  {
-    image: "/images/luxury-dining-room.png",
-    span: "col-span-1 row-span-1", // Small
-  },
-  {
-    image: "/images/luxury-bedroom.png",
-    span: "col-span-1 row-span-1", // Small
-  },
-  {
-    image: "/images/luxury-kitchen.png",
-    span: "col-span-1 row-span-2", // Tall
-  },
-  {
-    image: "/images/luxury-living-room.png",
-    span: "col-span-1 row-span-1", // Small
-  },
-  {
-    image: "/images/luxury-dining-room.png",
-    span: "col-span-2 row-span-1", // Wide
-  },
-  {
-    image: "/images/luxury-bedroom.png",
-    span: "col-span-1 row-span-1", // Small
-  },
-  {
-    image: "/images/luxury-kitchen.png",
-    span: "col-span-1 row-span-2", // Tall
-  },
-  {
-    image: "/images/luxury-living-room.png",
-    span: "col-span-2 row-span-1", // Wide
-  },
-  {
-    image: "/images/luxury-dining-room.png",
-    span: "col-span-1 row-span-1", // Small
-  },
-];
+const features = designIdeasItems.filter(idea => idea.category === "featured")
 
 export function FeaturedProductsSection() {
   return (
-    <section id="services" className="relative bg-background pb-20 pt-10 md:pb-32 md:pt-16 overflow-hidden">
-      <div className="px-4 md:px-12 lg:px-20">
-        <motion.div 
-          className="mx-auto mb-10 flex max-w-7xl items-end justify-between gap-6 md:mb-14"
-          initial={{ opacity: 0, y: 80 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <div>
-            <p className="mb-3 text-xs uppercase tracking-[0.28em] text-muted-foreground">A glimpse inside</p>
-            <h2 className="text-3xl font-medium tracking-tight text-foreground md:text-5xl">Displays</h2>
-          </div>
-          <p className="hidden text-right text-sm leading-relaxed text-muted-foreground sm:block">
-            Spaces shaped by light, material, and the way you live.
-          </p>
-        </motion.div>
-
-        {/* Bento Grid */}
-        <div className="mx-auto grid w-full max-w-7xl grid-cols-2 gap-3 auto-rows-45 md:grid-cols-4 md:gap-4 md:auto-rows-55">
-          {features.map((feature, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 100 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 1, delay: (index % 4) * 0.15, ease: [0.22, 1, 0.36, 1] }}
-              className={`group relative overflow-hidden border border-gray-200 ${feature.span}`}
-            >
-              <FadeImage
-                src={feature.image || "/placeholder.svg"}
-                alt={`Sajawat Interior project detail ${index + 1}`}
-                fill
-                className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-black/0 transition-colors duration-500 group-hover:bg-black/25" />
-              <div className="absolute inset-x-0 bottom-0 translate-y-full bg-linear-to-t from-black/70 to-transparent px-5 pb-5 pt-12 transition-transform duration-500 ease-out group-hover:translate-y-0">
-                <p className="text-xs uppercase tracking-[0.2em] text-white/80">Sajawat Interior</p>
-                <p className="mt-1 text-sm font-medium text-white">Project detail {String(index + 1).padStart(2, "0")}</p>
-              </div>
-            </motion.div>
-          ))}
-        </div>
+    <section id="services" className="site-width overflow-hidden pb-20 pt-10 md:pb-32 md:pt-16">
+      <div className="mb-9 flex flex-wrap items-end justify-between gap-4">
+        <h2 className="section-title">Featured projects</h2>
+        <Link href="/design-ideas" className="text-link">All design ideas <ArrowRight size={18} /></Link>
+      </div>
+      <div className="grid grid-cols-2 items-stretch gap-3 md:grid-cols-4 md:gap-4">
+        {features.map((feature, index) => (
+          <Link key={feature.id} href={"/design-ideas/" + feature.id} data-arrive="frame"
+            className={`group relative overflow-hidden bg-stone-100 ${index === 0 ? "col-span-2 aspect-[4/3]" : "aspect-[2/3] md:aspect-auto"}`}>
+            <div className="absolute inset-0 transition-transform duration-700 group-hover:scale-[1.04]">
+              <Image data-depth="photo" src={feature.src!} alt={feature.title} fill
+                sizes={index === 0 ? "(min-width: 768px) 46vw, 92vw" : "(min-width: 768px) 25vw, 46vw"}
+                className="object-cover" />
+            </div>
+            <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/75 to-transparent p-4 pt-16 text-white sm:p-6 sm:pt-24">
+              <p className="eyebrow mb-2 text-white/80">{feature.location}</p>
+              <h3 className="flex items-center justify-between gap-2 text-base sm:text-xl">
+                {feature.title}
+                <ArrowRight className="hidden transition-transform group-hover:translate-x-1 sm:block" size={18} />
+              </h3>
+            </div>
+          </Link>
+        ))}
       </div>
     </section>
-  );
+  )
 }

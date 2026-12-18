@@ -4,8 +4,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
-const word = "SAJAWAT";
-
 const sideImages = [
   {
     src: "/images/hero-interior-left-1.png",
@@ -15,19 +13,19 @@ const sideImages = [
   },
   {
     src: "/images/hero-interior-left-2.png",
-    alt: "Custom interior staircase and living space",
+    alt: "Dining table by terrace doors",
     position: "left",
     span: 1,
   },
   {
     src: "/images/hero-interior-right-1.png",
-    alt: "Minimal dining room interior",
+    alt: "Pale oak kitchen with stone island",
     position: "right",
     span: 1,
   },
   {
     src: "/images/hero-interior-right-2.png",
-    alt: "Ambient bedroom interior lighting",
+    alt: "Bedroom with a linen duvet in morning light",
     position: "right",
     span: 1,
   },
@@ -38,31 +36,33 @@ export function HeroSection() {
   const [scrollProgress, setScrollProgress] = useState(0);
 
   useEffect(() => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     const handleScroll = () => {
+      if (reduced.matches) return setScrollProgress(0);
       if (!sectionRef.current) return;
-      
+
       const rect = sectionRef.current.getBoundingClientRect();
       const scrollableHeight = window.innerHeight * 2;
       const scrolled = -rect.top;
       const progress = Math.max(0, Math.min(1, scrolled / scrollableHeight));
-      
+
       setScrollProgress(progress);
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleScroll);
+    reduced.addEventListener("change", handleScroll);
     handleScroll();
-    
+
     return () => {
+      reduced.removeEventListener("change", handleScroll);
+      window.removeEventListener("resize", handleScroll);
       window.removeEventListener("scroll", handleScroll);
     };
   }, []);
 
-  // Text fades out first (0 to 0.2)
-  const textOpacity = Math.max(0, 1 - (scrollProgress / 0.2));
-  
-  // Image transforms start after text fades (0.2 to 1)
   const imageProgress = Math.max(0, Math.min(1, (scrollProgress - 0.2) / 0.8));
-  
+
   // Smooth interpolations - More balanced distribution
   const centerWidth = 100 - (imageProgress * 80); // 100% to 20% (same as each side image)
   const centerHeight = 100; // Always 100% height
@@ -72,23 +72,23 @@ export function HeroSection() {
   const sideTranslateRight = 100 - (imageProgress * 100); // 100% to 0%
   const borderRadius = 0; // No border radius
   const gap = imageProgress * 8; // 0px to 8px
-  
+
   // Vertical offset for side columns to move them up on mobile
   const sideTranslateY = -(imageProgress * 15); // Move up by 15% when fully expanded
 
   return (
-    <section id="hero" ref={sectionRef} className="relative bg-transparent">
+    <section data-hero="light" id="hero" ref={sectionRef} className="relative bg-transparent">
       {/* Sticky container for scroll animation */}
       <div className="sticky top-0 h-svh min-h-140">
         <div className="relative flex h-full w-full items-center justify-center overflow-hidden">
           {/* Bento Grid Container */}
-          <div 
+          <div
             className="relative flex h-full w-full items-stretch justify-center"
             style={{ gap: `${gap}px` }}
           >
-            
+
             {/* Left Column */}
-            <div 
+            <div
               className="flex h-full flex-row will-change-transform"
               style={{
                 width: `${sideWidth}%`,
@@ -98,8 +98,8 @@ export function HeroSection() {
               }}
             >
               {sideImages.filter(img => img.position === "left").map((img, idx) => (
-                <div 
-                  key={idx} 
+                <div
+                  key={idx}
                   className="relative h-full overflow-hidden will-change-transform"
                   style={{
                     flex: img.span,
@@ -110,6 +110,7 @@ export function HeroSection() {
                     src={img.src || "/placeholder.svg"}
                     alt={img.alt}
                     fill
+                    sizes="145vh"
                     quality={75}
                     className="object-cover"
                   />
@@ -118,7 +119,7 @@ export function HeroSection() {
             </div>
 
             {/* Main Hero Image - Center */}
-            <div 
+            <div
               className="relative overflow-hidden will-change-transform"
               style={{
                 width: `${centerWidth}%`,
@@ -132,19 +133,20 @@ export function HeroSection() {
                 alt="Contemporary living room with sculptural seating, indoor trees, and built-in shelving"
                 style={{ filter: "drop-shadow(0 24px 28px rgba(0,0,0,0.18))" }}
                 fill
+                sizes="(max-aspect-ratio: 16/9) 178vh, 100vw"
                 quality={75}
                 className="hero-image-reveal object-cover object-center opacity-100"
                 priority
               />
-              <div 
-                className="hero-caption-reveal absolute inset-0 z-10 bg-linear-to-t from-black/50 via-transparent to-transparent pointer-events-none transition-opacity duration-300" 
-                style={{ opacity: Math.max(0, 1 - scrollProgress * 3) }} 
+              <div
+                className="hero-caption-reveal absolute inset-0 z-10 bg-linear-to-t from-black/50 via-transparent to-transparent pointer-events-none transition-opacity duration-300"
+                style={{ opacity: Math.max(0, 1 - scrollProgress * 3) }}
               />
-              
+
             </div>
 
             {/* Right Column */}
-            <div 
+            <div
               className="flex h-full flex-row will-change-transform"
               style={{
                 width: `${sideWidth}%`,
@@ -154,8 +156,8 @@ export function HeroSection() {
               }}
             >
               {sideImages.filter(img => img.position === "right").map((img, idx) => (
-                <div 
-                  key={idx} 
+                <div
+                  key={idx}
                   className="relative h-full overflow-hidden will-change-transform"
                   style={{
                     flex: img.span,
@@ -166,6 +168,7 @@ export function HeroSection() {
                     src={img.src || "/placeholder.svg"}
                     alt={img.alt}
                     fill
+                    sizes="145vh"
                     quality={75}
                     className="object-cover"
                   />
@@ -177,34 +180,34 @@ export function HeroSection() {
         </div>
 
         {/* CTA Button */}
-        <div 
+        <div
           className="hero-caption-reveal absolute left-0 right-0 z-30 flex justify-center pointer-events-none transition-opacity duration-300"
-          style={{ 
+          style={{
             opacity: Math.max(0, 1 - scrollProgress * 3),
             bottom: "16%" // Keeping original positioning
           }}
         >
-          <Link 
-            href="/contact" 
+          <Link
+            href="/contact"
             className="group flex items-center gap-2 bg-white/90 px-6 py-3 text-[10px] md:px-7 md:py-3.5 md:text-xs font-semibold uppercase tracking-[0.15em] text-black backdrop-blur-md transition-all hover:bg-white hover:scale-105 pointer-events-auto whitespace-nowrap"
           >
             Start your project
           </Link>
         </div>
-        
+
         {/* Traveling Text */}
-        <div 
+        <div
           className="hero-caption-reveal absolute left-0 right-0 z-20 flex justify-center pointer-events-none"
           style={{
             bottom: `calc(12% - ${scrollProgress * 12}% - ${scrollProgress * 68}px)`,
           }}
         >
-          <p 
+          <p
              className="text-sm tracking-[0.2em] transition-colors duration-500"
-             style={{ 
+             style={{
                color: scrollProgress > 0.8 ? '#c0392b' : '#f0b38b',
                textShadow: scrollProgress < 0.5 ? '0 2px 4px rgba(0,0,0,0.5)' : 'none'
-             }} 
+             }}
              lang="ne"
           >
             मायाले सजिएको घर
@@ -213,7 +216,7 @@ export function HeroSection() {
       </div>
 
       {/* Scroll space to enable animation */}
-      <div className="h-[150vh]" />
+      <div className="h-[150vh] motion-reduce:hidden" />
     </section>
   );
 }
