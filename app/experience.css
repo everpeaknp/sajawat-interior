@@ -1,5 +1,7 @@
 /* Shared page proportions and type */
 :root { --header-height: 72px; }
+@media (width < 40rem) { :root { --header-height: 64px; } }
+@media (max-height: 30rem) and (orientation: landscape) { :root { --header-height: 54px; } }
 @media (min-width: 64rem) { :root { --header-height: 84px; } }
 
 @layer base {
@@ -19,11 +21,11 @@
     width: 100%;
     max-width: 86rem;
     margin-inline: auto;
-    padding-inline: clamp(1.5rem, 5vw, 5rem);
+    padding-inline: clamp(1rem, 5vw, 5rem);
   }
   .section-space { padding-block: clamp(4rem, 7.5vw, 7rem); }
-  .page-title { font-size: clamp(2.65rem, 5.3vw, 4.75rem); }
-  .section-title { font-size: clamp(2.05rem, 3.65vw, 3.25rem); }
+  .page-title { font-size: clamp(min(10vw, 2.65rem), 5.3vw, 4.75rem); }
+  .section-title { font-size: clamp(min(8vw, 2.05rem), 3.65vw, 3.25rem); }
   .eyebrow {
     font-size: .72rem;
     font-weight: 550;
@@ -98,6 +100,12 @@ body:has(main [data-hero="photo"]) .site-header[data-solid="false"] .header-book
   color: var(--foreground);
 }
 @media (width < 64rem) {
+  html:has(.navigation.block) { overflow: hidden; }
+  body:has(main [data-hero]) .site-header:has(.navigation.block) .header-bar {
+    color: var(--foreground);
+    background: white;
+    text-shadow: none;
+  }
   .navigation {
     position: absolute;
     inset: 100% 0 auto;
@@ -108,13 +116,51 @@ body:has(main [data-hero="photo"]) .site-header[data-solid="false"] .header-book
     background: white;
     color: var(--foreground);
     text-shadow: none;
-    padding: 0 clamp(1.5rem, 5vw, 5rem) 2rem;
+    padding: 0 clamp(1rem, 5vw, 5rem) calc(1.5rem + env(safe-area-inset-bottom));
     border-bottom: 1px solid var(--border);
   }
   .nav-row { height: 3.75rem; justify-content: space-between; font-size: 1.1rem; border-bottom: 1px solid var(--border); }
   .nav-row button { width: 3rem; margin-right: -.75rem; }
+  .nav-row > a { flex: 1; display: flex; align-items: center; height: 100%; }
+  .mega-menu li a { display: flex; align-items: center; min-height: 44px; }
   .mega-menu { position: static; max-height: none; padding: 1.5rem 0; border-top: 0; }
   .mega-menu .site-width { padding-inline: 0; }
+}
+
+/* The middle photograph fills the space between the two expanding pairs. */
+.hero-mosaic { gap: calc(var(--reveal) * 8px); }
+.hero-pair {
+  display: flex;
+  flex: 0 0 calc(var(--reveal) * 40%);
+  gap: inherit;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  opacity: var(--reveal);
+}
+@media (orientation: portrait) {
+  .hero-mosaic { flex-direction: column; gap: calc(var(--reveal) * 5px); }
+  .hero-pair { flex-basis: calc(var(--reveal) * 29%); }
+}
+
+@media (width < 48rem) {
+  main :is(h1, h2, h3, p, a, button, label) { overflow-wrap: anywhere; }
+  main :is(input, textarea, select) { min-width: 0; max-width: 100%; font-size: max(1rem, 16px); }
+  main :is(fieldset, form, .grid > *) { min-width: 0; }
+  main :is(.button-primary, .text-link) { max-width: 100%; min-height: 44px; }
+  main :is(.pt-36, .pt-32) { padding-top: calc(var(--header-height) + 2.5rem); }
+  main :is(.py-24, .py-20) { padding-block: 3.5rem; }
+  .floating-chat, .scroll-to-top { bottom: max(1rem, env(safe-area-inset-bottom)); }
+  .floating-chat { left: 1rem; }
+  .scroll-to-top { right: 1rem; }
+  body:has(main form, .navigation.block, dialog[open]) :is(.floating-chat,.scroll-to-top) {
+    visibility: hidden;
+  }
+}
+@media (max-height: 30rem) and (orientation: landscape) {
+  .room-sequence .site-width { padding-bottom: max(.75rem, env(safe-area-inset-bottom)); }
+  .room-sequence .site-width p { font-size: clamp(1.75rem, 9svh, 3rem); }
+  body:has(.room-sequence, main form) :is(.floating-chat,.scroll-to-top) { visibility: hidden; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0s !important; animation-duration: .01ms !important; animation-delay: 0s !important; }

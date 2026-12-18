@@ -66,15 +66,15 @@ export function IdeasGallery() {
           <div className="flex w-full flex-wrap justify-between gap-x-2 gap-y-1 sm:w-auto sm:gap-x-5 md:gap-x-8" role="group" aria-label="Idea type">
             {designIdeasCategories.map(({ id, label }) => (
               <button key={id} aria-label={label} aria-pressed={filter === id} onClick={() => setFilter(id)}
-                className="cursor-pointer border-b-2 border-transparent py-3 text-xs font-medium text-stone-600 sm:text-sm hover:text-black aria-pressed:border-foreground aria-pressed:text-black">
+                className="min-h-11 cursor-pointer border-b-2 border-transparent py-3 text-xs font-medium text-stone-600 sm:text-sm hover:text-black aria-pressed:border-foreground aria-pressed:text-black">
                 <span className="hidden sm:inline">{label}</span>
                 <span className="sm:hidden">{id === "all" ? "All" : label.replace("By ", "")}</span>
               </button>
             ))}
           </div>
-          <div className="flex w-full items-center justify-between gap-5 sm:w-auto">
+          <div className="flex w-full min-w-0 items-center justify-between gap-2 sm:w-auto sm:gap-5">
             <span aria-live="polite" className="text-sm text-stone-600">{filtered.length} {filtered.length === 1 ? "idea" : "ideas"}</span>
-            <label className="flex items-center gap-3 border border-stone-300 bg-white pl-4">
+            <label className="flex min-w-0 items-center gap-2 border border-stone-300 bg-white pl-3 sm:gap-3 sm:pl-4">
               <SlidersHorizontal size={16}/>
               <select value={room} onChange={event => setRoom(event.target.value)} aria-label="Filter by room"
                 className="cursor-pointer bg-transparent py-3 pr-2 text-sm">

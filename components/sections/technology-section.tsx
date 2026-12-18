@@ -32,8 +32,8 @@ function RoomFrame({ index, progress }: { index: number; progress: MotionValue<n
         className="absolute inset-0 z-10 grid place-items-center px-4 text-center text-[clamp(min(8.8vw,2.75rem),6.5vw,6.5rem)] leading-[1.05] tracking-[-.045em] text-balance">
         {room.title}
       </motion.p>
-      <Link href={"/rooms/" + room.id} className="group relative z-20 py-4 text-xs sm:text-base">
-        <span className="flex items-center justify-between gap-1 whitespace-nowrap max-[370px]:text-[11px]">
+      <Link href={"/rooms/" + room.id} className="group relative z-20 flex min-h-12 items-center py-3 text-xs sm:text-base">
+        <span className="flex w-full items-center justify-between gap-1 whitespace-nowrap max-[370px]:text-[11px]">
           {room.name} <ArrowRight className="hidden size-4 transition-transform group-hover:translate-x-1 md:block" />
         </span>
       </Link>
@@ -51,7 +51,7 @@ export function TechnologySection() {
     <section ref={section} id="technology" data-running={enabled} aria-label="Explore by room" className="room-sequence relative bg-foreground text-white">
       {enabled ? (
         <div className="sticky top-0 isolate flex h-svh items-end overflow-hidden">
-          <div className="site-width grid grid-cols-[auto_auto_auto_auto] justify-between gap-x-2 pb-24 md:grid-cols-4 md:gap-x-6 md:pb-20">
+          <div className="site-width grid grid-cols-[auto_auto_auto_auto] justify-between gap-x-1 pb-20 md:grid-cols-4 md:gap-x-6">
             <div aria-hidden className="relative z-20 col-span-full h-px bg-white/40">
               <motion.div style={{ scaleX: scrollYProgress }} className="size-full origin-left bg-white" />
             </div>

@@ -21,8 +21,8 @@ export default async function ContactPage({ searchParams }: {
 
   return (
     <main className="min-h-screen bg-background text-foreground">
-      <section className="site-width grid gap-12 pb-20 pt-32 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:pb-28 md:pt-40">
-        <div data-arrive="list" className="flex flex-col gap-14">
+      <section className="site-width grid grid-cols-1 gap-8 md:gap-12 pb-20 pt-32 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:pb-28 md:pt-40">
+        <div data-arrive="list" className="flex flex-col gap-7 md:gap-14">
           <div>
             <p className="mb-6 eyebrow text-muted-foreground">Book a consultation</p>
             <h1 className="max-w-xl page-title">Tell us about your project.</h1>
@@ -48,7 +48,7 @@ export default async function ContactPage({ searchParams }: {
           </div>
         </div>
 
-        <div className="min-w-0 border border-border bg-card p-5 md:p-10">
+        <div className="min-w-0 border-t border-border bg-card pt-6 sm:border sm:p-6 md:p-10">
           <ConsultationForm key={note + query.visit + customer?.id}
             customer={customer && { name: customer.name, email: customer.email }} visit={query.visit === "1"} note={note} today={todayInNepal()}/>
         </div>

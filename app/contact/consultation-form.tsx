@@ -46,11 +46,11 @@ export function ConsultationForm({ visit, note, today, customer }: { visit: bool
 
   return (
     <form onSubmit={submit}>
-      <fieldset disabled={status === "sending"} className="grid min-w-0 gap-6 text-sm">
+      <fieldset disabled={status === "sending"} className="grid min-w-0 grid-cols-1 gap-5 text-sm sm:gap-6">
         <legend className="mb-4 text-2xl tracking-tight">Request an appointment</legend>
-        <div className="flex flex-wrap gap-3">
+        <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:gap-3">
           {meetingTypes.map(option =>
-            <label key={option} className="flex cursor-pointer items-center gap-2 border border-stone-300 px-4 py-3 has-checked:border-[#73614d] has-checked:bg-(--paper)">
+            <label key={option} className="flex min-h-12 cursor-pointer items-center justify-center gap-2 border border-stone-300 px-2 py-3 sm:px-4 has-checked:border-[#73614d] has-checked:bg-(--paper)">
               <input className="accent-[#675543]" type="radio" name="meeting" value={option}
                 checked={meeting === option} onChange={() => setMeeting(option)}/>{option}
             </label>)}

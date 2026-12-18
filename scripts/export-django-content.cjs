@@ -76,7 +76,7 @@ const timelineSection = hero => section("project-timeline", hero ? "3D hero and 
 page("/", "Home", [
   section("hero","Hero","hero",{media:"/images/hero-living-room.jpg", body:"मायाले सजिएको घर",cta_label:"Start your project",cta_url:"/contact"},sideImages.map((x,i)=>item("side-"+i,x.alt,{media:x.src,label:x.position,alt_override:x.alt}))),
   section("intro","Intro","intro_rotator",{eyebrow:"Sajawat Interiors · Pokhara"},intro.map((t,i)=>item("line-"+(i+1),t))),
-  section("featured-projects","Featured projects","featured_projects",{cta_label:"Design Ideas",cta_url:"/design-ideas"},ideas.filter(x=>x.category==="featured").map(ideaItem)),
+  section("featured-projects","Featured projects","featured_projects",{cta_label:"All design ideas",cta_url:"/design-ideas"},ideas.filter(x=>x.category==="featured").map(ideaItem)),
   section("room-showcase","Room showcase","room_showcase",{},roomSlides.map(x=>item(x.id,x.title,{label:x.name,media:"/images/luxury-"+x.id+".png",link_url:"/rooms/"+x.id}))),
   timelineSection(false),
   section("surface-options","Surface options","surface_options",{body:"Select a finish to see its colour palette."},surfaces.map(x=>item(slug(x.name),x.name,{label:x.price,body:x.notes,media:"/images/"+x.image+".png",extra_label:x.colours.join(", ")}))),
@@ -130,7 +130,10 @@ for(const room of allRooms) {
     section("intro",room.title+" Designs","text",{body:room.description}),
     ...(room.galleryImages.length?[section("gallery",room.title+" Gallery","gallery",{},photos(room.galleryImages.map((image,i)=>({image,alt:room.title+" design "+(i+1)}))))]:[]),
     section("by-style","By Style","cards",{},styles.map(x=>styleItem(x,base+"/style/"))),
-    section("by-location","By Location","cards",{},locations.map(x=>styleItem(x,base+"/location/"))),
+    section("by-location","By Location","cards",{},locations.map((x,i)=>item(x.slug,x.title,{
+      body:x.detail,media:fallbackLocationImages[i%fallbackLocationImages.length],
+      link_url:roomData.locationsByRoom[room.id]?base+"/location/"+x.slug:"/design-ideas/location/"+x.slug.split("-")[0]
+    }))),
   ],room.description);
   for(const [type, collection] of [["style",styles],["location",roomData.locationsByRoom[room.id]||[]]]) {
     for(const x of collection) {
@@ -139,7 +142,7 @@ for(const room of allRooms) {
       page(url,x.title+" · "+room.title,[
         section("intro",x.title,"hero",{body:x.description,media:x.image,cta_url:base+"#by-"+type}),
         section("gallery",type==="style"?"Spaces in this style":"Spaces in this location","gallery",{},photos(x.gallery||[])),
-        section("related","Related "+type+(type==="style"?"s":"s"),"cards",{},collection.filter(z=>z.slug!==x.slug).slice(0,3).map(z=>styleItem(z,base+"/"+type+"/"))),
+        section("related","Related "+type+"s","cards",{},collection.filter(z=>z.slug!==x.slug).slice(0,3).map(z=>styleItem(z,base+"/"+type+"/"))),
       ],x.description);
     }
   }
@@ -196,6 +199,28 @@ const footer=[["Rooms","/rooms"],["Services","/services"],["Design Ideas","/desi
 const catalog={site:{name:"Sajawat Interiors",address:consultation.studioAddress,email:consultation.studioEmail,logo:"/images/sajawat-logo.png",favicon:"/images/sajawat-logo.png",default_seo_title:"Sajawat Interiors | Pokhara",default_seo_description:"Sajawat Interiors designs and furnishes homes, offices, cafés and hotels in Pokhara, Nepal. Browse rooms and book a consultation.",footer_note:"© 2026 Sajawat Interiors"},timeline,payments,packages:pricingData.packages,services,pages,navigation:{main:navigation,footer},
   media:[],posters:{"/videos/rooms-hero.mp4":"/design-ideas/nepali-minimalist.jpg"}};
 const media = new Set();
+// Match the image shown by InteriorImage when its remote source is unavailable.
+const serviceFallbacks = variable("components/ui/asymmetric-grid.tsx", "collections");
+for (const entry of pages) {
+  const [, area, id] = entry.path.split("/");
+  if (area !== "rooms" && area !== "services") continue;
+  const room = allRooms.find(r => r.id === id);
+  const roomFallbacks = [...(room?.galleryImages || []), "/design-ideas/nepali-minimalist.jpg",
+    "/design-ideas/mongolian-modern.jpg", "/design-ideas/newari-fusion.jpg", "/design-ideas/nepali-biophilic.jpg"];
+  const type = id === "office-workspace" ? "workspace" :
+    ["hospitality-cafe", "retail-design"].includes(id) ? "hospitality" : "home";
+  for (const block of entry.sections) {
+    if (block.media?.startsWith("https://")) block.fallback = roomFallbacks[0];
+    const fallbacks = area === "services" ? serviceFallbacks[type] :
+      block.key === "by-style" ? fallbackLocationImages : roomFallbacks;
+    block.items.forEach((entry, index) => {
+      if (entry.media?.startsWith("https://")) {
+        const offset = block.key === "related" ? 1 : 0;
+        entry.fallback = fallbacks[(index + offset) % fallbacks.length];
+      }
+    });
+  }
+}
 function collect(value) {
   if(typeof value==="string"&&(/^(\/images\/|\/design-ideas\/|\/videos\/|https:\/\/images\.unsplash\.com\/)/.test(value))&&(/\.(png|jpg|jpeg|webp|svg|mp4|webm)(\?|$)/i.test(value)||value.startsWith("https://images.unsplash.com/"))) media.add(value);
   else if(value&&typeof value==="object") Object.values(value).forEach(collect);

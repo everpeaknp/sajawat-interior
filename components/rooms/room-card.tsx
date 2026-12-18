@@ -34,7 +34,7 @@ export function RoomCard({ room }: RoomCardProps) {
           onClick={() => setIsLiked((liked) => !liked)}
           aria-label={isLiked ? `Unlike ${room.title}` : `Like ${room.title}`}
           aria-pressed={isLiked}
-          className="absolute right-4 top-4 z-10 flex size-10 items-center justify-center rounded-full bg-white/90 text-neutral-700 backdrop-blur transition-colors hover:bg-white"
+          className="absolute right-3 top-3 z-10 flex size-11 items-center justify-center rounded-full bg-white/90 text-neutral-700 backdrop-blur transition-colors hover:bg-white"
         >
           <Heart
             className={`size-[18px] transition-colors ${
