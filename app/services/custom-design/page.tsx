@@ -2,11 +2,10 @@ import { FooterSection } from "@/components/sections/footer-section"
 import { AsymmetricGrid } from "@/components/ui/asymmetric-grid"
 
 const customDesignImages = [
-  "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&w=800&auto=format&fit=crop",
-  "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=800&auto=format&fit=crop",
-  "https://images.unsplash.com/photo-1618220179428-22790b461013?q=80&w=800&auto=format&fit=crop",
-  "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=800&auto=format&fit=crop",
-  "https://images.unsplash.com/photo-1615529182904-14819c35db37?q=80&w=800&auto=format&fit=crop",
+  "/images/instagram/vanity.jpg",
+  "/images/instagram/wardrobe.jpg",
+  "/images/instagram/primary-bedroom.jpg",
+  "/images/instagram/bedside.jpg",
 ]
 
 export default function CustomDesignPage() {

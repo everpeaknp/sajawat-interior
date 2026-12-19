@@ -5,7 +5,7 @@ import Link from "next/link"
 import { ArrowRight, CalendarDays, Check, ClipboardList, Ruler } from "lucide-react"
 import { FooterSection } from "@/components/sections/footer-section"
 import { Offerings } from "@/components/services/offerings"
-import { visitFee } from "@/lib/consultation"
+import { coreServices, visitFee } from "@/lib/consultation"
 import { pricingData } from "@/lib/pricing-data"
 
 const payments = [
@@ -44,8 +44,8 @@ export default function ServicesPage() {
               <p className="eyebrow mb-5 text-muted-foreground">Sajawat Interiors · Pokhara</p>
               <h2 className="section-title">Interior design and installation</h2>
               <p className="mt-6 max-w-md leading-7 text-muted-foreground">
-                From a measured floor plan to custom furniture and complete turnkey interiors,
-                choose the support your project needs.
+                We design and install modular kitchens, fitted furniture and complete interiors.
+                Choose a single room or plan your whole project with us.
               </p>
               <nav aria-label="Project information" className="mt-7 grid max-w-sm grid-cols-2 gap-4 text-sm font-medium">
                 {[
@@ -64,7 +64,7 @@ export default function ServicesPage() {
             <RoomStudy />
           </div>
         </section>
-        <Offerings />
+        <Offerings services={coreServices} />
         <section id="field-visit" aria-labelledby="visit-title" className="site-width scroll-mt-8">
           <div className="grid overflow-hidden rounded-xl bg-(--paper) lg:grid-cols-[.95fr_1.05fr]">
             <div data-arrive="frame" className="relative aspect-[4/3] overflow-hidden sm:aspect-[2/1] lg:aspect-auto">

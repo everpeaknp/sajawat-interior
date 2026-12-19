@@ -50,17 +50,25 @@ export function HeaderClient({ navItems }: { navItems: NavItem[] }) {
 
   useEffect(close, [pathname])
   useEffect(() => {
-    const hero = document.querySelector("main [data-hero]")
-    if (!hero) {
-      setPastHero(false)
-      return
+    if (pathname !== "/") return
+    const hero = document.getElementById("hero")
+    const bar = header.current
+    if (!hero || !bar) return
+
+    // Keep the full navbar over the photograph, including during the sticky scroll.
+    let observer: IntersectionObserver
+    const resize = new ResizeObserver(() => {
+      observer?.disconnect()
+      observer = new IntersectionObserver(([entry]) => setPastHero(!entry.isIntersecting), {
+        rootMargin: `-${bar.offsetHeight}px 0px 0px`,
+      })
+      observer.observe(hero)
+    })
+    resize.observe(bar)
+    return () => {
+      resize.disconnect()
+      observer?.disconnect()
     }
-    // Observe the entire scroll section, including the time its contents stay pinned.
-    const observer = new IntersectionObserver(([entry]) => {
-      setPastHero(!entry.isIntersecting && entry.boundingClientRect.bottom <= 1)
-    }, { rootMargin: "-1px 0px 0px" })
-    observer.observe(hero)
-    return () => observer.disconnect()
   }, [pathname])
 
   useEffect(() => {
@@ -94,7 +102,7 @@ export function HeaderClient({ navItems }: { navItems: NavItem[] }) {
 
   return (
     <header ref={header} className="site-header fixed inset-x-0 top-0 z-50"
-      data-solid={pastHero}
+      data-solid={pathname !== "/" || pastHero || mobile}
       onBlur={event => { if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) close() }}
       onPointerLeave={event => {
         if (event.pointerType === "mouse" && !mobile && !header.current?.matches(":has(:focus-visible)")) {

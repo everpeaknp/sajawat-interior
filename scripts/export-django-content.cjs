@@ -8,7 +8,7 @@ const esbuild = require("esbuild");
 const sources = ["lib/design-ideas-data.ts", "lib/gallery-data.ts", "lib/pricing-data.ts",
   "lib/rooms-data-custom.ts", "lib/services-data-custom.ts", "lib/services-data.ts",
   "lib/consultation.ts", "components/rooms-book-data.ts", "components/rooms/room-style-data.ts",
-  "lib/location-rooms-data.ts"];
+  "lib/location-rooms-data.ts", "lib/instagram.ts"];
 const bundled = esbuild.buildSync({
   stdin: { contents: sources.map((file, i) => 'import * as m' + i + ' from "./' + file + '";').join("\n") +
     "\nexport default [" + sources.map((_, i) => "m" + i).join(",") + "]", loader: "ts", resolveDir: process.cwd() },
@@ -17,7 +17,7 @@ const bundled = esbuild.buildSync({
 }).outputFiles[0].text;
 const exportsModule = {};
 new Function("module", "require", bundled)(exportsModule, require);
-const [ideasData, , { pricingData }, { rooms }, { services }, , consultation, , roomData] = exportsModule.exports.default;
+const [ideasData, , { pricingData }, { rooms }, { services }, , consultation, , roomData, , instagram] = exportsModule.exports.default;
 const { designIdeasItems: ideas, designIdeasCategories } = ideasData;
 const pages = [];
 const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -80,14 +80,16 @@ page("/", "Home", [
   section("room-showcase","Room showcase","room_showcase",{},roomSlides.map(x=>item(x.id,x.title,{label:x.name,media:"/images/luxury-"+x.id+".png",link_url:"/rooms/"+x.id}))),
   timelineSection(false),
   section("surface-options","Surface options","surface_options",{body:"Select a finish to see its colour palette."},surfaces.map(x=>item(slug(x.name),x.name,{label:x.price,body:x.notes,media:"/images/"+x.image+".png",extra_label:x.colours.join(", ")}))),
+  section("instagram","You dream. We create.","gallery",{eyebrow:"From the studio",cta_label:instagram.instagramHandle,cta_url:instagram.instagramUrl},
+    instagram.studioPosts.map(x=>item(slug(x.title),x.title,{media:x.image,alt_override:x.alt,link_url:x.url}))),
 ]);
 
 const serviceFile = "app/services/page.tsx";
 const payments = variable(serviceFile,"payments").map(([amount,title,description])=>({key:slug(title),title,percent:amount.replace("%",""),description}));
 page("/services","Services",[
   timelineSection(true),
-  section("introduction","Interior design and installation","text",{eyebrow:"Sajawat Interiors · Pokhara",body:"From a measured floor plan to custom furniture and complete turnkey interiors, choose the support your project needs.",media:"/design-ideas/mongolian-modern.jpg"},fromStrings(["View sketch","View room"],"toggle")),
-  section("what-we-do","What we do","cards",{},consultation.coreServices.map(x=>item(slug(x.title),x.title,{body:x.description+"\n\n"+x.includes.join("\n"),media:x.image,link_url:x.path}))),
+  section("introduction","Interior design and installation","text",{eyebrow:"Sajawat Interiors · Pokhara",body:copy(serviceFile,["p"])[1],media:"/design-ideas/mongolian-modern.jpg"},fromStrings(["View sketch","View room"],"toggle")),
+  section("what-we-do","What we do","cards",{},consultation.coreServices.map(x=>item(x.id,x.title,{label:x.category,body:x.description+"\n\n"+x.includes.join("\n"),media:x.image,link_url:x.path ?? x.booking}))),
   section("site-visits","Site visits","steps",{body:"Estimated fee of "+consultation.visitFee+" per visit.",media:"/images/studio/site-visit.webp",cta_label:"Request a visit",cta_url:"/contact?visit=1"},variable(serviceFile,"visitSteps").map(x=>item(slug(x.title),x.title,{body:x.description}))),
   section("payment-options","Payment options","payments",{shared_source:"payments"},payments.map(x=>item(x.key,x.title,{label:x.percent+"%",body:x.description}))),
   section("pricing-packages","Pricing & packages","packages",{shared_source:"packages",body:pricingData.pricingNote,cta_label:"Get started",cta_url:"/contact"}),

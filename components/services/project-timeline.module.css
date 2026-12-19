@@ -1,16 +1,4 @@
 .track { background: white; }
-/* Fade the kitchen and labels as they scroll past the transparent navigation. */
-.track[data-hero]::before {
-  content: "";
-  position: sticky;
-  top: 0;
-  z-index: 1;
-  display: block;
-  height: var(--header-height);
-  margin-bottom: calc(-1 * var(--header-height));
-  background: linear-gradient(white, rgb(255 255 255 / .92) 68%, transparent);
-  pointer-events: none;
-}
 .panel {
   --gutter: clamp(1.25rem, 4vw, 5rem);
   position: relative;

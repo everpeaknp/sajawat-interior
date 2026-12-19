@@ -1,5 +1,6 @@
 import Link from "next/link"
-import { ArrowRight } from "lucide-react"
+import { ArrowRight, Instagram } from "lucide-react"
+import { instagramHandle, instagramUrl } from "@/lib/instagram"
 import { studioAddress, studioEmail, whatsappNumber } from "@/lib/consultation"
 
 export function FooterSection() {
@@ -23,6 +24,9 @@ export function FooterSection() {
             <p>{studioAddress}</p>
             <a className="hover:underline" href={"mailto:" + studioEmail}>{studioEmail}</a>
             {whatsappNumber && <a href={"tel:+" + whatsappNumber}>+{whatsappNumber}</a>}
+            <a className="inline-flex items-center gap-2 hover:underline" href={instagramUrl} target="_blank" rel="noopener noreferrer">
+              <Instagram size={16} aria-hidden /> {instagramHandle}
+            </a>
           </div>
         </div>
         <p aria-hidden data-arrive="frame" className="select-none text-center text-[min(18vw,15.5rem)] font-medium leading-none tracking-[-.065em] text-[#ebeae5]">SAJAWAT</p>

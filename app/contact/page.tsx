@@ -10,13 +10,17 @@ import { ConsultationForm } from "./consultation-form"
 
 export const metadata = { title: "Book a consultation | Sajawat Interiors" }
 
+// Keep previously shared numeric consultation links working as cards move.
+const legacyServices = ["space-planning", "custom-furniture", "turnkey-interiors"]
+
 export default async function ContactPage({ searchParams }: {
   searchParams: Promise<{ visit?: string, idea?: string, room?: string, service?: string }>
 }) {
   const [query, customer] = await Promise.all([searchParams, currentCustomer()])
+  const serviceId = legacyServices.find((_, index) => String(index) === query.service) ?? query.service
   const selection = designIdeasItems.find(idea => idea.id === query.idea)?.title
     || rooms.find(room => room.id === query.room)?.title
-    || coreServices.find((service, index) => String(index) === query.service)?.title
+    || coreServices.find(service => service.id === serviceId)?.title
   const note = selection ? "I’m interested in " + selection + ". " : ""
 
   return (
