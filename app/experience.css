@@ -76,6 +76,19 @@ body:has(.home-overview, .services-overview) footer .border-t {
   background: white;
   color: var(--foreground);
 }
+.site-header[data-solid="false"]:has(
+  .header-bar a:hover,
+  .header-bar button:hover,
+  .header-bar a:focus-visible,
+  .header-bar button:focus-visible,
+  .nav-group:hover,
+  .nav-group:focus-within
+) {
+  background: white;
+  border-color: var(--border);
+  color: var(--foreground);
+  text-shadow: none;
+}
 /* Shade the photo for contrast as the home gallery changes behind the links. */
 #hero::before {
   content: "";
