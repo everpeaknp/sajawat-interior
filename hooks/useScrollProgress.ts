@@ -8,7 +8,7 @@ export const roomConfig = {
   scrollVh: 500,
   mobile: "(max-width: 767px), (pointer: coarse)",
   colors: {
-    background: "#eeeeee",
+    background: "#ffffff",
     steel: "#aaa39e",
     marble: "#f6e8da",
     grout: "#ab9d8e",
@@ -62,43 +62,37 @@ export const designSteps = [
     start: 0,
     preview: 0,
     title: "Space planning",
-    detail:
-      "Mark out the sofa and table where they catch the daylight. Leave a clear path along the open side of the room.",
+    detail: "Plan the seating around daylight and easy movement.",
   },
   {
     start: time.cabinet[0],
     preview: time.cabinet[1],
     title: "Built-in storage",
-    detail:
-      "A floating cabinet keeps the floor in view. Four drawers hide clutter and an open shelf holds the media player.",
+    detail: "Floating storage keeps the room open and clutter-free.",
   },
   {
     start: time.panel[0],
     preview: time.screen[1],
     title: "TV & lighting",
-    detail:
-      "Set the TV at a right angle to the window to reduce glare. Warm backlighting softens the contrast at night.",
+    detail: "Frame the TV with soft, warm lighting.",
   },
   {
     start: time.slats[0],
     preview: time.shelves[1],
     title: "Wood detailing",
-    detail:
-      "Repeat the walnut finish in vertical slats. Two slim shelves break up the pattern and make space for books.",
+    detail: "Add walnut slats and shelves for warmth.",
   },
   {
     start: time.rug[0],
     preview: time.table[1],
     title: "Furniture layout",
-    detail:
-      "Use the rug to define the seating area. A low L-shaped sofa fits beneath the window and frames the coffee table.",
+    detail: "Bring the sofa, rug, and coffee table together.",
   },
   {
     start: time.plant[0],
     preview: time.decor[1],
     title: "Final touches",
-    detail:
-      "Place a palm near the daylight and let greenery trail from the shelf. Framed art and ceramics bring the warm tones together.",
+    detail: "Finish with plants, artwork, and ceramics.",
   },
 ] as const
 
@@ -122,7 +116,6 @@ export function useScrollProgress(enabled: boolean) {
     const section = track.current!
     const frame = panel.current!
     const copy = title.current!
-    const hint = cue.current!
     const cursor = progress.current
     const observer = new IntersectionObserver(([entry]) => {
       section.dataset.visible = String(entry.isIntersecting)
@@ -131,8 +124,12 @@ export function useScrollProgress(enabled: boolean) {
 
     let active = -1
     function setProgress(p: number) {
+      const exit = phase(p, time.guideExit)
+      if (cue.current) {
+        cue.current.style.opacity = String(1 - exit)
+        cue.current.style.visibility = exit === 1 ? "hidden" : "visible"
+      }
       if (guide.current) {
-        const exit = phase(p, time.guideExit)
         guide.current.style.opacity = String(1 - exit)
         guide.current.style.visibility = exit === 1 ? "hidden" : "visible"
         let index = designSteps.length - 1
@@ -146,7 +143,6 @@ export function useScrollProgress(enabled: boolean) {
       copy.style.opacity = String(reveal)
       copy.style.visibility = reveal ? "visible" : "hidden"
       copy.style.transform = "translateY(" + (1 - reveal) * 20 + "px)"
-      hint.style.opacity = String(1 - phase(p, time.plan))
       if (cursor.value !== p) {
         cursor.value = p
         cursor.render?.()

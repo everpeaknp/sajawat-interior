@@ -27,3 +27,10 @@
 [1218/082718.152:ERROR:gpu\command_buffer\service\gl_utils.cc:431] [.WebGL-0xe54036e5400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
 [1218/082718.214:ERROR:gpu\command_buffer\service\gl_utils.cc:431] [.WebGL-0xe54036e5400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
 [1218/082718.258:ERROR:gpu\command_buffer\service\gl_utils.cc:431] [.WebGL-0xe54036e5400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+[1219/105549.827:ERROR:gpu\command_buffer\service\shared_image\shared_image_manager.cc:252] SharedImageManager::ProduceSkia: Trying to Produce a Skia representation from a non-existent mailbox.
+[1219/105549.830:ERROR:gpu\command_buffer\service\shared_image\shared_image_manager.cc:252] SharedImageManager::ProduceSkia: Trying to Produce a Skia representation from a non-existent mailbox.
+[1219/105549.831:ERROR:gpu\command_buffer\service\shared_image\shared_image_manager.cc:252] SharedImageManager::ProduceSkia: Trying to Produce a Skia representation from a non-existent mailbox.
+[1219/105549.832:ERROR:gpu\command_buffer\service\shared_image\shared_image_manager.cc:252] SharedImageManager::ProduceSkia: Trying to Produce a Skia representation from a non-existent mailbox.
+[1219/105910.394:ERROR:gpu\command_buffer\service\shared_image\shared_image_manager.cc:252] SharedImageManager::ProduceSkia: Trying to Produce a Skia representation from a non-existent mailbox.
+[1219/105910.396:ERROR:gpu\command_buffer\service\shared_image\shared_image_manager.cc:252] SharedImageManager::ProduceSkia: Trying to Produce a Skia representation from a non-existent mailbox.
+[1219/105910.396:ERROR:gpu\command_buffer\service\shared_image\shared_image_manager.cc:252] SharedImageManager::ProduceSkia: Trying to Produce a Skia representation from a non-existent mailbox.

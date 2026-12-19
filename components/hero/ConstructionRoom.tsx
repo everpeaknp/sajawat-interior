@@ -63,27 +63,32 @@ export function ConstructionRoom() {
           </div>
           {enabled && (
             <div ref={guide} className="room-guide">
-              <p className="eyebrow text-(--accent)">Design process</p>
-              <div aria-live="polite" aria-atomic="true" className="room-step">
-                <div key={step}>
-                  <h2>{designSteps[step].title}</h2>
-                  <p>{designSteps[step].detail}</p>
+              <div className="room-process-copy">
+                <p className="eyebrow text-(--accent)">Design process</p>
+                <div aria-live="polite" aria-atomic="true" className="room-step">
+                  <div key={step}>
+                    <h2>{designSteps[step].title}</h2>
+                    <p>{designSteps[step].detail}</p>
+                  </div>
                 </div>
               </div>
-              <nav aria-label="Design steps" className="flex items-center">
-                {designSteps.map(({ title, preview }, i) => (
-                  <button
-                    key={title}
-                    type="button"
-                    title={title}
-                    aria-label={`Step ${i + 1} of ${designSteps.length}, ${title}`}
-                    aria-current={i === step ? "step" : undefined}
-                    onClick={() => showStep(preview)}
-                  >
-                    {String(i + 1).padStart(2, "0")}
-                  </button>
-                ))}
-              </nav>
+            </div>
+          )}
+          {enabled && (
+            <div ref={cue} className="room-cue">
+              <button
+                type="button"
+                className="room-scroll"
+                onClick={() => showStep(step < designSteps.length - 1 ? designSteps[step + 1].preview : 1)}
+                aria-label={
+                  step < designSteps.length - 1
+                    ? "Scroll down to the next design step"
+                    : "Scroll down to the finished room"
+                }
+              >
+                <span>Scroll down</span>
+                <ArrowDown size={17} aria-hidden />
+              </button>
             </div>
           )}
           <div
@@ -93,22 +98,12 @@ export function ConstructionRoom() {
             <h1 className="text-[clamp(2.4rem,5.8vw,7rem)] leading-[.98] font-medium tracking-[-.065em]">
               Sajawat <span className="md:block">Interior</span>
             </h1>
-            <p className="mt-3 text-base tracking-tight text-stone-600 md:text-[clamp(1rem,1.5vw,1.65rem)]">
+            <p className="mt-3 text-base tracking-tight text-muted-foreground md:text-[clamp(1rem,1.5vw,1.65rem)]">
               Designing Better Living
             </p>
-            <Link
-              href="/contact"
-              className="mt-5 inline-flex min-h-12 items-center gap-5 rounded-full bg-stone-900 px-6 text-sm font-medium text-white transition-colors hover:bg-(--accent) md:mt-8"
-            >
+            <Link href="/contact" className="button-primary mt-5 min-h-12 px-6 md:mt-8">
               Start Your Project <ArrowRight size={17} aria-hidden />
             </Link>
-          </div>
-          <div
-            aria-hidden
-            ref={cue}
-            className="room-cue pointer-events-none absolute bottom-[6%] left-[5%] flex items-center gap-2 text-sm text-stone-600 opacity-0"
-          >
-            Scroll through the design <ArrowDown size={16} />
           </div>
         </div>
       </div>
@@ -118,11 +113,10 @@ export function ConstructionRoom() {
             Design process
           </h2>
           <ol className="mt-9 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            {designSteps.map(({ title, detail }, i) => (
-              <li key={title}>
-                <span className="eyebrow text-(--accent)">{String(i + 1).padStart(2, "0")}</span>
+            {designSteps.map(({ title, detail }) => (
+              <li key={title} className="room-process-copy">
                 <h3 className="my-2 text-2xl">{title}</h3>
-                <p className="max-w-sm leading-relaxed text-stone-600">{detail}</p>
+                <p className="max-w-sm leading-relaxed text-muted-foreground">{detail}</p>
               </li>
             ))}
           </ol>

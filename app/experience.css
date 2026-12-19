@@ -246,34 +246,58 @@ body:has(#timing[data-visible="true"]) :is(.scroll-to-top, .floating-chat) { vis
   justify-content: center;
   align-items: flex-start;
 }
-.room-step { min-height: 13em; font-size: clamp(.92rem, 1.25vw, 1.15rem); }
-.room-step > div { animation: studio-in .3s ease-out; }
-.room-step h2 { margin: .95rem 0 1rem; font-size: clamp(1.8rem, 3.75vw, 3.75rem); }
-.room-step p { max-width: 37ch; line-height: 1.6; color: #57534e; }
-.room-guide nav { width: min(100%, 17rem); justify-content: space-between; }
-.room-guide button {
-  width: min(15%, 2.5rem);
-  aspect-ratio: 1;
-  font-size: .825rem;
-  font-weight: 550;
-  color: #57534e;
-  font-variant-numeric: tabular-nums;
-  border-radius: 50%;
-  transition: background-color .18s, color .18s;
+.room-process-copy {
+  width: 100%;
+  color: var(--foreground);
 }
-.room-guide button:hover { background: #e1dcd5; }
-.room-guide button[aria-current] { background: var(--foreground); color: white; }
+.room-step { min-height: 8em; font-size: clamp(.92rem, 1.25vw, 1.15rem); }
+.room-step > div { animation: studio-in .3s ease-out; }
+.room-step h2 { margin: .95rem 0 1rem; font-size: clamp(1.5rem, 3vw, 3rem); }
+.room-step p { max-width: 37ch; line-height: 1.6; color: var(--muted-foreground); }
+.room-title .button-primary {
+  background: var(--background);
+  border: 1px solid var(--accent);
+  color: var(--accent);
+}
+.room-title .button-primary:hover {
+  background: color-mix(in srgb, var(--accent) 10%, var(--background));
+}
+.room-cue {
+  position: absolute;
+  inset-inline: 0;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+.room-cue button { pointer-events: auto; }
+.room-scroll {
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  min-height: 44px;
+  color: var(--accent);
+  font-size: .8rem;
+  font-weight: 500;
+}
+.room-scroll:hover { color: var(--foreground); }
+@media (prefers-reduced-motion: no-preference) {
+  .room-scroll svg { animation: room-scroll-down 1.8s ease-in-out infinite; }
+}
+@keyframes room-scroll-down {
+  0%, 100% { transform: translateY(-3px); }
+  50% { transform: translateY(3px); }
+}
 @media (orientation: portrait) {
   .room-guide {
-    inset: 57% 5% auto;
+    inset: 53% 5% auto;
     width: auto;
     text-align: center;
     align-items: center;
   }
-  .room-step { font-size: .95rem; min-height: 10.5em; }
+  .room-step { font-size: .95rem; min-height: 6.5em; }
   .room-step h2 { font-size: clamp(1.75rem, 8vw, 2.35rem); margin: .55rem 0 .65rem; }
   .room-step p { line-height: 1.45; }
-  .room-cue { left: 50%; transform: translateX(-50%); white-space: nowrap; bottom: 3%; }
 }
 @media (min-width: 768px) and (orientation: portrait) {
   .room-poster { inset: 3% 3% 34%; }
@@ -285,13 +309,11 @@ body:has(#timing[data-visible="true"]) :is(.scroll-to-top, .floating-chat) { vis
   .room-step h2 { font-size: 2.8rem; }
   .room-step p { max-width: 45ch; }
 }
-@media (max-height: 760px) { .room-cue { display: none; } }
 @media (max-height: 680px) {
   .room-guide .eyebrow { font-size: .62rem; }
   .room-step { min-height: 0; font-size: .85rem; margin-bottom: .65rem; }
   .room-step p { line-height: 1.4; }
   .room-step h2 { font-size: clamp(1.35rem, 3.75vw, 2.25rem); margin: .4rem 0 .5rem; }
-  .room-guide button { font-size: .75rem; max-width: 2rem; }
 }
 
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
