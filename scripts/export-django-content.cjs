@@ -86,7 +86,7 @@ const serviceFile = "app/services/page.tsx";
 const quoteSection = () => section("pricing-packages","Pricing & packages","cards",{body:consultation.quoteNote},
   consultation.quoteServices.map(x=>item(x.id,x.title,{body:x.description,link_url:x.booking})));
 page("/services","Services",[
-  timelineSection(true),
+  section("construction-room","Sajawat Interior","hero",{body:"Designing Better Living",media:"/room-fallback.jpg",cta_label:"Start Your Project",cta_url:"/contact"}),
   section("introduction","Interior design and furniture","text",{eyebrow:"Sajawat Interiors · Pokhara",body:copy(serviceFile,["p"])[1],media:"/design-ideas/mongolian-modern.jpg"},fromStrings(["View sketch","View room"],"toggle")),
   section("what-we-do","What we do","cards",{},consultation.coreServices.map(x=>item(x.id,x.title,{label:x.category,body:x.description+"\n\n"+x.includes.join("\n"),media:x.image,link_url:x.path ?? x.booking}))),
   section("site-visits","Site visits","text",{body:copy(serviceFile,["p"])[2],media:"/images/instagram/wardrobe.jpg",cta_label:"Request a visit",cta_url:"/contact?visit=1"}),

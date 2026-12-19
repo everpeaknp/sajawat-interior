@@ -1,0 +1,196 @@
+"use client"
+
+import { useLayoutEffect, useRef, useState } from "react"
+import { gsap } from "gsap"
+import { ScrollTrigger } from "gsap/ScrollTrigger"
+
+export const roomConfig = {
+  scrollVh: 500,
+  mobile: "(max-width: 767px), (pointer: coarse)",
+  colors: {
+    background: "#eeeeee",
+    steel: "#aaa39e",
+    marble: "#f6e8da",
+    grout: "#ab9d8e",
+    cream: "#E8D9C6",
+    walnut: "#6B4A32",
+    charcoal: "#3B3836",
+    gold: "#E0A526",
+    wood: "#925d36",
+    darkWood: "#412717",
+    led: "#ffd197",
+    glow: "#ffac4a",
+    plaster: "#f3e9dd",
+    linen: "#d6d2cf",
+    tan: "#b78054",
+    throw: "#5c514a",
+    white: "#fffaf4",
+    ink: "#191718",
+    screen: "#14100e",
+    sky: "#ddebfa",
+    distant: "#a5ae7c",
+    leaves: "#516331",
+    moss: "#86913a",
+    pine: "#293e1d",
+    key: "#ffdfbf",
+    fill: "#dbebff",
+    shade: "#52433f",
+  },
+  time: {
+    plan: [0.07, 0.14],
+    cabinet: [0.14, 0.25],
+    panel: [0.28, 0.345],
+    tv: [0.32, 0.394],
+    leds: [0.34, 0.403],
+    screen: [0.38, 0.41],
+    slats: [0.44, 0.535],
+    shelves: [0.51, 0.57],
+    rug: [0.6, 0.671],
+    sofa: [0.637, 0.724],
+    table: [0.69, 0.757],
+    plant: [0.78, 0.86],
+    decor: [0.82, 0.9],
+    guideExit: [0.92, 0.964],
+    camera: [0.92, 0.984],
+    headline: [0.964, 1],
+  },
+} as const
+
+const { time } = roomConfig
+export const designSteps = [
+  {
+    start: 0,
+    preview: 0,
+    title: "Space planning",
+    detail:
+      "Mark out the sofa and table where they catch the daylight. Leave a clear path along the open side of the room.",
+  },
+  {
+    start: time.cabinet[0],
+    preview: time.cabinet[1],
+    title: "Built-in storage",
+    detail:
+      "A floating cabinet keeps the floor in view. Four drawers hide clutter and an open shelf holds the media player.",
+  },
+  {
+    start: time.panel[0],
+    preview: time.screen[1],
+    title: "TV & lighting",
+    detail:
+      "Set the TV at a right angle to the window to reduce glare. Warm backlighting softens the contrast at night.",
+  },
+  {
+    start: time.slats[0],
+    preview: time.shelves[1],
+    title: "Wood detailing",
+    detail:
+      "Repeat the walnut finish in vertical slats. Two slim shelves break up the pattern and make space for books.",
+  },
+  {
+    start: time.rug[0],
+    preview: time.table[1],
+    title: "Furniture layout",
+    detail:
+      "Use the rug to define the seating area. A low L-shaped sofa fits beneath the window and frames the coffee table.",
+  },
+  {
+    start: time.plant[0],
+    preview: time.decor[1],
+    title: "Final touches",
+    detail:
+      "Place a palm near the daylight and let greenery trail from the shelf. Framed art and ceramics bring the warm tones together.",
+  },
+] as const
+
+export function phase(p: number, [start, end]: readonly [number, number]) {
+  return Math.max(0, Math.min(1, (p - start) / (end - start)))
+}
+
+export type RoomProgress = { value: number; render?: () => void }
+
+export function useScrollProgress(enabled: boolean) {
+  const track = useRef<HTMLElement>(null)
+  const panel = useRef<HTMLDivElement>(null)
+  const title = useRef<HTMLDivElement>(null)
+  const guide = useRef<HTMLDivElement>(null)
+  const [step, setStep] = useState(0)
+  const cue = useRef<HTMLDivElement>(null)
+  const progress = useRef<RoomProgress>({ value: 0 })
+  const pinDistance = useRef(0)
+
+  useLayoutEffect(() => {
+    const section = track.current!
+    const frame = panel.current!
+    const copy = title.current!
+    const hint = cue.current!
+    const cursor = progress.current
+    const observer = new IntersectionObserver(([entry]) => {
+      section.dataset.visible = String(entry.isIntersecting)
+    })
+    observer.observe(section)
+
+    let active = -1
+    function setProgress(p: number) {
+      if (guide.current) {
+        const exit = phase(p, time.guideExit)
+        guide.current.style.opacity = String(1 - exit)
+        guide.current.style.visibility = exit === 1 ? "hidden" : "visible"
+        let index = designSteps.length - 1
+        while (index > 0 && p < designSteps[index].start) index--
+        if (index !== active) {
+          active = index
+          setStep(index)
+        }
+      }
+      const reveal = phase(p, roomConfig.time.headline)
+      copy.style.opacity = String(reveal)
+      copy.style.visibility = reveal ? "visible" : "hidden"
+      copy.style.transform = "translateY(" + (1 - reveal) * 20 + "px)"
+      hint.style.opacity = String(1 - phase(p, time.plan))
+      if (cursor.value !== p) {
+        cursor.value = p
+        cursor.render?.()
+      }
+    }
+
+    if (!enabled) {
+      // Keep the finished room in view if the scroll track collapses while pinned.
+      if (pinDistance.current) {
+        const top = section.getBoundingClientRect().top
+        if (top < 0 && -top <= pinDistance.current + 1) {
+          window.scrollBy({ top, behavior: "instant" })
+        }
+        pinDistance.current = 0
+      }
+      setProgress(1)
+      return () => observer.disconnect()
+    }
+
+    gsap.registerPlugin(ScrollTrigger)
+    const playhead = { p: 0 }
+    // The sticky panel pins natively, including during a resize or history restoration.
+    const ctx = gsap.context(() => {
+      setProgress(0)
+      gsap.to(playhead, {
+        p: 1,
+        ease: "none",
+        onUpdate: () => setProgress(playhead.p),
+        scrollTrigger: {
+          trigger: section,
+          start: "top top",
+          scrub: true,
+          end: () => {
+            pinDistance.current = section.offsetHeight - frame.offsetHeight
+            return "+=" + pinDistance.current
+          },
+        },
+      })
+    }, section)
+    return () => {
+      observer.disconnect()
+      ctx.revert()
+    }
+  }, [enabled])
+
+  return { track, panel, title, cue, guide, step, progress }
+}

@@ -1,5 +1,5 @@
 import { RoomStudy } from "@/components/services/room-study"
-import { ProjectTimeline } from "@/components/services/project-timeline"
+import { ConstructionRoom } from "@/components/hero/ConstructionRoom"
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
@@ -12,7 +12,7 @@ export default function ServicesPage() {
   return (
     <>
       <main className="services-overview">
-        <ProjectTimeline hero />
+        <ConstructionRoom />
         <section className="bg-white">
           <div className="site-width grid items-center gap-10 py-12 md:grid-cols-2 md:py-16">
             <div className="services-intro">
@@ -24,7 +24,7 @@ export default function ServicesPage() {
               <nav aria-label="Project information" className="mt-7 grid max-w-sm grid-cols-2 gap-4 text-sm font-medium">
                 {[
                   ["What we do", "#offerings"],
-                  ["Kitchen design", "#timing"],
+                  ["Room design", "#timing"],
                   ["Site visits", "#field-visit"],
                   ["Pricing & packages", "#pricing"],
                 ].map(([label, href]) => (

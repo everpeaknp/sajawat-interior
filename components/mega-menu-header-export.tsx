@@ -41,7 +41,7 @@ const navigation: NavItem[] = [
         { label: "Furniture styling", href: "/services/furniture-styling", image: "/images/instagram/timber-seating.jpg" },
       ] },
       { heading: "Plan your project", links: [
-        { label: "Kitchen design", href: "/services#timing" },
+        { label: "Room design", href: "/services#timing" },
         { label: "Pricing & packages", href: "/services#pricing" },
         { label: "Site visits", href: "/services#field-visit" },
         { label: "Book a consultation", href: "/contact" },
