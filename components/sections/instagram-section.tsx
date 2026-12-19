@@ -1,5 +1,5 @@
 import Image from "next/image"
-import { ArrowUpRight, Instagram } from "lucide-react"
+import { ArrowRight, Instagram } from "lucide-react"
 import { instagramHandle, instagramUrl, studioPosts } from "@/lib/instagram"
 
 export function InstagramSection() {
@@ -21,7 +21,7 @@ export function InstagramSection() {
               <Image src={post.image} alt={post.alt} fill sizes="(max-width: 639px) 90vw, (max-width: 1023px) 30vw, 310px"
                 className="object-cover transition-transform duration-700 motion-safe:group-hover:scale-105" />
               <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 bg-linear-to-t from-black/80 to-transparent p-3 pt-14 text-sm font-medium text-white md:p-5 md:pt-16">
-                {post.title} <ArrowUpRight size={17} aria-hidden />
+                {post.title} <ArrowRight size={17} aria-hidden />
               </span>
             </a>
           ))}

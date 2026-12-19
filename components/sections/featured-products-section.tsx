@@ -9,7 +9,7 @@ export function FeaturedProductsSection() {
   return (
     <section id="services" className="site-width overflow-hidden pb-20 pt-10 md:pb-32 md:pt-16">
       <div className="mb-9 flex flex-wrap items-end justify-between gap-4">
-        <h2 className="section-title">Featured projects</h2>
+        <h2 className="section-title">Design inspiration</h2>
         <Link href="/design-ideas" className="text-link">All design ideas <ArrowRight size={18} /></Link>
       </div>
       <div className="grid grid-cols-1 items-stretch gap-3 min-[370px]:grid-cols-2 sm:gap-4 lg:grid-cols-4">
@@ -22,7 +22,6 @@ export function FeaturedProductsSection() {
                 className="object-cover" />
             </div>
             <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/75 to-transparent p-3 pt-12 text-white sm:p-5 sm:pt-20">
-              <p className="eyebrow mb-2 text-white/90 max-sm:text-[10px] max-sm:tracking-[.08em]">{feature.location}</p>
               <h3 className="flex items-center justify-between gap-2 text-base sm:text-xl min-[370px]:max-sm:text-[.9375rem]">
                 {feature.title}
                 <ArrowRight className="hidden transition-transform group-hover:translate-x-1 sm:block" size={18} />

@@ -3,7 +3,7 @@
 import { useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowRight, Check, Plus } from "lucide-react"
+import { ArrowRight, Check, Minus, Plus } from "lucide-react"
 import { FilterGrid } from "@/components/filter-grid"
 import type { coreServices } from "@/lib/consultation"
 
@@ -44,10 +44,11 @@ export function Offerings({ services }: { services: typeof coreServices }) {
                 </span>
               </div>
             </Link>
-            <details className="group mx-5 border-t border-stone-300 text-sm xl:mx-7">
+            <details className="group mx-5 text-sm xl:mx-7">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-2 py-4 font-medium [&::-webkit-details-marker]:hidden">
-                <span>What’s included<span className="sr-only"> in {service.title}</span></span>
-                <Plus size={18} aria-hidden className="transition-transform group-open:rotate-45" />
+                <span>Design options<span className="sr-only"> for {service.title}</span></span>
+                <Plus size={18} aria-hidden className="group-open:hidden" />
+                <Minus size={18} aria-hidden className="hidden group-open:block" />
               </summary>
               <ul className="space-y-3 pb-5">
                 {service.includes.map(detail => (
@@ -63,11 +64,6 @@ export function Offerings({ services }: { services: typeof coreServices }) {
           </article>
         ))}
       </FilterGrid>
-      <div className="mt-8 flex flex-wrap gap-x-7 gap-y-4 text-sm">
-        <span className="font-semibold">Explore by project</span>
-        {[["Residential", "residential-interior"], ["Offices", "office-workspace"], ["Hospitality & cafés", "hospitality-cafe"], ["Retail", "retail-design"]].map(([label, path]) =>
-          <Link key={path} href={"/services/" + path} className="text-muted-foreground hover:text-(--accent)">{label}</Link>)}
-      </div>
     </section>
   )
 }

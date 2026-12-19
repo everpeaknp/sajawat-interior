@@ -5,7 +5,16 @@ import { cookies } from "next/headers"
 import { z } from "zod"
 import { all, batch, first, run } from "./studio-db"
 
-export type Customer = { id: number; name: string; email: string }
+export type Customer = {
+  id: number
+  name: string
+  email: string
+  created: string
+  phone: string
+  location: string
+  project: string
+  style: string
+}
 
 const cookie = "sajawat_customer"
 const lifetime = 7 * 24 * 60 * 60
@@ -85,10 +94,14 @@ export async function loginCustomer(form: FormData) {
 export async function currentCustomer() {
   const token = (await cookies()).get(cookie)?.value
   if (!token || !/^[a-f0-9]{64}$/.test(token)) return null
-  const record = await first(`SELECT c.id, c.name, c.email FROM customers c
+  const record = await first<Customer>(`SELECT c.id, c.name, c.email, c.created,
+    COALESCE(p.phone, '') AS phone, COALESCE(p.location, '') AS location,
+    COALESCE(p.project, '') AS project, COALESCE(p.style, '') AS style
+    FROM customers c
     JOIN customer_sessions s ON s.customer_id = c.id
+    LEFT JOIN customer_profiles p ON p.customer_id = c.id
     WHERE s.digest = ? AND s.expires > ?`, digest(token), Date.now())
-  return record ? { id: Number(record.id), name: String(record.name), email: String(record.email) } : null
+  return record ? { ...record } : null
 }
 
 export async function endCustomerSession() {
@@ -100,6 +113,12 @@ export async function endCustomerSession() {
 
 type CustomerRequest = { id: number; project: string; meeting: string; preferred: string; location: string }
 
+export async function savedDesignIds(customerId: number) {
+  const rows = await all<{ idea_id: string }>(
+    "SELECT idea_id FROM saved_designs WHERE customer_id = ? ORDER BY id DESC", customerId)
+  return rows.map(row => row.idea_id)
+}
+
 export async function customerAccount() {
   const customer = await currentCustomer()
   if (!customer) return null
@@ -107,5 +126,6 @@ export async function customerAccount() {
   const requests = await all<CustomerRequest>(`SELECT l.id, l.project, l.meeting, l.preferred, l.location
     FROM leads l JOIN customer_requests r ON r.lead_id = l.id
     WHERE r.customer_id = ? ORDER BY l.id DESC`, customer.id)
-  return { customer, requests }
+  const saved = await savedDesignIds(customer.id)
+  return { customer, requests, saved }
 }

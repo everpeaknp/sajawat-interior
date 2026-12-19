@@ -39,6 +39,16 @@ const schema = `
       customer_id INTEGER NOT NULL REFERENCES customers(id) ON DELETE CASCADE
     );
     CREATE INDEX IF NOT EXISTS requests_by_customer ON customer_requests(customer_id, lead_id);
+    CREATE TABLE IF NOT EXISTS customer_profiles (
+      customer_id INTEGER PRIMARY KEY REFERENCES customers(id) ON DELETE CASCADE,
+      phone TEXT NOT NULL, location TEXT NOT NULL, project TEXT NOT NULL, style TEXT NOT NULL
+    );
+    CREATE TABLE IF NOT EXISTS saved_designs (
+      id INTEGER PRIMARY KEY,
+      customer_id INTEGER NOT NULL REFERENCES customers(id) ON DELETE CASCADE,
+      idea_id TEXT NOT NULL,
+      UNIQUE(customer_id, idea_id)
+    );
 `
 
 let connection: DatabaseSync | undefined

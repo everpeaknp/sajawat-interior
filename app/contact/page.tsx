@@ -54,7 +54,8 @@ export default async function ContactPage({ searchParams }: {
 
         <div className="min-w-0 border-t border-border bg-card pt-6 sm:border sm:p-6 md:p-10">
           <ConsultationForm key={note + query.visit + customer?.id}
-            customer={customer && { name: customer.name, email: customer.email }} visit={query.visit === "1"} note={note} today={todayInNepal()}/>
+            customer={customer && { name: customer.name, email: customer.email, phone: customer.phone,
+              location: customer.location, project: customer.project }} visit={query.visit === "1"} note={note} today={todayInNepal()}/>
         </div>
       </section>
       <FooterSection />

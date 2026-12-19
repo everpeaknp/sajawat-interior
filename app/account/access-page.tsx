@@ -4,7 +4,7 @@ import { currentCustomer } from "@/lib/customers"
 import { AccessForm } from "./access-form"
 
 export async function AccessPage({ register = false }: { register?: boolean }) {
-  if (await currentCustomer()) redirect("/account")
+  if (await currentCustomer()) redirect("/profile")
   return (
     <main className="grid min-h-svh pt-(--header-height) lg:grid-cols-2">
       <div data-arrive="frame" className="relative hidden overflow-hidden bg-(--paper) lg:block">

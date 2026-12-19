@@ -55,6 +55,13 @@
   border-bottom: 1px solid var(--border);
   transition: color .2s, background-color .2s;
 }
+/* Let photography and spacing define the sections on the overview pages. */
+:is(.home-overview, .services-overview) .text-link,
+body:has(.home-overview, .services-overview) footer,
+body:has(.home-overview, .services-overview) footer .text-link,
+body:has(.home-overview, .services-overview) footer .border-t {
+  border-width: 0;
+}
 .header-bar { height: var(--header-height); }
 .header-booking { background: var(--foreground); color: white; }
 .header-booking:hover { background: #504b41; }

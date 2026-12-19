@@ -16,8 +16,10 @@ Run `npm run dev` for Node development or `npm run preview:cloudflare` for a loc
 
 ## Customer accounts
 
-Visitors can create an account at `/register`, log in at `/login`, and review requests or log out at `/account`. The previous `/dashboard` address now leads to the account page. Staff continue to sign in separately at `/admin/leads`.
+Visitors can create an account at `/register` and log in at `/login`. The private profile at `/profile` includes personal details, saved designs, consultation requests and logout. Both `/account` and `/dashboard` redirect there. Staff continue to sign in separately at `/admin/leads`.
 
+- Customers can edit their name, phone, project location, project type and preferred design style. The login email is read-only. New bookings use the saved contact and project details as editable defaults. Past requests keep the details submitted at the time.
+- Designs saved while signed in belong to that customer. Guest saves stay in the browser. The app creates the `customer_profiles` and `saved_designs` tables alongside existing customer records on first use.
 - A customer can still submit a request as a guest. Only a request submitted while signed in is linked to the account. Older and guest requests stay private even if the email addresses match.
 - The account shows the project type, meeting type, location and preferred date. A requested date needs confirmation by the studio. Staff notes, sales stages and follow-up reminders are private.
 - Customer passwords need at least 12 characters. The server stores a randomly salted scrypt hash. Logging out revokes the current session. Sessions expire after seven days and production cookies require HTTPS.
@@ -30,4 +32,4 @@ Visitors can create an account at `/register`, log in at `/login`, and review re
 3. Confirm the preferred date and applicable fee with the client by phone or email.
 4. Save status, follow-up date and internal notes. Sign out after use.
 
-No email, calendar invite, WhatsApp message or payment is sent automatically. Visit pricing comes from the site-visit entry in `lib/pricing-data.ts`. Each on-site enquiry records the estimate shown at the time. The studio address, project options, service descriptions and visit steps are in `lib/consultation.ts`.
+No email, calendar invite, WhatsApp message or payment is sent automatically. The studio confirms any applicable fees and payment terms directly. Existing requests retain their previously recorded estimates. The studio address, project options and service descriptions are in `lib/consultation.ts`.

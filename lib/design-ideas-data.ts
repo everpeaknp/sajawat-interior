@@ -183,3 +183,5 @@ export const designIdeasItems: DesignIdeaItem[] = [
     span: "wide",
   },
 ]
+
+export const designStyles = designIdeasItems.filter(idea => idea.category === "style")

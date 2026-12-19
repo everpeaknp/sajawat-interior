@@ -184,15 +184,15 @@ export function HeaderClient({ navItems }: { navItems: NavItem[] }) {
           })}
           <Link href="/about" className="nav-row" aria-current={pathname === "/about" ? "page" : undefined}
             onPointerEnter={() => { if (!mobile) setOpen(null) }}>About</Link>
-          <Link href={signedIn ? "/account" : "/login"} prefetch={false} className="flex h-15 items-center border-b text-lg lg:hidden">{signedIn ? "My account" : "Log in"}</Link>
+          <Link href={signedIn ? "/profile" : "/login"} prefetch={false} className="flex h-15 items-center border-b text-lg lg:hidden">{signedIn ? "My profile" : "Log in"}</Link>
           <Link href="/contact" className="button-primary mt-6 w-full lg:hidden">Book consultation <ArrowRight size={17} /></Link>
         </nav>
         <div className="ml-auto flex items-center gap-3 lg:ml-0 xl:gap-6" onPointerEnter={() => { if (!mobile) setOpen(null) }}>
-          <Link href={signedIn ? "/account" : "/login"} prefetch={false}
-            aria-label={signedIn ? "My account" : "Log in"}
+          <Link href={signedIn ? "/profile" : "/login"} prefetch={false}
+            aria-label={signedIn ? "My profile" : "Log in"}
             className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 text-sm hover:underline underline-offset-4">
             <UserRound size={19} aria-hidden />
-            <span className="hidden xl:inline">{signedIn ? "My account" : "Log in"}</span>
+            <span className="hidden xl:inline">{signedIn ? "My profile" : "Log in"}</span>
           </Link>
           <Link href="/contact" className="header-booking hidden items-center gap-5 px-5 py-3 text-sm font-medium lg:flex">
             Book consultation <ArrowRight size={17} />

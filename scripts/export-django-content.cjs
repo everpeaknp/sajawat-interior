@@ -17,7 +17,7 @@ const bundled = esbuild.buildSync({
 }).outputFiles[0].text;
 const exportsModule = {};
 new Function("module", "require", bundled)(exportsModule, require);
-const [ideasData, , { pricingData }, { rooms }, { services }, , consultation, , roomData, , instagram] = exportsModule.exports.default;
+const [ideasData, , , { rooms }, { services }, , consultation, , roomData, , instagram] = exportsModule.exports.default;
 const { designIdeasItems: ideas, designIdeasCategories } = ideasData;
 const pages = [];
 const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -69,30 +69,28 @@ const heroFile = "components/sections/hero-section.tsx";
 const sideImages = variable(heroFile, "sideImages");
 const intro = variable("components/sections/hero-text-section.tsx", "phrases");
 const roomSlides = variable("components/sections/technology-section.tsx", "rooms");
-const surfaces = variable("components/sections/collection-section.tsx", "surfaces");
-const timeline = variable("components/services/project-timeline.tsx", "stages").map((x,i)=>({key:["consultation","concept","final-design","implementation","completion"][i],title:x.title,duration:x.time}));
+const timeline = variable("components/services/project-timeline.tsx", "stages").map(x=>({key:slug(x.title),title:x.title,duration:""}));
 const timelineSection = hero => section("project-timeline", hero ? "3D hero and timeline" : "3D project timeline", "timeline",
-  {heading:hero?"Our services":"Project timing", shared_source:"timeline",cta_label:"Explore services",cta_url:hero?"#offerings":"/services#offerings"});
+  {heading:hero?"Our services":"Modular kitchen design", shared_source:"timeline",cta_label:"Explore services",cta_url:hero?"#offerings":"/services#offerings"});
 page("/", "Home", [
   section("hero","Hero","hero",{media:"/images/hero-living-room.jpg", body:"मायाले सजिएको घर",cta_label:"Start your project",cta_url:"/contact"},sideImages.map((x,i)=>item("side-"+i,x.alt,{media:x.src,label:x.position,alt_override:x.alt}))),
   section("intro","Intro","intro_rotator",{eyebrow:"Sajawat Interiors · Pokhara"},intro.map((t,i)=>item("line-"+(i+1),t))),
-  section("featured-projects","Featured projects","featured_projects",{cta_label:"All design ideas",cta_url:"/design-ideas"},ideas.filter(x=>x.category==="featured").map(ideaItem)),
+  section("featured-projects","Design inspiration","featured_projects",{cta_label:"All design ideas",cta_url:"/design-ideas"},ideas.filter(x=>x.category==="featured").map(x=>item(x.id,x.title,{media:x.src,link_url:"/design-ideas/"+x.id}))),
   section("room-showcase","Room showcase","room_showcase",{},roomSlides.map(x=>item(x.id,x.title,{label:x.name,media:"/images/luxury-"+x.id+".png",link_url:"/rooms/"+x.id}))),
   timelineSection(false),
-  section("surface-options","Surface options","surface_options",{body:"Select a finish to see its colour palette."},surfaces.map(x=>item(slug(x.name),x.name,{label:x.price,body:x.notes,media:"/images/"+x.image+".png",extra_label:x.colours.join(", ")}))),
   section("instagram","You dream. We create.","gallery",{eyebrow:"From the studio",cta_label:instagram.instagramHandle,cta_url:instagram.instagramUrl},
     instagram.studioPosts.map(x=>item(slug(x.title),x.title,{media:x.image,alt_override:x.alt,link_url:x.url}))),
 ]);
 
 const serviceFile = "app/services/page.tsx";
-const payments = variable(serviceFile,"payments").map(([amount,title,description])=>({key:slug(title),title,percent:amount.replace("%",""),description}));
+const quoteSection = () => section("pricing-packages","Pricing & packages","cards",{body:consultation.quoteNote},
+  consultation.quoteServices.map(x=>item(x.id,x.title,{body:x.description,link_url:x.booking})));
 page("/services","Services",[
   timelineSection(true),
-  section("introduction","Interior design and installation","text",{eyebrow:"Sajawat Interiors · Pokhara",body:copy(serviceFile,["p"])[1],media:"/design-ideas/mongolian-modern.jpg"},fromStrings(["View sketch","View room"],"toggle")),
+  section("introduction","Interior design and furniture","text",{eyebrow:"Sajawat Interiors · Pokhara",body:copy(serviceFile,["p"])[1],media:"/design-ideas/mongolian-modern.jpg"},fromStrings(["View sketch","View room"],"toggle")),
   section("what-we-do","What we do","cards",{},consultation.coreServices.map(x=>item(x.id,x.title,{label:x.category,body:x.description+"\n\n"+x.includes.join("\n"),media:x.image,link_url:x.path ?? x.booking}))),
-  section("site-visits","Site visits","steps",{body:"Estimated fee of "+consultation.visitFee+" per visit.",media:"/images/studio/site-visit.webp",cta_label:"Request a visit",cta_url:"/contact?visit=1"},variable(serviceFile,"visitSteps").map(x=>item(slug(x.title),x.title,{body:x.description}))),
-  section("payment-options","Payment options","payments",{shared_source:"payments"},payments.map(x=>item(x.key,x.title,{label:x.percent+"%",body:x.description}))),
-  section("pricing-packages","Pricing & packages","packages",{shared_source:"packages",body:pricingData.pricingNote,cta_label:"Get started",cta_url:"/contact"}),
+  section("site-visits","Site visits","text",{body:copy(serviceFile,["p"])[2],media:"/images/instagram/wardrobe.jpg",cta_label:"Request a visit",cta_url:"/contact?visit=1"}),
+  quoteSection(),
 ]);
 for(const service of services) {
   const file = "app/services/"+service.id+"/page.tsx";
@@ -104,14 +102,10 @@ for(const service of services) {
 
 const aboutFile="app/about/page.tsx";
 const aboutCopy=copy(aboutFile,["p"]);
-const values=variable(aboutFile,"values");
-const team=variable("app/about/team-gallery.tsx","team");
 page("/about","About",[
-  section("studio","Our studio in Pokhara","hero",{eyebrow:aboutCopy[0],body:aboutCopy[1],media:"/design-ideas/nepali-biophilic.jpg"}),
-  section("our-story","Our story","text",{body:aboutCopy.slice(2,5).join("\n\n")},photos([{image:"/images/studio/worktable.webp",alt:"Floor plans, timber samples and woven fabric on a designer’s worktable"},{image:"/design-ideas/nepali-minimalist.jpg",alt:"A sunlit sitting room with timber beams and woven chairs"}])),
-  section("mission-vision","Mission & vision","cards",{},["Our mission","Our vision","Our approach"].map((t,i)=>item(slug(t),t,{body:aboutCopy[i+5]}))),
-  section("values","What Matters to Us","cards",{},values.map(x=>item(slug(x.title),x.title,{body:x.description,media:x.image,alt_override:x.alt}))),
-  section("team","Meet the team","team",{cta_label:"Our services",cta_url:"/services"},team.map(x=>item(slug(x.name),x.name,{label:x.role,body:x.description,media:x.portrait}))),
+  section("studio","Sajawat Interiors","hero",{eyebrow:aboutCopy[0],body:aboutCopy[1],media:"/images/instagram/primary-bedroom.jpg",cta_label:"Our services",cta_url:"/services"}),
+  section("instagram","From the studio","gallery",{cta_label:instagram.instagramHandle,cta_url:instagram.instagramUrl},
+    instagram.studioPosts.map(x=>item(slug(x.title),x.title,{media:x.image,alt_override:x.alt,link_url:x.url}))),
 ]);
 
 const roomCategories=nodes("app/rooms/rooms-client.tsx",n=>ts.isVariableDeclaration(n)&&n.name.getText()==="roomCategories").map(n=>literal(n.initializer))[0];
@@ -172,22 +166,17 @@ for(const key of ["style","location"]) for(const val of [...new Set(ideas.map(x=
     section("gallery",first.title+" Collection","gallery",{},group.map(ideaItem)),
   ],first.description);
 }
-const pricingFile="app/pricing/page.tsx";
-const packageFile="app/packages/page.tsx";
-const packageArrays=nodes(packageFile,n=>ts.isArrayLiteralExpression(n)&&n.elements.length>0&&ts.isObjectLiteralExpression(n.elements[0])).map(literal);
-const packItems=(list)=>list.map(x=>item(slug(x.name),x.name,{label:x.final_price||x.price,body:x.description+"\n\n"+x.features.join("\n"),link_url:"/contact",extra_label:x.popular||x.featured?"Popular":""}));
-page("/pricing","Pricing Options",[section("intro","Pricing Options","text",{body:copy(pricingFile,["p"])[0]}),section("pricing","Pricing options","cards",{cta_label:"Request a quote",cta_url:"/contact"},packItems(variable(pricingFile,"FALLBACK_PACKAGES")))]);
-page("/packages","Design Packages",[section("intro","Design Packages","text",{body:copy(packageFile,["p"])[0]}),section("packages","Design Packages","cards",{cta_label:"Discuss this package",cta_url:"/contact"},packItems(packageArrays.find(x=>x[0].name))),section("process","How It Works","steps",{body:"From your first meeting to the day we hand over the keys."},packageArrays.find(x=>x[0].step).map(x=>item(slug(x.title),x.title,{body:x.description,label:x.step})))]);
+for (const route of ["/pricing", "/packages"]) page(route,"Pricing & packages",[quoteSection()]);
 page("/contact","Contact",[
   section("intro","Tell us about your project.","contact_info",{eyebrow:"Book a consultation",body:"Choose a date that works for you. We’ll get in touch to confirm a time and any fees."},[item("visit","Visit",{body:consultation.studioAddress}),item("reach-us","Reach us",{body:consultation.studioEmail})]),
-  section("appointment","Request an appointment","form",{body:"We’ll confirm the amount before the visit. "+consultation.visitFee},[...fromStrings(consultation.meetingTypes,"meeting"),...fromStrings(consultation.projectTypes,"project"),...fromStrings(["Full name","Phone","Email (optional)","Project type","Choose your project","Site address","Project location","Preferred date","Project details (optional)","Rooms, budget, timing or ideas you like"],"field")]),
+  section("appointment","Request an appointment","form",{body:"The studio will confirm the appointment and any applicable fees."},[...fromStrings(consultation.meetingTypes,"meeting"),...fromStrings(consultation.projectTypes,"project"),...fromStrings(["Full name","Phone","Email (optional)","Project type","Choose your project","Site address","Project location","Preferred date","Project details (optional)","Rooms, budget, timing or ideas you like"],"field")]),
   section("confirmation","Request received","text",{body:"We’ll contact you to confirm the date, time and any fees.",cta_label:"Browse design ideas",cta_url:"/design-ideas"}),
 ]);
 for(const register of [false,true]) page(register?"/register":"/login",register?"Create an account":"Log in",[
   section("access",register?"Create an account":"Log in","form",{eyebrow:"Sajawat Interiors",media:register?"/images/hero-interior-right-1.png":"/images/hero-interior-left-1.png",body:register?"Keep your consultation requests in one place.":"View your consultation requests and plan your next visit."},fromStrings([...(register?["Full name"]:[]),"Email address","Password",...(register?["Use at least 12 characters."]:[])],"field"))
 ]);
-page("/account","My account",[section("requests","Consultation requests","text",{body:"You haven’t requested a consultation yet. Requests you make while logged in will appear here.",cta_label:"Book a consultation",cta_url:"/contact"}),section("browse","Browse design ideas","cards",{media:"/design-ideas/nepali-minimalist.jpg",cta_label:"Browse design ideas",cta_url:"/design-ideas"})]);
-page("/dashboard","Dashboard redirect",[section("redirect","My account","generic",{cta_url:"/account"})]);
+page("/profile","My profile",[section("details","Personal details","form",{},fromStrings(["Full name","Login email","Phone","Project location","Project type","Design style"],"field")),section("saved","Saved designs","gallery",{cta_label:"Browse design ideas",cta_url:"/design-ideas"}),section("requests","Consultation requests","text",{body:"Requests you make while signed in will appear here.",cta_label:"Book a consultation",cta_url:"/contact"})]);
+for (const route of ["/account", "/dashboard"]) page(route,"Profile redirect",[section("redirect","My profile","generic",{cta_url:"/profile"})]);
 page("/admin/leads","Staff sign in",[section("login","Staff sign in","form",{},fromStrings(["Staff password","View enquiries","Consultation enquiries","Sign out"],"label"))]);
 
 // Shared header/footer navigation, including mega-menu thumbnails.
@@ -198,7 +187,7 @@ const nav=new Function("rooms","designIdeasItems",js)(rooms,ideas);
 const navigation=nav.map(n=>({key:slug(n.label),label:n.label,url:n.href,media:n.image,children:n.columns.map(col=>({key:slug(col.heading),label:col.heading,url:n.href,children:col.links.map((l,i)=>({key:slug(l.label)+"-"+i,label:l.label,url:l.href,media:l.image}))}))}));
 navigation.push({key:"about",label:"About",url:"/about"},{key:"contact",label:"Contact",url:"/contact"});
 const footer=[["Rooms","/rooms"],["Services","/services"],["Design Ideas","/design-ideas"],["About","/about"],["Staff sign in","/admin/leads"]].map(([label,url])=>({key:slug(label),label,url}));
-const catalog={site:{name:"Sajawat Interiors",address:consultation.studioAddress,email:consultation.studioEmail,logo:"/images/sajawat-logo.png",favicon:"/images/sajawat-logo.png",default_seo_title:"Sajawat Interiors | Pokhara",default_seo_description:"Sajawat Interiors designs and furnishes homes, offices, cafés and hotels in Pokhara, Nepal. Browse rooms and book a consultation.",footer_note:"© 2026 Sajawat Interiors"},timeline,payments,packages:pricingData.packages,services,pages,navigation:{main:navigation,footer},
+const catalog={site:{name:"Sajawat Interiors",address:consultation.studioAddress,email:consultation.studioEmail,logo:"/images/sajawat-logo.png",favicon:"/images/sajawat-logo.png",default_seo_title:"Sajawat Interiors | Pokhara",default_seo_description:"Sajawat Interiors offers modular kitchen design, furniture design and interior work in Pokhara, Nepal. Browse room ideas and book a consultation.",footer_note:"© 2026 Sajawat Interiors"},timeline,payments:[],packages:[],services,pages,navigation:{main:navigation,footer},
   media:[],posters:{"/videos/rooms-hero.mp4":"/design-ideas/nepali-minimalist.jpg"}};
 const media = new Set();
 // Match the image shown by InteriorImage when its remote source is unavailable.

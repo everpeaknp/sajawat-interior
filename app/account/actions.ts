@@ -11,7 +11,7 @@ export async function authenticate(register: boolean, _state: string, form: Form
     return "We couldn’t open your account. Please try again in a moment."
   }
   if (error) return error
-  redirect("/account")
+  redirect("/profile")
 }
 
 export async function logout() {

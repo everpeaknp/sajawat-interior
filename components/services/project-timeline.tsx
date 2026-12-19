@@ -10,11 +10,11 @@ import { ArrowLeft, ArrowRight } from "lucide-react"
 import { KitchenStudy } from "./kitchen-study"
 
 const stages = [
-  { title: "Initial consultation", time: "1–2 days" },
-  { title: "Design concept", time: "1–2 weeks" },
-  { title: "Final design", time: "2–4 weeks" },
-  { title: "Implementation", time: "4–12 weeks" },
-  { title: "Completion", time: "Handover" },
+  { title: "Kitchen layout" },
+  { title: "Cabinet planning" },
+  { title: "Fittings and finishes" },
+  { title: "Kitchen details" },
+  { title: "Complete kitchen concept" },
 ]
 
 const last = stages.length - 1
@@ -126,10 +126,9 @@ export function ProjectTimeline({ hero = false }: { hero?: boolean }) {
 
         <div className={styles.caption}>
           <div>
-            <Heading id="timing-title">{hero ? "Our services" : "Project timing"}</Heading>
+            <Heading id="timing-title">{hero ? "Our services" : "Modular kitchen design"}</Heading>
             <p className={styles.stage} aria-live="polite" aria-atomic="true">
               <span>{current.title}</span>
-              <span className="text-muted-foreground">{current.time}</span>
             </p>
             <Link href={hero ? "#offerings" : "/services#offerings"} className="text-link">
               Explore services <ArrowRight size={17} />
@@ -144,13 +143,6 @@ export function ProjectTimeline({ hero = false }: { hero?: boolean }) {
               <ArrowRight size={20} />
             </button>
           </div>
-        </div>
-        <div className={styles.steps}>
-          <span aria-hidden style={{ transform: `scaleX(${(stage + 1) / stages.length})` }} />
-          {stages.map(({ title }, i) => (
-            <button key={title} type="button" aria-label={title} aria-current={stage === i ? "step" : undefined}
-              title={title} onClick={() => select(i)} />
-          ))}
         </div>
       </div>
     </section>

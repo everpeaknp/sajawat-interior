@@ -3,7 +3,7 @@ import { all, batch, first, run, type Statement } from "./studio-db"
 import { createHash, randomBytes, timingSafeEqual } from "node:crypto"
 import { cookies } from "next/headers"
 import { z } from "zod"
-import { leadStages, meetingTypes, projectTypes, todayInNepal, visitFee } from "./consultation"
+import { leadStages, meetingTypes, projectTypes, todayInNepal } from "./consultation"
 
 export const booking = z.object({
   name: z.string().trim().min(1, "Please enter your name.").max(90),
@@ -24,7 +24,7 @@ export async function addLead(data: z.infer<typeof booking>, customerId?: number
      SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?
      WHERE (SELECT count(*) FROM leads WHERE phone = ? AND created >= datetime('now','-10 minutes')) < 5`,
     data.name, data.phone, data.email, data.meeting, data.project, data.location, data.preferred,
-    data.message, data.meeting === "Site visit" ? visitFee : "", data.phone,
+    data.message, "", data.phone,
   ]]
   if (customerId) {
     // Only link the row inserted by the preceding statement, never a rate-limited request.

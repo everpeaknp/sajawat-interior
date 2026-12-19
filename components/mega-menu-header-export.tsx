@@ -30,23 +30,20 @@ const navigation: NavItem[] = [
   {
     label: "Services", href: "/services", overview: "All services", image: "/images/hero-interior-right-1.png",
     columns: [
-      { heading: "By project", links: [
-        { label: "Residential interiors", href: "/services/residential-interior", image: "/design-ideas/nepali-minimalist.jpg" },
-        { label: "Offices & workspaces", href: "/services/office-workspace", image: "/images/rooms/office-space-1.jpeg" },
-        { label: "Hospitality & cafés", href: "/services/hospitality-cafe", image: "/images/rooms/cafe-1.jpeg" },
-        { label: "Retail design", href: "/services/retail-design" },
+      { heading: "Interiors", links: [
+        { label: "Modular kitchens", href: "/rooms/kitchen", image: "/images/luxury-kitchen.png" },
+        { label: "Bedroom design", href: "/rooms/bedroom", image: "/images/instagram/primary-bedroom.jpg" },
+        { label: "Complete interiors", href: "/contact?service=turnkey-interiors", image: "/images/instagram/bedside.jpg" },
       ] },
       { heading: "Design & styling", links: [
         { label: "Space planning", href: "/services/space-planning", image: "/images/hero-interior-left-2.png" },
-        { label: "Custom design", href: "/services/custom-design", image: "/images/hero-interior-right-1.png" },
-        { label: "Furniture styling", href: "/services/furniture-styling", image: "/images/luxury-living-room.png" },
-        { label: "Accessory styling", href: "/services/accessory-styling", image: "/design-ideas/nepali-biophilic.jpg" },
-        { label: "Art selection", href: "/services/art-selection", image: "/design-ideas/mongolian-modern.jpg" },
+        { label: "Custom furniture", href: "/services/custom-design", image: "/images/instagram/wardrobe.jpg" },
+        { label: "Furniture styling", href: "/services/furniture-styling", image: "/images/instagram/timber-seating.jpg" },
       ] },
       { heading: "Plan your project", links: [
-        { label: "Our process", href: "/services#timing" },
+        { label: "Kitchen design", href: "/services#timing" },
         { label: "Pricing & packages", href: "/services#pricing" },
-        { label: "Payment options", href: "/services#payment" },
+        { label: "Site visits", href: "/services#field-visit" },
         { label: "Book a consultation", href: "/contact" },
       ] },
     ],

@@ -6,7 +6,7 @@
   display: flex;
   flex-direction: column;
   height: 100svh;
-  padding: var(--header-height) var(--gutter) max(.5rem, env(safe-area-inset-bottom));
+  padding: var(--header-height) var(--gutter) max(2rem, env(safe-area-inset-bottom));
 }
 @media (prefers-reduced-motion: no-preference) {
   .track { height: 360svh; }
@@ -42,7 +42,6 @@
   margin-top: .6rem;
   font-size: clamp(.95rem, 1.25vw, 1.2rem);
 }
-.stage span + span { font-size: .9em; }
 .caption button {
   display: grid;
   width: 2.85rem;
@@ -53,18 +52,12 @@
   transition: color .2s, background .2s;
 }
 .caption button:hover { background: var(--foreground); color: white; }
-.steps { position: relative; display: flex; align-items: center; }
-.steps::before, .steps span { position: absolute; width: 100%; height: 2px; pointer-events: none; }
-.steps::before { content: ""; background: var(--border); }
-.steps span { background: var(--accent); transform-origin: left; transition: transform .35s; }
-.steps button { position: relative; flex: 1; padding-block: 1.25rem; }
 
 @media (width < 48rem) {
   .panel { --gutter: clamp(1rem, 5vw, 2rem); }
   .caption a { font-size: .875rem; gap: .5rem; }
   .viewport { inset: var(--header-height) 4% 10.5rem; }
   .caption > :last-child { flex-shrink: 0; }
-  .steps button { padding-block: 1.375rem; }
 }
 @media (width < 30rem) {
   .stage { flex-direction: column; gap: .1rem; }
@@ -77,7 +70,6 @@
   .viewport { inset: var(--header-height) 16% 3.5rem 22%; }
   .caption > :last-child span { display: none; }
   .caption > :last-child { gap: .5rem; }
-  .steps button { padding-block: .9rem; }
 }
 @media (max-height: 34rem) and (max-width: 40rem) and (orientation: landscape) {
   .viewport { inset-inline: 26% 18%; }

@@ -12,7 +12,7 @@ import "./experience.css"
 
 export const metadata: Metadata = {
   title: 'Sajawat Interiors | Pokhara',
-  description: 'Sajawat Interiors designs and furnishes homes, offices, cafés and hotels in Pokhara, Nepal. Browse rooms and book a consultation.',
+  description: 'Sajawat Interiors offers modular kitchen design, furniture design and interior work in Pokhara, Nepal. Browse room ideas and book a consultation.',
   icons: {
     icon: '/images/sajawat-logo.png',
     shortcut: '/images/sajawat-logo.png',

@@ -52,9 +52,6 @@ export function TechnologySection() {
       {enabled ? (
         <div className="sticky top-0 isolate flex h-svh items-end overflow-hidden">
           <div className="site-width grid grid-cols-[auto_auto_auto_auto] justify-between gap-x-1 pb-20 md:grid-cols-4 md:gap-x-6">
-            <div aria-hidden className="relative z-20 col-span-full h-px bg-white/40">
-              <motion.div style={{ scaleX: scrollYProgress }} className="size-full origin-left bg-white" />
-            </div>
             {rooms.map((room, index) => <RoomFrame key={room.id} index={index} progress={progress} />)}
           </div>
           <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/70 via-black/40 to-black/15" />
