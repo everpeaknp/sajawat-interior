@@ -63,8 +63,8 @@ body:has(.home-overview, .services-overview) footer .border-t {
   border-width: 0;
 }
 .header-bar { height: var(--header-height); }
-.header-booking { background: var(--foreground); color: white; }
-.header-booking:hover { background: #504b41; }
+.header-booking, .header-booking-mobile { background: #e99816; color: var(--foreground); }
+.header-booking:hover, .header-booking-mobile:hover { background: #d8890b; }
 .site-header[data-solid="false"] {
   background: transparent;
   border-color: transparent;
@@ -73,7 +73,7 @@ body:has(.home-overview, .services-overview) footer .border-t {
 }
 .header-booking, .mega-menu { text-shadow: none; }
 .site-header[data-solid="false"] .header-booking {
-  background: white;
+  background: #e99816;
   color: var(--foreground);
 }
 .site-header[data-solid="false"]:has(

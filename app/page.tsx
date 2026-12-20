@@ -5,12 +5,15 @@ import { FeaturedProductsSection } from "@/components/sections/featured-products
 import { TechnologySection } from "@/components/sections/technology-section";
 import { InstagramSection } from "@/components/sections/instagram-section";
 import { FooterSection } from "@/components/sections/footer-section";
+import { Offerings } from "@/components/services/offerings";
+import { coreServices } from "@/lib/consultation";
 
 export default function Home() {
   return (
     <main className="min-h-screen bg-background home-overview">
       <HeroSection />
       <HeroTextSection />
+      <Offerings services={coreServices} />
       <FeaturedProductsSection />
       <TechnologySection />
       <ProjectTimeline />

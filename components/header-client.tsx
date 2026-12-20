@@ -185,7 +185,7 @@ export function HeaderClient({ navItems }: { navItems: NavItem[] }) {
           <Link href="/about" className="nav-row" aria-current={pathname === "/about" ? "page" : undefined}
             onPointerEnter={() => { if (!mobile) setOpen(null) }}>About</Link>
           <Link href={signedIn ? "/profile" : "/login"} prefetch={false} className="flex h-15 items-center border-b text-lg lg:hidden">{signedIn ? "My profile" : "Log in"}</Link>
-          <Link href="/contact" className="button-primary mt-6 w-full lg:hidden">Book consultation <ArrowRight size={17} /></Link>
+          <Link href="/contact" className="button-primary header-booking-mobile mt-6 w-full lg:hidden">Book consultation <ArrowRight size={17} /></Link>
         </nav>
         <div className="ml-auto flex items-center gap-3 lg:ml-0 xl:gap-6" onPointerEnter={() => { if (!mobile) setOpen(null) }}>
           <Link href={signedIn ? "/profile" : "/login"} prefetch={false}
