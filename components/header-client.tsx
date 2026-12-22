@@ -51,6 +51,12 @@ export function HeaderClient({ navItems }: { navItems: NavItem[] }) {
   useEffect(close, [pathname])
   useEffect(() => {
     if (pathname !== "/") return
+    setPastHero(false)
+    window.scrollTo({ top: 0, behavior: "instant" })
+  }, [pathname])
+
+  useEffect(() => {
+    if (pathname !== "/") return
     const hero = document.getElementById("hero")
     const bar = header.current
     if (!hero || !bar) return

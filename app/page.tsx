@@ -14,6 +14,7 @@ export default function Home() {
     <main className="min-h-screen bg-background home-overview">
       <div className="logo-reveal" aria-hidden="true">
         <img src="/images/sajawat-logo.png" alt="" />
+        <span className="logo-reveal-name">Sajawat-Interior</span>
       </div>
       <HeroSection />
       <HeroTextSection />
