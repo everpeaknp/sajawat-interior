@@ -11,6 +11,9 @@ import { coreServices } from "@/lib/consultation";
 export default function Home() {
   return (
     <main className="min-h-screen bg-background home-overview">
+      <div className="logo-reveal" aria-hidden="true">
+        <img src="/images/sajawat-logo.png" alt="" />
+      </div>
       <HeroSection />
       <HeroTextSection />
       <Offerings services={coreServices} />

@@ -6,7 +6,7 @@ import { AnimatePresence, motion } from "framer-motion"
 import { InteriorImage } from "@/components/interior-image"
 import { useMotionEnabled } from "@/hooks/use-motion-enabled"
 
-type Photo = { image: string; alt: string; fallback?: string }
+type Photo = { image: string; alt: string; fallback?: string; description?: string }
 
 export function PhotoViewer({ photos, initial, onClose }: {
   photos: Photo[]
@@ -64,7 +64,10 @@ export function PhotoViewer({ photos, initial, onClose }: {
         </motion.div>
         <div className="flex items-center justify-center gap-4">
           {multiple && <button type="button" aria-label="Previous photo" onClick={() => move(-1)} className="grid size-11 shrink-0 place-items-center"><ArrowLeft /></button>}
-          <p aria-live="polite" className="w-full max-w-lg text-center text-sm">{photo.alt}</p>
+          <p aria-live="polite" className="max-h-[30dvh] w-full max-w-lg overflow-y-auto text-center text-sm">
+            {photo.alt}
+            {photo.description && <span className="mt-2 block leading-6 text-white/80">{photo.description}</span>}
+          </p>
           {multiple && <button type="button" aria-label="Next photo" onClick={() => move(1)} className="grid size-11 shrink-0 place-items-center"><ArrowRight /></button>}
         </div>
       </div>

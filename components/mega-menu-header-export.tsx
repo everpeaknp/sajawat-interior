@@ -51,8 +51,6 @@ const navigation: NavItem[] = [
   {
     label: "Design Ideas", href: "/design-ideas", overview: "All design ideas", image: "/design-ideas/nepali-biophilic.jpg",
     columns: [
-      { heading: "By style", links: ideaLinks("style") },
-      { heading: "By location", links: ideaLinks("location") },
       { heading: "Mood boards", links: ideaLinks("mood") },
     ],
   },

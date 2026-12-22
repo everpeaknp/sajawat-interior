@@ -63,7 +63,7 @@ body:has(.home-overview, .services-overview) footer .border-t {
   border-width: 0;
 }
 .header-bar { height: var(--header-height); }
-.header-booking, .header-booking-mobile { background: #e99816; color: var(--foreground); }
+.header-booking, .header-booking-mobile { background: #e99816; color: white; text-shadow: none; }
 .header-booking:hover, .header-booking-mobile:hover { background: #d8890b; }
 .site-header[data-solid="false"] {
   background: transparent;
@@ -74,10 +74,10 @@ body:has(.home-overview, .services-overview) footer .border-t {
 .header-booking, .mega-menu { text-shadow: none; }
 .site-header[data-solid="false"] .header-booking {
   background: #e99816;
-  color: var(--foreground);
+  color: white;
 }
-.site-header[data-solid="false"]:hover,
-.site-header[data-solid="false"]:focus-within {
+/* Stays clear on hover; turns white only while a menu is open. */
+.site-header[data-solid="false"]:has(nav button[aria-expanded="true"]) {
   background: white;
   border-color: var(--border);
   color: var(--foreground);
@@ -92,7 +92,7 @@ body:has(.home-overview, .services-overview) footer .border-t {
   z-index: 1;
   height: calc(2 * var(--header-height));
   margin-bottom: calc(-2 * var(--header-height));
-  background: linear-gradient(to bottom, rgb(0 0 0 / .64), transparent);
+  background: linear-gradient(to bottom, rgb(0 0 0 / .72), rgb(0 0 0 / .55) 50%, transparent);
   pointer-events: none;
 }
 .navigation { height: 100%; align-items: center; gap: clamp(1.5rem, 3vw, 3rem); font-size: .925rem; }
@@ -334,3 +334,9 @@ body:has(#timing[data-visible="true"]) :is(.scroll-to-top, .floating-chat) { vis
   .room-title p { font-size: min(2.8vw, 1rem); }
   .room-title a { margin-top: .75rem; padding-inline: 1rem; gap: .625rem; font-size: .8rem; }
 }
+/* Home intro: the logo expands and uncovers the hero. */
+.logo-reveal { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; overflow: hidden; background: white; pointer-events: none; animation: reveal-cover 1.9s ease-in forwards; }
+.logo-reveal img { width: 7rem; height: auto; animation: reveal-logo 1.9s cubic-bezier(.7,0,.3,1) forwards; }
+@keyframes reveal-logo { 0% { opacity: 0; transform: scale(.7); } 25%, 45% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(28); } }
+@keyframes reveal-cover { 0%, 65% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) { .logo-reveal { display: none; } }

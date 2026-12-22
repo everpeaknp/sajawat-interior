@@ -1,5 +1,6 @@
 import { FooterSection } from "@/components/sections/footer-section"
 import { IdeasGallery } from "./ideas-gallery"
+import { PriceEstimate } from "./price-estimate"
 
 export const metadata = {
   title: "Design Ideas & Mood Boards | Sajawat Interiors",
@@ -9,7 +10,7 @@ export const metadata = {
 export default function DesignIdeaPage() {
   return (
     <>
-      <main><IdeasGallery /></main>
+      <main><IdeasGallery /><PriceEstimate /></main>
       <FooterSection />
     </>
   )
