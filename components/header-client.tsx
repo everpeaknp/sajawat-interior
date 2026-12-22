@@ -14,6 +14,7 @@ export function HeaderClient({ navItems }: { navItems: NavItem[] }) {
   const [open, setOpen] = useState<string | null>(null)
   const [mobile, setMobile] = useState(false)
   const [pastHero, setPastHero] = useState(false)
+  const [pastHeroPath, setPastHeroPath] = useState(pathname)
   const header = useRef<HTMLElement>(null)
   const toggle = useRef<HTMLButtonElement>(null)
   const hover = useRef<string | null>(null)
@@ -50,8 +51,9 @@ export function HeaderClient({ navItems }: { navItems: NavItem[] }) {
 
   useEffect(close, [pathname])
   useEffect(() => {
-    if (pathname !== "/") return
+    setPastHeroPath(pathname)
     setPastHero(false)
+    if (pathname !== "/") return
     window.scrollTo({ top: 0, behavior: "instant" })
   }, [pathname])
 
@@ -108,7 +110,7 @@ export function HeaderClient({ navItems }: { navItems: NavItem[] }) {
 
   return (
     <header ref={header} className="site-header fixed inset-x-0 top-0 z-50"
-      data-solid={pathname !== "/" || pastHero || mobile}
+      data-solid={pathname !== "/" || (pastHeroPath === pathname && pastHero) || mobile}
       onBlur={event => { if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) close() }}
       onPointerLeave={event => {
         if (event.pointerType === "mouse" && !mobile && !header.current?.matches(":has(:focus-visible)")) {

@@ -1,7 +1,8 @@
 import Link from "next/link"
-import { ArrowRight, Instagram } from "lucide-react"
+import { ArrowRight, Instagram, Music2 } from "lucide-react"
 import { instagramHandle, instagramUrl } from "@/lib/instagram"
 import { studioAddress, studioEmail, whatsappNumber } from "@/lib/consultation"
+import { tiktokHandle, tiktokUrl } from "@/lib/social"
 
 export function FooterSection() {
   return (
@@ -26,6 +27,9 @@ export function FooterSection() {
             {whatsappNumber && <a href={"tel:+" + whatsappNumber}>+{whatsappNumber}</a>}
             <a className="inline-flex items-center gap-2 hover:underline" href={instagramUrl} target="_blank" rel="noopener noreferrer">
               <Instagram size={16} aria-hidden /> {instagramHandle}
+            </a>
+            <a className="inline-flex items-center gap-2 hover:underline" href={tiktokUrl} target="_blank" rel="noopener noreferrer">
+              <Music2 size={16} aria-hidden /> TikTok {tiktokHandle}
             </a>
           </div>
         </div>

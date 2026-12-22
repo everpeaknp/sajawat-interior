@@ -23,8 +23,8 @@ export function HeroTextSection() {
   }, [visible, enabled])
 
   return (
-    <section ref={section} className="site-width pt-20 pb-10 text-center md:pt-28">
-      <h1 className="eyebrow mb-6 text-muted-foreground">Sajawat Interiors · Pokhara</h1>
+    <section ref={section} className="site-width bg-white pt-20 pb-10 text-center md:pt-28">
+      <h1 data-hero-transition-target className="eyebrow mb-6 text-muted-foreground">Sajawat Interiors · Pokhara</h1>
       <div className="grid items-center text-[clamp(2.15rem,4.6vw,4.6rem)] leading-[1.1] tracking-[-.045em]">
         {/* Reserve the tallest line wrap so changing text never moves the gallery. */}
         {phrases.map(phrase => <p key={phrase} aria-hidden className="invisible col-start-1 row-start-1">{phrase}</p>)}
