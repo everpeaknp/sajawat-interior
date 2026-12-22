@@ -206,7 +206,7 @@ export function HeroSection() {
       <div className="h-[110svh] md:h-[150svh] motion-reduce:hidden" />
       <p
         ref={captionRef}
-        className="hero-nepali-caption"
+        className={`hero-nepali-caption ${captionPosition?.position === "fixed" ? "hero-nepali-caption-over-image" : ""}`}
         lang="ne"
         style={
           captionPosition

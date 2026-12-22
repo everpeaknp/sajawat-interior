@@ -200,9 +200,9 @@ body:has(.home-overview, .services-overview) footer .border-t {
   font-weight: 500;
   line-height: 1.65;
   text-align: center;
-  text-shadow: 0 1px 5px rgb(0 0 0 / .5);
   transform: translateX(-50%);
 }
+.hero-nepali-caption-over-image { text-shadow: 0 1px 5px rgb(0 0 0 / .5); }
 .hero-cta-group a { overflow-wrap: normal; word-break: normal; }
 @media (width < 40rem) {
   .hero-cta-group { padding-inline: .25rem; }
