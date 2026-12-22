@@ -5,6 +5,7 @@ import { FeaturedProductsSection } from "@/components/sections/featured-products
 import { TechnologySection } from "@/components/sections/technology-section";
 import { InstagramSection } from "@/components/sections/instagram-section";
 import { FooterSection } from "@/components/sections/footer-section";
+import { TestimonialMarquee } from "@/components/sections/testimonial-marquee";
 import { Offerings } from "@/components/services/offerings";
 import { coreServices } from "@/lib/consultation";
 
@@ -21,6 +22,7 @@ export default function Home() {
       <TechnologySection />
       <ProjectTimeline />
       <InstagramSection />
+      <TestimonialMarquee />
       <FooterSection />
     </main>
   );
