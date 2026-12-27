@@ -9,7 +9,7 @@ export function QuoteOptions() {
       <p className="mt-4 max-w-xl leading-7 text-muted-foreground">
         {quoteNote}
       </p>
-      <div className="mt-8 grid gap-5 md:grid-cols-3">
+      <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {quoteServices.map(service => (
           <article key={service.id} className="flex flex-col items-start rounded-xl bg-neutral-50 p-6 lg:p-8">
             <h3 className="text-2xl">{service.title}</h3>

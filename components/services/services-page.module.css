@@ -421,12 +421,19 @@
 
 @media (min-width: 64rem) {
   .packages {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .packages > li + li {
     border-top: 0;
+  }
+
+  .packages > li:nth-child(even) {
     border-left: 1px solid var(--border);
+  }
+
+  .packages > li:nth-child(n + 3) {
+    border-top: 1px solid var(--border);
   }
 }
 
@@ -444,5 +451,19 @@
 
   .backdrop img {
     transform: none;
+  }
+}
+
+@media (min-width: 80rem) {
+  .packages {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .packages > li:nth-child(n) {
+    border-top: 0;
+  }
+
+  .packages > li + li {
+    border-left: 1px solid var(--border);
   }
 }

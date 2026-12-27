@@ -47,9 +47,15 @@ export const coreServices = [
     description: "Discuss interior work for your home, from individual rooms to the whole space.",
     includes: ["Room requirements", "Furniture and finishes", "Project scope and budget"],
   },
+  {
+    id: "renovation", category: "Planning & installation",
+    title: "Renovation", image: "/images/studio/site-visit.webp",
+    description: "Rework an existing room or home, from the layout and wiring to walls, floors and furniture.",
+    includes: ["Site measurement and condition check", "Layout, wiring and plumbing changes", "New finishes and furniture"],
+  },
 ].map(service => ({ ...service, booking: `/contact?service=${service.id}` }))
 
 export const quoteServices = coreServices.filter(service =>
-  ["modular-kitchens", "custom-furniture", "turnkey-interiors"].includes(service.id)
+  ["modular-kitchens", "custom-furniture", "turnkey-interiors", "renovation"].includes(service.id)
 )
 export const quoteNote = "Share your requirements with Sajawat Interiors for a project-specific quotation and payment details."

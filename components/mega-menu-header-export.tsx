@@ -33,6 +33,7 @@ const navigation: NavItem[] = [
       { heading: "Interiors", links: [
         { label: "Modular kitchens", href: "/rooms/kitchen", image: "/images/luxury-kitchen.png" },
         { label: "Bedroom design", href: "/rooms/bedroom", image: "/images/instagram/primary-bedroom.jpg" },
+        { label: "Renovation", href: "/contact?service=renovation", image: "/images/studio/site-visit.webp" },
         { label: "Complete interiors", href: "/contact?service=turnkey-interiors", image: "/images/instagram/bedside.jpg" },
       ] },
       { heading: "Design & styling", links: [

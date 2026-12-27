@@ -19,6 +19,7 @@ const spots: Record<string, Point> = {
   "bedroom-design": [-2.7, 2.05, 0.2],
   "furniture-styling": [-2.1, 0.8, 0.4],
   "turnkey-interiors": [-0.5, 1.75, -1.75],
+  "renovation": [-1.5, 0.03, 1.5],
 }
 type Surface = "stone" | "wood" | "linen" | "rug" | "plaster"
 const pi = Math.PI
