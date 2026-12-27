@@ -1,5 +1,6 @@
 "use client"
 
+import { ArrowRight } from "lucide-react"
 import Link from "next/link"
 import { useEffect, useState, type FormEvent } from "react"
 import styles from "./testimonial-marquee.module.css"
@@ -80,7 +81,10 @@ export function TestimonialMarquee() {
                 <div className={styles.group} key={copyIndex} aria-hidden={copyIndex > 0 ? true : undefined}>
                   {row.map(testimonial => (
                     <figure className={styles.card} key={testimonial.name}>
-                      <div className={styles.stars} role="img" aria-label="5 out of 5 stars">★★★★★</div>
+                      <div className={styles.cardTop}>
+                        <div className={styles.stars} role="img" aria-label="5 out of 5 stars">★★★★★</div>
+                        <span className={styles.arrow} aria-hidden="true"><ArrowRight size={16} /></span>
+                      </div>
                       <blockquote>{testimonial.quote}</blockquote>
                       <figcaption className={styles.author}>
                         <cite>{testimonial.name}</cite>
@@ -107,7 +111,7 @@ export function TestimonialMarquee() {
         {authStatus === "signed-out" && (
           <div className={styles.reviewPrompt}>
             <p>Please log in to add a review.</p>
-            <Link href="/login" className={styles.reviewButton}>Log in</Link>
+            <Link href="/login" className={styles.reviewButton}>Log in <ArrowRight size={16} aria-hidden /></Link>
           </div>
         )}
         {authStatus === "error" && (
@@ -129,7 +133,7 @@ export function TestimonialMarquee() {
               Your review
               <textarea name="review" rows={4} required minLength={10} maxLength={1200} />
             </label>
-            <button type="submit" className={styles.reviewButton}>Submit review</button>
+            <button type="submit" className={styles.reviewButton}>Submit review <ArrowRight size={16} aria-hidden /></button>
             <p className={styles.reviewNote}>Reviews are not saved or published in this preview.</p>
           </form>
         ))}

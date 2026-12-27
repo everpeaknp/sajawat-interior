@@ -3,39 +3,54 @@ import { ArrowRight, Instagram, Music2 } from "lucide-react"
 import { instagramUrl, studioPosts } from "@/lib/instagram"
 import { tiktokUrl } from "@/lib/social"
 
+const socials = [
+  { name: "Instagram", url: instagramUrl, Icon: Instagram },
+  { name: "TikTok", url: tiktokUrl, Icon: Music2 },
+]
+
 export function InstagramSection() {
   return (
-    <section aria-labelledby="studio-posts" className="bg-(--paper)">
-      <div className="site-width section-space">
-        <div className="mb-8 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p className="eyebrow mb-4 text-muted-foreground">From the studio</p>
-            <h2 id="studio-posts" className="section-title">You dream. We create.</h2>
-          </div>
-          <div className="mt-4 flex flex-wrap gap-3 md:mt-0">
-            <a href={instagramUrl} target="_blank" rel="noopener noreferrer"
-              aria-label="Follow Sajawat Interiors on Instagram" className="button-primary header-booking min-h-11 gap-2 text-sm">
-              <Instagram size={17} aria-hidden /> Instagram
-            </a>
-            <a href={tiktokUrl} target="_blank" rel="noopener noreferrer"
-              aria-label="Follow Sajawat Interiors on TikTok" className="button-primary header-booking min-h-11 gap-2 text-sm">
-              <Music2 size={17} aria-hidden /> TikTok
-            </a>
-          </div>
+    <section aria-labelledby="studio-posts" className="bg-white">
+      <div className="site-width section-space grid gap-10 lg:grid-cols-[1.15fr_3fr] lg:gap-12">
+        <div className="flex flex-col items-start lg:pt-2">
+          <p className="eyebrow mb-4 text-muted-foreground">From the studio</p>
+          <h2 id="studio-posts" className="section-title text-balance">You dream. We create.</h2>
+          <p className="mt-5 max-w-xs text-muted-foreground">Recent rooms, shared from our studio.</p>
+          <ul className="mt-8 flex w-full gap-3 lg:mt-auto lg:flex-col lg:gap-0">
+            {socials.map(({ name, url, Icon }) => (
+              <li key={name} className="max-lg:flex-1 sm:max-lg:flex-none">
+                <a href={url} target="_blank" rel="noopener noreferrer"
+                  aria-label={`Follow Sajawat Interiors on ${name}`}
+                  className="group flex min-h-12 items-center gap-3 text-sm font-medium transition-colors hover:text-[#b86e05] max-lg:justify-center max-lg:border max-lg:border-black/15 max-lg:px-6 lg:border-t lg:border-black/10 lg:py-4">
+                  <Icon size={18} aria-hidden />
+                  {name}
+                  <ArrowRight size={17} aria-hidden className="ml-auto max-lg:hidden motion-safe:transition-transform motion-safe:group-hover:translate-x-1" />
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:gap-5">
-          {studioPosts.map(post => (
-            <a key={post.url} href={post.url} target="_blank" rel="noopener noreferrer"
-              aria-label={`View ${post.title} on Instagram`}
-              className="group relative aspect-[4/5] overflow-hidden bg-stone-200 max-sm:first:col-span-2 max-sm:first:aspect-[5/4]">
-              <Image src={post.image} alt={post.alt} fill sizes="(max-width: 639px) 90vw, (max-width: 1023px) 30vw, 33vw"
-                className="object-cover transition-transform duration-700 motion-safe:group-hover:scale-105" />
-              <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 bg-linear-to-t from-black/80 to-transparent p-3 pt-14 text-sm font-medium text-white md:p-5 md:pt-16">
-                {post.title} <ArrowRight size={17} aria-hidden />
-              </span>
-            </a>
+
+        {/* Swipeable row on phones; three staggered columns from tablet up. */}
+        <ul className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 sm:grid sm:grid-cols-3 sm:items-start sm:overflow-visible sm:pb-0 lg:gap-5">
+          {studioPosts.map((post, index) => (
+            <li key={post.url} className={`w-[72%] shrink-0 snap-start sm:w-auto ${index === 1 ? "sm:mt-14" : ""}`}>
+              <a href={post.url} target="_blank" rel="noopener noreferrer"
+                aria-label={`View ${post.title} on Instagram`} className="group block">
+                <span className="relative block aspect-[9/14] overflow-hidden bg-stone-100">
+                  <Image src={post.image} alt={post.alt} fill sizes="(max-width: 639px) 72vw, (max-width: 1023px) 30vw, 300px"
+                    className="object-cover motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-105" />
+                </span>
+                <span className="mt-4 flex items-center justify-between gap-3 text-sm font-medium">
+                  {post.title}
+                  <span className="grid size-9 shrink-0 place-items-center border border-black/15 transition-colors group-hover:border-[#e99816] group-hover:bg-[#e99816] group-hover:text-white">
+                    <ArrowRight size={16} aria-hidden />
+                  </span>
+                </span>
+              </a>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   )
