@@ -1,0 +1,37 @@
+.head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem; padding-block: clamp(3rem, 8vw, 7rem) 2rem; }
+.head h2 { font-size: clamp(2.75rem, 8vw, 7rem); line-height: 1; letter-spacing: -0.055em; }
+
+.stage { position: relative; }
+.stage > ol > li { position: relative; display: flex; min-height: 36rem; align-items: flex-end; overflow: hidden; color: white; background: #171713; }
+.stage img { object-fit: cover; }
+.stage > ol > li::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(0 0 0 / 0.82), rgb(0 0 0 / 0.3) 55%, rgb(0 0 0 / 0.1)); }
+
+.copy { position: relative; z-index: 1; display: grid; gap: 1.25rem; padding-block: 2.5rem; }
+.copy h3 { font-size: clamp(3rem, 10vw, 9rem); line-height: 0.92; letter-spacing: -0.06em; text-wrap: balance; }
+.copy p { max-width: 30rem; line-height: 1.6; }
+.copy ul { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.25rem; }
+.copy ul li { border: 1px solid rgb(255 255 255 / 0.45); padding: 0.4rem 0.75rem; font-size: 0.8125rem; }
+.copy a { display: inline-flex; min-height: 3rem; align-items: center; gap: 0.75rem; margin-top: 1.5rem; background: white; color: #25251f; padding-inline: 1.5rem; font-weight: 500; transition: background 0.2s, color 0.2s; }
+.copy a:hover { background: #e99816; color: white; }
+.copy a:focus-visible { outline: 2px solid #e99816; outline-offset: 3px; }
+
+/* With motion, the panels share one screen and are revealed by scrolling. */
+.track[data-motion="true"] .stage { position: sticky; top: var(--header-height); height: calc(100svh - var(--header-height)); overflow: hidden; }
+.track[data-motion="true"] .stage > ol > li { position: absolute; inset: 0; min-height: 0; }
+
+.index { position: absolute; z-index: 2; top: 1.25rem; right: max(1rem, 3vw); display: grid; justify-items: end; }
+.index button { display: flex; min-height: 1.75rem; align-items: center; gap: 0.75rem; color: white; font-size: 0.8125rem; text-shadow: 0 1px 8px rgb(0 0 0 / 0.8); }
+.index span { display: none; opacity: 0.75; }
+.index i { display: block; width: 1.25rem; height: 3px; background: rgb(255 255 255 / 0.55); box-shadow: 0 1px 6px rgb(0 0 0 / 0.5); transition: width 0.3s, background 0.3s; }
+.index button:hover span { opacity: 1; }
+.index button[aria-current] span { opacity: 1; font-weight: 600; }
+.index button[aria-current] i { width: 2.75rem; background: #e99816; }
+
+@media (min-width: 48rem) {
+  .index span { display: block; }
+  .copy { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: end; gap: 3rem; padding-bottom: clamp(2.5rem, 7vh, 5rem); }
+}
+
+@media (max-height: 34rem) {
+  .copy ul, .copy p { display: none; }
+}
