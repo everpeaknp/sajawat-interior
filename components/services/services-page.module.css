@@ -1,0 +1,448 @@
+.head {
+  padding-block: clamp(4rem, 9vw, 8rem) 1.5rem;
+  text-align: center;
+}
+
+.head h2 {
+  font-size: clamp(2.75rem, 7vw, 6rem);
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.head p {
+  max-width: 34rem;
+  margin: 1rem auto 0;
+  color: var(--muted-foreground);
+  line-height: 1.6;
+}
+
+.stage {
+  position: relative;
+  margin-top: 1.5rem;
+  background: #171713;
+  color: white;
+}
+
+/* The photograph holds still while the list scrolls over it. */
+.backdrop {
+  position: absolute;
+  inset: 0;
+}
+
+.backdrop > div {
+  position: sticky;
+  top: var(--header-height);
+  height: min(100%, calc(100svh - var(--header-height)));
+  overflow: hidden;
+}
+
+.backdrop > div::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgb(10 10 8 / 0.68);
+}
+
+.backdrop img {
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.12);
+  transition: opacity 0.9s ease, transform 5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.backdrop img[data-active="true"] {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.list {
+  position: relative;
+  display: flex;
+  min-height: calc(100svh - var(--header-height));
+  flex-direction: column;
+  justify-content: center;
+  padding-block: 2rem;
+}
+
+.item {
+  border-top: 1px solid rgb(255 255 255 / 0.2);
+}
+
+.item:last-child {
+  border-bottom: 1px solid rgb(255 255 255 / 0.2);
+}
+
+.item h3 button {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: clamp(0.9rem, 2.2svh, 1.6rem);
+  text-align: left;
+  font-size: clamp(1.6rem, min(3.6vw, 6svh), 3.5rem);
+  font-weight: 450;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  color: rgb(255 255 255 / 0.7);
+  transition: color 0.3s;
+}
+
+.item h3 svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex-shrink: 0;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s;
+}
+
+.item[data-open="true"] h3 button,
+.item h3 button:hover {
+  color: white;
+}
+
+/* Phones: the arrow turns down to show the row is open. */
+.item[data-open="true"] h3 svg {
+  color: #e99816;
+  transform: rotate(90deg);
+}
+
+.preview {
+  display: none;
+  padding-bottom: 1.75rem;
+}
+
+.item[data-open="true"] .preview {
+  display: block;
+  animation: preview-in 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.preview > p {
+  color: rgb(255 255 255 / 0.9);
+  line-height: 1.6;
+}
+
+.preview > ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block: 1rem 1.5rem;
+  font-size: 0.8125rem;
+}
+
+.preview > ul li {
+  border: 1px solid rgb(255 255 255 / 0.35);
+  padding: 0.45rem 0.75rem;
+}
+
+.stage .primary {
+  border-color: white;
+  background: white;
+  color: #25251f;
+}
+
+.stage .secondary {
+  border-color: rgb(255 255 255 / 0.6);
+  color: white;
+}
+
+.stage .primary:hover,
+.stage .secondary:hover {
+  border-color: #e99816;
+  background: #e99816;
+  color: white;
+}
+
+@keyframes preview-in {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+/* Wide screens: names on the left, one shared detail panel on the right. */
+@media (min-width: 64rem) {
+  .item {
+    width: 52%;
+  }
+
+  .item[data-open="true"] h3 svg {
+    transform: translateX(6px);
+  }
+
+  .preview {
+    position: absolute;
+    right: clamp(1rem, 5vw, 5rem);
+    bottom: 3rem;
+    width: 34%;
+    padding: 0;
+    font-size: 1.05rem;
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: auto;
+}
+
+.primary,
+.secondary {
+  display: inline-flex;
+  min-height: 3rem;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border: 1px solid var(--foreground);
+  padding-inline: 1.1rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.primary {
+  background: var(--foreground);
+  color: white;
+}
+
+.secondary {
+  flex: 0 1 8rem;
+  border-color: rgb(37 37 31 / 0.2);
+}
+
+.primary:hover,
+.secondary:hover {
+  border-color: #e99816;
+  background: #e99816;
+  color: white;
+}
+
+.primary svg,
+.secondary svg {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.primary:hover svg,
+.secondary:hover svg {
+  transform: translateX(4px);
+}
+
+.visitPhoto {
+  position: relative;
+  display: flex;
+  min-height: max(30rem, 85svh);
+  align-items: flex-end;
+  overflow: hidden;
+  color: white;
+}
+
+.visitPhoto img {
+  object-fit: cover;
+  object-position: center 30%;
+}
+
+.visitPhoto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(0 0 0 / 0.75), rgb(0 0 0 / 0.2) 50%, transparent 75%);
+}
+
+.visitHead {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-bottom: clamp(2rem, 8vw, 7rem);
+}
+
+.visitHead h2 {
+  font-size: clamp(3rem, 9vw, 8rem);
+  line-height: 0.95;
+  letter-spacing: -0.055em;
+}
+
+.visitHead .primary {
+  flex: none;
+  border-color: white;
+  background: white;
+  color: #25251f;
+}
+
+.visitHead .primary:hover {
+  border-color: #e99816;
+  background: #e99816;
+  color: white;
+}
+
+/* The steps ride up over the photograph. */
+.visitSteps {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  margin-top: -1.5rem;
+}
+
+.visitSteps li {
+  position: relative;
+  border-bottom: 1px solid var(--border);
+  background: white;
+  padding: 1.75rem 3.5rem 1.75rem 1.5rem;
+}
+
+.visitSteps li > span {
+  color: #b86e05;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.visitSteps h3 {
+  margin-top: 0.75rem;
+  font-size: 1.35rem;
+}
+
+.visitSteps p {
+  margin-top: 0.5rem;
+  color: var(--muted-foreground);
+  line-height: 1.6;
+}
+
+.visitSteps li > svg {
+  position: absolute;
+  top: 1.75rem;
+  right: 1.25rem;
+  transform: rotate(90deg);
+}
+
+@media (min-width: 64rem) {
+  .visitSteps {
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: -4rem;
+  }
+
+  .visitSteps li {
+    border-bottom: 0;
+    padding-block: 2.25rem;
+  }
+
+  .visitSteps li + li {
+    border-left: 1px solid var(--border);
+  }
+
+  .visitSteps li > svg {
+    top: 2.25rem;
+    transform: none;
+  }
+}
+
+.pricingHead {
+  max-width: 36rem;
+  margin: 0 auto 3rem;
+  text-align: center;
+}
+
+.pricingHead p {
+  margin-top: 1rem;
+  color: var(--muted-foreground);
+  line-height: 1.7;
+}
+
+.packages {
+  display: grid;
+  border: 1px solid var(--border);
+}
+
+.packages > li {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.packages > li + li {
+  border-top: 1px solid var(--border);
+}
+
+.packages h3 {
+  font-size: 1.75rem;
+}
+
+.packages > li > p {
+  margin-top: 0.5rem;
+  color: var(--muted-foreground);
+  font-size: 0.9rem;
+}
+
+.packages ul {
+  margin-block: 1.75rem 2rem;
+}
+
+.packages ul li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-block: 0.5rem;
+  font-size: 0.925rem;
+}
+
+.packages ul svg {
+  color: #e99816;
+}
+
+.packages .primary {
+  flex: none;
+  margin-top: auto;
+}
+
+/* The column under the pointer or keyboard turns dark. */
+.packages > li:hover,
+.packages > li:focus-within {
+  background: #25251f;
+  color: white;
+}
+
+.packages > li:hover > p,
+.packages > li:focus-within > p {
+  color: rgb(255 255 255 / 0.75);
+}
+
+.packages > li:hover .primary,
+.packages > li:focus-within .primary {
+  border-color: #e99816;
+  background: #e99816;
+}
+
+@media (min-width: 64rem) {
+  .packages {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .packages > li + li {
+    border-top: 0;
+    border-left: 1px solid var(--border);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backdrop img,
+  .item h3 svg,
+  .primary svg,
+  .secondary svg {
+    transition: none;
+  }
+
+  .item[data-open="true"] .preview {
+    animation: none;
+  }
+
+  .backdrop img {
+    transform: none;
+  }
+}

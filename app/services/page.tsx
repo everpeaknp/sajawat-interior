@@ -1,61 +1,72 @@
-import { RoomStudy } from "@/components/services/room-study"
-import { ConstructionRoom } from "@/components/hero/ConstructionRoom"
+import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowRight } from "lucide-react"
+import { ArrowRight, Check } from "lucide-react"
+import { ConstructionRoom } from "@/components/hero/ConstructionRoom"
 import { FooterSection } from "@/components/sections/footer-section"
-import { Offerings } from "@/components/services/offerings"
-import { QuoteOptions } from "@/components/services/quote-options"
-import { coreServices } from "@/lib/consultation"
+import styles from "@/components/services/services-page.module.css"
+import { quoteNote, quoteServices } from "@/lib/consultation"
+
+export const metadata: Metadata = {
+  title: "Services | Sajawat Interiors, Pokhara",
+  description: "Modular kitchens, custom furniture, space planning and complete interiors from Sajawat Interiors in Pokhara.",
+}
+
+const visitSteps = [
+  ["Send your details", "Share your project location and preferred date."],
+  ["Confirm with the studio", "Contact the studio for availability and any applicable fees."],
+  ["Meet at your space", "The visit takes place at your project location."],
+]
 
 export default function ServicesPage() {
   return (
     <>
-      <main className="services-overview">
+      <main className="services-overview bg-white">
         <ConstructionRoom />
-        <section className="bg-white">
-          <div className="site-width grid items-center gap-10 py-12 md:grid-cols-2 md:py-16">
-            <div className="services-intro">
-              <p className="eyebrow mb-5 text-muted-foreground">Sajawat Interiors · Pokhara</p>
-              <h2 className="section-title">Interior design and furniture</h2>
-              <p className="mt-6 max-w-md leading-7 text-muted-foreground">
-                Modular kitchens, furniture design and interior work for your space.
-              </p>
-              <nav aria-label="Project information" className="mt-7 grid max-w-sm grid-cols-2 gap-4 text-sm font-medium">
-                {[
-                  ["What we do", "#offerings"],
-                  ["Room design", "#timing"],
-                  ["Site visits", "#field-visit"],
-                  ["Pricing & packages", "#pricing"],
-                ].map(([label, href]) => (
-                  <a key={href} href={href} className="flex items-center gap-2 hover:text-(--accent)">
-                    {label} <ArrowRight size={15} />
-                  </a>
-                ))}
-              </nav>
-            </div>
-            <RoomStudy />
-          </div>
-        </section>
-        <Offerings services={coreServices} />
-        <section id="field-visit" aria-labelledby="visit-title" className="site-width">
-          <div className="grid items-center overflow-hidden rounded-xl bg-neutral-50 lg:grid-cols-2">
-            <div data-arrive="frame" className="relative aspect-[5/3] overflow-hidden">
-              <Image src="/images/instagram/wardrobe.jpg" alt="Fitted wardrobe and dressing area by Sajawat Interiors"
-                fill sizes="(min-width: 1024px) 45vw, 90vw" className="object-cover" />
-            </div>
-            <div className="p-6 sm:p-10 xl:p-14">
-              <h2 id="visit-title" className="section-title">Site visits</h2>
-              <p className="mt-4 max-w-md leading-7 text-muted-foreground">
-                Share your project location and preferred date to request a visit. Contact the studio for availability and any applicable fees.
-              </p>
-              <Link href="/contact?visit=1" className="mt-6 inline-flex min-h-11 items-center gap-3 font-medium hover:text-(--accent)">
-                Request a visit <ArrowRight size={18} />
+
+        <section id="field-visit" aria-labelledby="visit-title" className={styles.visit}>
+          <div className={styles.visitPhoto}>
+            <Image src="/images/studio/site-visit.webp" alt="A designer holding a floor plan inside an unfinished room"
+              fill sizes="100vw" />
+            <div className={`site-width ${styles.visitHead}`}>
+              <h2 id="visit-title">Site visits</h2>
+              <Link href="/contact?visit=1" className={styles.primary}>
+                Request a visit <ArrowRight size={16} aria-hidden />
               </Link>
             </div>
           </div>
+          <ol className={`site-width ${styles.visitSteps}`}>
+            {visitSteps.map(([title, detail], index) => (
+              <li key={title}>
+                <span aria-hidden>{index + 1}</span>
+                <h3>{title}</h3>
+                <p>{detail}</p>
+                {index < visitSteps.length - 1 && <ArrowRight size={20} aria-hidden />}
+              </li>
+            ))}
+          </ol>
         </section>
-        <QuoteOptions />
+
+        <section id="pricing" aria-labelledby="pricing-title" className="site-width section-space">
+          <div className={styles.pricingHead}>
+            <h2 id="pricing-title" className="section-title">Pricing &amp; packages</h2>
+            <p>{quoteNote}</p>
+          </div>
+          <ul className={styles.packages}>
+            {quoteServices.map(service => (
+              <li key={service.id}>
+                <h3>{service.title}</h3>
+                <p>Quoted for your project</p>
+                <ul>
+                  {service.includes.map(item => <li key={item}><Check size={16} aria-hidden /> {item}</li>)}
+                </ul>
+                <Link href={service.booking} className={styles.primary} aria-label={`Request a quote for ${service.title}`}>
+                  Request a quote <ArrowRight size={16} aria-hidden />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
       </main>
       <FooterSection />
     </>

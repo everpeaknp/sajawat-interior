@@ -10,9 +10,19 @@ import { phase, roomConfig, type RoomProgress } from "@/hooks/useScrollProgress"
 
 const { colors: c, time } = roomConfig
 type Point = [number, number, number]
-type Props = { progress: RefObject<RoomProgress>; onFailure: () => void }
+type Props = { progress: RefObject<RoomProgress>; onFailure: () => void; pins: RefObject<HTMLDivElement | null> }
+// Where each service sits in the room. Kitchens and bedrooms borrow the nearest feature.
+const spots: Record<string, Point> = {
+  "modular-kitchens": [2.02, 1.92, -1.5],
+  "custom-furniture": [0.7, 0.45, -1.4],
+  "space-planning": [1.7, 0.02, 0.9],
+  "bedroom-design": [-2.7, 2.05, 0.2],
+  "furniture-styling": [-2.1, 0.8, 0.4],
+  "turnkey-interiors": [-0.5, 1.75, -1.75],
+}
 type Surface = "stone" | "wood" | "linen" | "rug" | "plaster"
 const pi = Math.PI
+const spot = new T.Vector3()
 const back = gsap.parseEase("back.out(1.25)")
 const smooth = gsap.parseEase("power2.inOut")
 const noise = `
@@ -663,7 +673,7 @@ function makeRoom(root: T.Group, mobile: boolean, invalidate: () => void) {
   }
 }
 
-function Studio({ progress, onFailure, mobile }: Props & { mobile: boolean }) {
+function Studio({ progress, onFailure, pins, mobile }: Props & { mobile: boolean }) {
   const root = useRef<T.Group>(null)
   const camera = useRef<T.OrthographicCamera>(null)
   const room = useRef<ReturnType<typeof makeRoom> | null>(null)
@@ -696,16 +706,27 @@ function Studio({ progress, onFailure, mobile }: Props & { mobile: boolean }) {
     const radius = 12 * Math.cos(elevation)
     cam.position.set(radius * Math.sin(angle), 1.24 + 12 * Math.sin(elevation), radius * Math.cos(angle))
     cam.lookAt(0, 1.24, 0)
+    // The room sits in the middle; wide screens leave bands above and below for the text.
     const start = narrow
-      ? Math.min(size.width / 7.45, (size.height * 0.55) / 6.35)
-      : Math.min((size.width * 0.6) / 6.9, size.height / 6.82)
+      ? Math.min(size.width / 6.9, (size.height * 0.58) / 6.35)
+      : Math.min((size.width * 0.7) / 6.9, (size.height * 0.74) / 6.35)
     const end = narrow
-      ? Math.min(size.width / 7.25, (size.height * 0.62) / 5.52)
-      : Math.min((size.width * 0.645) / 6.92, size.height / 5.97)
+      ? Math.min(size.width / 6.75, (size.height * 0.65) / 5.52)
+      : Math.min((size.width * 0.7) / 6.92, (size.height * 0.76) / 5.52)
     cam.zoom = T.MathUtils.lerp(Math.min(start, end * 0.91), end, t)
-    if (narrow) cam.translateY((-size.height * T.MathUtils.lerp(0.21, 0.155, t)) / cam.zoom)
-    else cam.translateX((-size.width * T.MathUtils.lerp(0.175, 0.15, t)) / cam.zoom)
+    const lift = narrow ? -T.MathUtils.lerp(0.21, 0.155, t) : T.MathUtils.lerp(-0.1, 0.035, t)
+    cam.translateY((size.height * lift) / cam.zoom)
     cam.updateProjectionMatrix()
+
+    const layer = pins.current
+    if (!layer) return
+    layer.dataset.ready = String(p > 0.975)
+    cam.updateMatrixWorld()
+    layer.querySelectorAll<HTMLElement>("[data-pin]").forEach(pin => {
+      spot.set(...spots[pin.dataset.pin!]).project(cam)
+      pin.style.left = (spot.x + 1) * 50 + "%"
+      pin.style.top = (1 - spot.y) * 50 + "%"
+    })
   })
 
   return (

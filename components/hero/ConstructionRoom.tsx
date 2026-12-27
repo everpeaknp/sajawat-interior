@@ -2,10 +2,13 @@
 
 import dynamic from "next/dynamic"
 import Link from "next/link"
-import { Component, useCallback, useState, type ReactNode } from "react"
+import { Component, useCallback, useRef, useState, type ReactNode } from "react"
 import { ArrowDown, ArrowRight } from "lucide-react"
 import { jumpToPosition } from "@/components/page-motion"
 import { useMotionEnabled } from "@/hooks/use-motion-enabled"
+import { ServiceList } from "@/components/services/service-list"
+import { coreServices } from "@/lib/consultation"
+import { ServicePins } from "./ServicePins"
 import { designSteps, roomConfig, useScrollProgress } from "@/hooks/useScrollProgress"
 
 const RoomParts = dynamic(() => import("./RoomParts"), { ssr: false })
@@ -28,6 +31,7 @@ export function ConstructionRoom() {
   const [failed, setFailed] = useState(false)
   const onFailure = useCallback(() => setFailed(true), [])
   const enabled = motion && !failed
+  const pins = useRef<HTMLDivElement>(null)
   const { track, panel, title, cue, guide, step, progress } = useScrollProgress(enabled)
 
   function showStep(preview: number) {
@@ -42,6 +46,7 @@ export function ConstructionRoom() {
       ref={track}
       aria-label="Sajawat Interior room design"
       data-static={failed}
+      className="relative"
       style={{ height: enabled ? roomConfig.scrollVh + "vh" : undefined, background: roomConfig.colors.background }}
     >
       <div
@@ -52,7 +57,7 @@ export function ConstructionRoom() {
           <div className="pointer-events-none absolute inset-0" aria-hidden>
             {enabled ? (
               <RoomBoundary onFailure={onFailure}>
-                <RoomParts progress={progress} onFailure={onFailure} />
+                <RoomParts progress={progress} onFailure={onFailure} pins={pins} />
               </RoomBoundary>
             ) : (
               <div
@@ -89,6 +94,9 @@ export function ConstructionRoom() {
                 <span>Scroll down</span>
                 <ArrowDown size={17} aria-hidden />
               </button>
+              <button type="button" className="room-scroll room-skip" onClick={() => showStep(1)}>
+                Skip to services <ArrowRight size={16} aria-hidden />
+              </button>
             </div>
           )}
           <div
@@ -101,12 +109,21 @@ export function ConstructionRoom() {
             <p className="mt-3 text-base tracking-tight text-muted-foreground md:text-[clamp(1rem,1.5vw,1.65rem)]">
               Designing Better Living
             </p>
+            {enabled && <p className="mt-4 text-sm">Select a point in the room to see a service.</p>}
             <Link href="/contact" className="button-primary mt-5 min-h-12 px-6 md:mt-8">
               Start Your Project <ArrowRight size={17} aria-hidden />
             </Link>
           </div>
+          {enabled && <ServicePins layer={pins} />}
         </div>
       </div>
+      {/* Links to #offerings land on the finished room, where the points are. */}
+      {enabled && <span id="offerings" className="absolute bottom-[calc(100svh-var(--header-height))]" />}
+      {!enabled && (
+        <section id="offerings" aria-label="Services">
+          <ServiceList services={coreServices} />
+        </section>
+      )}
       {!enabled && (
         <section className="site-width section-space" aria-labelledby="design-process">
           <h2 id="design-process" className="section-title">
