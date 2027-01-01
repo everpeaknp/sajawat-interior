@@ -168,7 +168,7 @@ export function ServicesHero() {
               />
               <div
                 className="absolute inset-0 bg-cover bg-center"
-                style={{ backgroundImage: 'url("/images/luxury-living-room.png")' }}
+                style={{ backgroundImage: 'url("/images/work/living-03.jpg")' }}
               />
               <motion.div
                 initial={{ opacity: 0, y: 20 }}

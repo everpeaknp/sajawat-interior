@@ -86,8 +86,8 @@ export function RoomGallery({
   ]
   const roomType = baseRoomHref.replace("/rooms/", "")
   const roomGalleryImages = rooms.find((room) => room.id === roomType)?.galleryImages ?? []
-  const fallbackImages = [...roomGalleryImages, "/design-ideas/nepali-minimalist.jpg", "/design-ideas/mongolian-modern.jpg",
-    "/design-ideas/newari-fusion.jpg", "/design-ideas/nepali-biophilic.jpg"]
+  const fallbackImages = [...roomGalleryImages, "/images/work/living-02.jpg", "/images/work/living-03.jpg",
+    "/images/work/dining-04.jpg", "/images/work/living-01.jpg"]
   const fallbackFor = (index: number) => fallbackImages[index % fallbackImages.length]
   const estimatedPriceRanges: Record<string, readonly [number, number]> = {
     "living-room": [350000, 1200000],
@@ -182,7 +182,7 @@ export function RoomGallery({
         <section data-hero="photo" className="relative isolate flex min-h-[520px] items-end overflow-hidden bg-stone-900 md:min-h-[620px]">
           <div data-depth="hero" className="absolute inset-0 -z-20 h-full w-full">
             <InteriorImage fallback={fallbackFor(0)}
-              src={visibleGallery[0]?.image || "/images/luxury-living-room.png"}
+              src={visibleGallery[0]?.image || "/images/work/living-03.jpg"}
               alt={visibleGallery[0]?.alt || title}
               className="h-full w-full object-cover"
             />

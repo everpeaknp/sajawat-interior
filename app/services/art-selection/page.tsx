@@ -2,11 +2,11 @@ import { FooterSection } from "@/components/sections/footer-section"
 import { AsymmetricGrid } from "@/components/ui/asymmetric-grid"
 
 const artSelectionImages = [
-  "https://images.unsplash.com/photo-1544148103-0773bf10d330?q=80&w=800&auto=format&fit=crop",
-  "https://images.unsplash.com/photo-1578926288207-a90a5366759d?q=80&w=800&auto=format&fit=crop",
-  "https://images.unsplash.com/photo-1547891654-e66ed7ebb968?q=80&w=800&auto=format&fit=crop",
-  "https://images.unsplash.com/photo-1561214115-f2f134cc4912?q=80&w=800&auto=format&fit=crop",
-  "https://images.unsplash.com/photo-1544148103-0773bf10d330?q=80&w=800&auto=format&fit=crop",
+  "/images/work/living-09.jpg",
+  "/images/work/living-07.jpg",
+  "/images/work/living-08.jpg",
+  "/images/work/living-10.jpg",
+  "/images/work/living-09.jpg",
 ]
 
 export default function ArtSelectionPage() {

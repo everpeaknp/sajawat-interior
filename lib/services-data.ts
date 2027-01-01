@@ -25,7 +25,7 @@ export const serviceItems: ServiceItem[] = [
     description: "Transform your home into a sanctuary. Our residential interior design services create personalized spaces that reflect your lifestyle, preferences, and cultural heritage. From cozy apartments to sprawling family homes, we bring warmth and functionality to every room.",
     category: "residential",
     type: "image",
-    src: "/images/luxury-living-room.png",
+    src: "/images/work/living-03.jpg",
     span: "large",
     features: ["Custom Design", "Space Planning", "Color Consultation", "Furniture Selection", "Lighting Design"]
   },
@@ -35,7 +35,7 @@ export const serviceItems: ServiceItem[] = [
     description: "Create productive and inspiring work environments. Our office design services focus on optimizing workflow, enhancing employee well-being, and reflecting your brand identity. From home offices to corporate headquarters, we design spaces that drive success.",
     category: "commercial",
     type: "image",
-    src: "/images/interior-view.png",
+    src: "/images/work/bedroom-05.jpg",
     span: "tall",
     features: ["Ergonomic Design", "Brand Integration", "Collaborative Spaces", "Technology Integration", "Acoustic Solutions"]
   },
@@ -45,7 +45,7 @@ export const serviceItems: ServiceItem[] = [
     description: "Design memorable experiences for your guests. Our hospitality design services create inviting atmospheres that encourage relaxation and social connection. From boutique hotels to cozy cafés, we craft spaces that leave lasting impressions.",
     category: "commercial",
     type: "image",
-    src: "/images/luxury-dining-room.png",
+    src: "/images/work/kitchen-01.jpg",
     span: "wide",
     features: ["Ambience Creation", "Customer Flow Design", "Brand Storytelling", "Sustainable Materials", "Local Art Integration"]
   },
@@ -55,7 +55,7 @@ export const serviceItems: ServiceItem[] = [
     description: "Curate the perfect pieces to complete your space. Our furniture and styling services help you select, arrange, and style furniture and accessories that complement your design vision. From statement pieces to subtle accents, we bring it all together.",
     category: "styling",
     type: "image",
-    src: "/images/luxury-bedroom.png",
+    src: "/images/work/bedroom-01.jpg",
     features: ["Custom Furniture", "Art Selection", "Accessory Styling", "Textile Coordination", "Lighting Fixtures"]
   },
 ]

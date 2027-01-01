@@ -18,7 +18,7 @@ export default async function DesignIdeasStyleGallery({
   if (!firstIdea) notFound()
 
   const galleryItems = ideas.map((idea) => ({
-    image: idea.src || "/images/luxury-living-room.png",
+    image: idea.src || "/images/work/living-03.jpg",
     alt: idea.alt || idea.title,
     category: idea.category,
   }))

@@ -18,13 +18,13 @@ type CaptionPath = {
 
 const panels = [
   {
-    src: "/images/hero-interior-left-1.png",
-    alt: "Warm contemporary living room interior",
+    src: "/images/work/bedroom-03.jpg",
+    alt: "Cream bedroom with a padded headboard",
     position: "outer-left",
   },
   {
-    src: "/images/hero-interior-left-2.png",
-    alt: "Dining table by terrace doors",
+    src: "/images/work/hero-side.jpg",
+    alt: "White television unit with lit shelves and a chandelier",
     position: "inner-left",
   },
   {
@@ -33,13 +33,13 @@ const panels = [
     position: "center",
   },
   {
-    src: "/images/hero-interior-right-1.png",
-    alt: "Pale oak kitchen with stone island",
+    src: "/images/work/kitchen-02.jpg",
+    alt: "Grey kitchen counter with pendant lights",
     position: "inner-right",
   },
   {
-    src: "/images/hero-interior-right-2.png",
-    alt: "Bedroom with a linen duvet in morning light",
+    src: "/images/work/bedroom-01.jpg",
+    alt: "Bedroom with a wave-shaped light above a grey headboard",
     position: "outer-right",
   },
 ] as const;

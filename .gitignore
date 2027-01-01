@@ -31,3 +31,6 @@ next-env.d.ts
 
 # Local consultation enquiries and staff sessions
 /.data/
+
+# source photos and videos (2.5 GB); web copies are in public/
+whatsapp-media/

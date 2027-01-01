@@ -4,7 +4,6 @@ import { ArrowRight, Instagram } from "lucide-react"
 import { FooterSection } from "@/components/sections/footer-section"
 import { InstagramSection } from "@/components/sections/instagram-section"
 import { instagramHandle, instagramUrl } from "@/lib/instagram"
-import { TeamGallery } from "@/app/about/team-gallery"
 
 export default function AboutPage() {
   return (
@@ -26,19 +25,9 @@ export default function AboutPage() {
             </div>
           </div>
           <div data-arrive="frame" className="relative aspect-[5/4] overflow-hidden rounded-xl">
-            <Image src="/images/instagram/primary-bedroom.jpg" alt="Bedroom interior featured by Sajawat Interiors"
+            <Image src="/images/work/bedroom-01.jpg" alt="Bedroom interior featured by Sajawat Interiors"
               fill sizes="(min-width: 768px) 45vw, 90vw" className="object-cover" />
           </div>
-        </section>
-        <section className="site-width section-space" aria-labelledby="team-title">
-          <div className="mb-10 max-w-2xl">
-            <p className="eyebrow mb-4 text-muted-foreground">The people behind the work</p>
-            <h2 id="team-title" className="section-title">Meet our designers</h2>
-            <p className="mt-5 leading-7 text-muted-foreground">
-              Our team brings planning, creativity and practical detail together to shape spaces that feel considered and personal.
-            </p>
-          </div>
-          <TeamGallery />
         </section>
         <InstagramSection />
       </main>

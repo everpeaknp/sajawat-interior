@@ -7,19 +7,19 @@ import { motion } from "framer-motion"
 import { useMotionEnabled } from "@/hooks/use-motion-enabled"
 
 const surfaces = [
-  { name: "Compact Model", price: "NRs 285,000", image: "luxury-living-room",
+  { name: "Compact Model", price: "NRs 285,000", image: "/images/work/living-03.jpg",
     notes: "120 m² · Ivory upholstery, a pale rug and a low oak table.", colours: ["#eceae2", "#d0cabe", "#b19370", "#42413c"] },
-  { name: "Standard Model", price: "NRs 395,000", image: "luxury-dining-room",
+  { name: "Standard Model", price: "NRs 395,000", image: "/images/work/kitchen-01.jpg",
     notes: "180 m² · A solid timber table framed by black mullions.", colours: ["#f1eee6", "#cdc3ae", "#967558", "#272923"] },
-  { name: "Premium Model", price: "NRs 525,000", image: "luxury-bedroom",
+  { name: "Premium Model", price: "NRs 525,000", image: "/images/work/bedroom-01.jpg",
     notes: "250 m² · Linen curtains and chalk walls soften the morning light.", colours: ["#f5f2ec", "#e5dccb", "#c1ad95", "#83664d"] },
-  { name: "Warm Minimal", price: "NRs 460,000", image: "luxury-kitchen",
+  { name: "Warm Minimal", price: "NRs 460,000", image: "/images/work/kitchen-01.jpg",
     notes: "Light stone counters over flat oak cabinet fronts.", colours: ["#ede7d9", "#caba9c", "#ac957d", "#677254"] },
   { name: "Earth & Stone", price: "NRs 485,000", image: "rusted-metal",
     notes: "Weathered steel panels with a deep red patina.", colours: ["#c87e4b", "#a54d28", "#713820", "#37271f"] },
-  { name: "Light & Line", price: "NRs 560,000", image: "luxury-living-room-white-wall",
+  { name: "Light & Line", price: "NRs 560,000", image: "/images/work/living-02.jpg",
     notes: "Dark window frames against plaster and walnut.", colours: ["#f7f5ee", "#ccd4d5", "#865f48", "#35312d"] },
-  { name: "Signature Model", price: "NRs 650,000", image: "interior-view",
+  { name: "Signature Model", price: "NRs 650,000", image: "/images/work/bedroom-05.jpg",
     notes: "Sheer curtains against deep brown wall panels.", colours: ["#ebd1b0", "#b07747", "#765039", "#342721"] },
 ]
 
@@ -77,7 +77,7 @@ export function CollectionSection() {
             onClick={() => setSelected(selected === index ? null : index)}
             className="group snap-start text-left focus-visible:-outline-offset-2">
             <div className="relative aspect-[4/5] overflow-hidden bg-(--paper)">
-              <Image src={`/images/${surface.image}.png`} alt="" fill
+              <Image src={surface.image} alt="" fill
                 sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 85vw"
                 className="object-cover transition-transform duration-700 group-hover:scale-105" />
               <div className="absolute inset-x-0 bottom-0 flex h-[20%]" aria-hidden>

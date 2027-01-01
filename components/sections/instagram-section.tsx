@@ -1,7 +1,8 @@
-import Image from "next/image"
+import Link from "next/link"
 import { ArrowRight, Instagram, Music2 } from "lucide-react"
 import { instagramUrl, studioPosts } from "@/lib/instagram"
 import { tiktokUrl } from "@/lib/social"
+import { StudioVideo } from "./studio-video"
 
 const socials = [
   { name: "Instagram", url: instagramUrl, Icon: Instagram },
@@ -34,20 +35,17 @@ export function InstagramSection() {
         {/* Swipeable row on phones; three staggered columns from tablet up. */}
         <ul className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 sm:grid sm:grid-cols-3 sm:items-start sm:overflow-visible sm:pb-0 lg:gap-5">
           {studioPosts.map((post, index) => (
-            <li key={post.url} className={`w-[72%] shrink-0 snap-start sm:w-auto ${index === 1 ? "sm:mt-14" : ""}`}>
-              <a href={post.url} target="_blank" rel="noopener noreferrer"
-                aria-label={`View ${post.title} on Instagram`} className="group block">
-                <span className="relative block aspect-[9/14] overflow-hidden bg-stone-100">
-                  <Image src={post.image} alt={post.alt} fill sizes="(max-width: 639px) 72vw, (max-width: 1023px) 30vw, 300px"
-                    className="object-cover motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-105" />
+            <li key={post.href} className={`w-[72%] shrink-0 snap-start sm:w-auto ${index === 1 ? "sm:mt-14" : ""}`}>
+              <div className="relative aspect-[9/14] overflow-hidden bg-stone-100">
+                <StudioVideo src={post.video} poster={post.poster} title={post.title} />
+              </div>
+              <Link href={post.href}
+                className="group mt-4 flex items-center justify-between gap-3 text-sm font-medium">
+                {post.title}
+                <span className="grid size-9 shrink-0 place-items-center border border-black/15 transition-colors group-hover:border-[#e99816] group-hover:bg-[#e99816] group-hover:text-white">
+                  <ArrowRight size={16} aria-hidden />
                 </span>
-                <span className="mt-4 flex items-center justify-between gap-3 text-sm font-medium">
-                  {post.title}
-                  <span className="grid size-9 shrink-0 place-items-center border border-black/15 transition-colors group-hover:border-[#e99816] group-hover:bg-[#e99816] group-hover:text-white">
-                    <ArrowRight size={16} aria-hidden />
-                  </span>
-                </span>
-              </a>
+              </Link>
             </li>
           ))}
         </ul>

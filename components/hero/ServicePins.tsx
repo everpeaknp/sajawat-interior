@@ -1,6 +1,6 @@
 "use client"
 
-import { useRef, useState, type RefObject } from "react"
+import { useEffect, useRef, useState, type PointerEvent, type RefObject } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight, X } from "lucide-react"
@@ -11,8 +11,20 @@ export function ServicePins({ layer }: { layer: RefObject<HTMLDivElement | null>
   const [picked, setPicked] = useState<string | null>(null)
   const opener = useRef<HTMLButtonElement | null>(null)
   const service = coreServices.find(item => item.id === picked)
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
+  useEffect(() => () => clearTimeout(timer.current), [])
+
+  // Mouse hover only; touch and keyboard open a card with a tap or Enter.
+  // The waits stop points passed on the way to the card from taking over.
+  function hover(event: PointerEvent, next: string | null, wait: number) {
+    if (event.pointerType !== "mouse") return
+    clearTimeout(timer.current)
+    timer.current = setTimeout(() => setPicked(next), wait)
+  }
+  const stay = () => clearTimeout(timer.current)
 
   function close() {
+    stay()
     setPicked(null)
     opener.current?.focus()
   }
@@ -23,14 +35,17 @@ export function ServicePins({ layer }: { layer: RefObject<HTMLDivElement | null>
       {coreServices.map((item, index) => (
         <button key={item.id} type="button" data-pin={item.id} className="room-pin"
           aria-pressed={item.id === picked} aria-label={item.title}
-          onClick={event => { opener.current = event.currentTarget; setPicked(item.id) }}>
+          onPointerEnter={event => { opener.current = event.currentTarget; hover(event, item.id, 120) }}
+          onPointerLeave={event => hover(event, null, 600)}
+          onClick={event => { stay(); opener.current = event.currentTarget; setPicked(item.id) }}>
           <i aria-hidden>{index + 1}</i>
           <span aria-hidden>{item.title}</span>
         </button>
       ))}
 
       {service && (
-        <aside key={service.id} className="room-card" aria-labelledby="room-card-title" data-lenis-prevent>
+        <aside key={service.id} className="room-card" aria-labelledby="room-card-title" data-lenis-prevent
+          onPointerEnter={stay} onPointerLeave={event => hover(event, null, 600)}>
           <button type="button" className="room-card-close" aria-label="Close" onClick={close}><X size={18} /></button>
           <div className="room-card-photo">
             <Image src={service.image} alt="" fill sizes="(orientation: portrait) 92vw, 26rem" />

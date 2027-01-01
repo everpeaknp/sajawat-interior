@@ -8,25 +8,25 @@ const designers = [
     name: "Aarav Sharma",
     role: "Lead Designer",
     description: "Aarav is a visionary designer with over 10 years of experience in creating stunning residential and commercial spaces. His innovative approach blends modern aesthetics with functional design.",
-    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=600&auto=format&fit=crop",
+    image: "/images/work/living-03.jpg",
   },
   {
     name: "Priya Gurung",
     role: "Architectural Specialist",
     description: "Priya brings a wealth of knowledge in sustainable and biophilic design, ensuring every space feels natural and breathable. Her designs seamlessly integrate nature with modern living.",
-    image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=600&auto=format&fit=crop",
+    image: "/images/work/living-06.jpg",
   },
   {
     name: "Siddharth Thapa",
     role: "Design Director",
     description: "An expert in contemporary fusion, Siddharth transforms ordinary rooms into luxurious, cutting-edge living environments. His work has been featured in leading design publications.",
-    image: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=600&auto=format&fit=crop",
+    image: "/images/work/living-08.jpg",
   },
   {
     name: "Anita Rai",
     role: "Interior Consultant",
     description: "Anita specializes in creating warm, inviting spaces that reflect her clients' personalities. Her attention to detail and personalized approach ensures every project tells a unique story.",
-    image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=600&auto=format&fit=crop",
+    image: "/images/work/living-09.jpg",
   },
 ];
 

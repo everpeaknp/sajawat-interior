@@ -9,10 +9,10 @@ export function GallerySection() {
   const rafRef = useRef<number | null>(null);
 
   const images = [
-    { src: "/images/luxury-living-room.png", alt: "Luxury living room interior" },
-    { src: "/images/luxury-dining-room.png", alt: "Luxury dining room interior" },
-    { src: "/images/luxury-bedroom.png", alt: "Luxury bedroom interior" },
-    { src: "/images/luxury-kitchen.png", alt: "Luxury kitchen interior" },
+    { src: "/images/work/living-03.jpg", alt: "Luxury living room interior" },
+    { src: "/images/work/kitchen-01.jpg", alt: "Luxury dining room interior" },
+    { src: "/images/work/bedroom-01.jpg", alt: "Luxury bedroom interior" },
+    { src: "/images/work/kitchen-01.jpg", alt: "Luxury kitchen interior" },
   ];
 
   const updateTransform = useCallback(() => {

@@ -11,28 +11,28 @@ const workflowSteps = [
     title: "DISCOVER",
     shortTitle: "DISCOVER",
     description: "We begin with a deep dive into your vision, lifestyle needs, and personal aesthetic. Understanding the human experience within the space is our first priority.",
-    image: "/design-ideas/newari-fusion.jpg",
+    image: "/images/work/dining-04.jpg",
   },
   {
     id: "02",
     title: "DESIGN",
     shortTitle: "DESIGN",
     description: "Our experts craft a bespoke design plan, meticulously curating materials, spatial layouts, and architectural nuances tailored exclusively for you.",
-    image: "/design-ideas/mongolian-modern.jpg",
+    image: "/images/work/living-03.jpg",
   },
   {
     id: "03",
     title: "VISUALIZE",
     shortTitle: "VISUALIZE",
     description: "Experience your future space before it's built. We produce high-fidelity 3D renderings and immersive virtual walkthroughs with perfect lighting.",
-    image: "/design-ideas/nepali-minimalist.jpg",
+    image: "/images/work/living-02.jpg",
   },
   {
     id: "04",
     title: "DELIVER",
     shortTitle: "DELIVER",
     description: "Our skilled craftsmen and project managers bring the vision to life, ensuring flawless execution down to the finest architectural detail.",
-    image: "/design-ideas/nepali-rustic.jpg",
+    image: "/images/work/living-05.jpg",
   },
 ];
 

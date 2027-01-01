@@ -20,7 +20,7 @@ function ideaLinks(category: string) {
 
 const navigation: NavItem[] = [
   {
-    label: "Rooms", href: "/rooms", overview: "Explore all rooms", image: "/images/luxury-living-room.png",
+    label: "Rooms", href: "/rooms", overview: "Explore all rooms", image: "/images/work/living-03.jpg",
     columns: [
       { heading: "Living & dining", links: roomLinks(["living-room", "family-room", "kitchen", "dining-room", "lounge"]) },
       { heading: "Private spaces", links: roomLinks(["bedroom", "master-suite", "kids-room", "bathroom", "guest-bedroom"]) },
@@ -28,18 +28,18 @@ const navigation: NavItem[] = [
     ],
   },
   {
-    label: "Services", href: "/services", overview: "All services", image: "/images/hero-interior-right-1.png",
+    label: "Services", href: "/services", overview: "All services", image: "/images/work/kitchen-01.jpg",
     columns: [
       { heading: "Interiors", links: [
-        { label: "Modular kitchens", href: "/rooms/kitchen", image: "/images/luxury-kitchen.png" },
-        { label: "Bedroom design", href: "/rooms/bedroom", image: "/images/instagram/primary-bedroom.jpg" },
-        { label: "Renovation", href: "/contact?service=renovation", image: "/images/studio/site-visit.webp" },
-        { label: "Complete interiors", href: "/contact?service=turnkey-interiors", image: "/images/instagram/bedside.jpg" },
+        { label: "Modular kitchens", href: "/rooms/kitchen", image: "/images/work/kitchen-01.jpg" },
+        { label: "Bedroom design", href: "/rooms/bedroom", image: "/images/work/bedroom-01.jpg" },
+        { label: "Renovation", href: "/contact?service=renovation", image: "/images/work/living-05.jpg" },
+        { label: "Complete interiors", href: "/contact?service=turnkey-interiors", image: "/images/work/bedroom-03.jpg" },
       ] },
       { heading: "Design & styling", links: [
-        { label: "Space planning", href: "/services/space-planning", image: "/images/hero-interior-left-2.png" },
-        { label: "Custom furniture", href: "/services/custom-design", image: "/images/instagram/wardrobe.jpg" },
-        { label: "Furniture styling", href: "/services/furniture-styling", image: "/images/instagram/timber-seating.jpg" },
+        { label: "Space planning", href: "/services/space-planning", image: "/images/work/dining-04.jpg" },
+        { label: "Custom furniture", href: "/services/custom-design", image: "/images/work/dressing-01.jpg" },
+        { label: "Furniture styling", href: "/services/furniture-styling", image: "/images/work/living-03.jpg" },
       ] },
       { heading: "Plan your project", links: [
         { label: "Room design", href: "/services#timing" },
@@ -50,7 +50,7 @@ const navigation: NavItem[] = [
     ],
   },
   {
-    label: "Design Ideas", href: "/design-ideas", overview: "All design ideas", image: "/design-ideas/nepali-biophilic.jpg",
+    label: "Design Ideas", href: "/design-ideas", overview: "All design ideas", image: "/images/work/living-01.jpg",
     columns: [
       { heading: "Mood boards", links: ideaLinks("mood") },
     ],

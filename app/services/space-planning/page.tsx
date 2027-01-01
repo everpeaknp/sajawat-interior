@@ -2,12 +2,12 @@ import { FooterSection } from "@/components/sections/footer-section"
 import { AsymmetricGrid } from "@/components/ui/asymmetric-grid"
 
 const spacePlanningImages = [
-  "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=800&auto=format&fit=crop",
-  "https://images.unsplash.com/photo-1497215728101-856f4ea42174?q=80&w=800&auto=format&fit=crop",
-  "https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?q=80&w=800&auto=format&fit=crop",
-  "https://images.unsplash.com/photo-1505693314120-0d443867891c?q=80&w=800&auto=format&fit=crop",
-  "https://images.unsplash.com/photo-1524758631624-e2822e304c36?q=80&w=800&auto=format&fit=crop",
-  "https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?q=80&w=800&auto=format&fit=crop",
+  "/images/work/bedroom-02.jpg",
+  "/images/work/living-08.jpg",
+  "/images/work/living-01.jpg",
+  "/images/work/bedroom-01.jpg",
+  "/images/work/living-09.jpg",
+  "/images/work/living-06.jpg",
 ]
 
 export default function SpacePlanningPage() {

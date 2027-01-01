@@ -19,7 +19,7 @@ const designerCities: CardItem[] = [
     description:
       "The heart of Nepal's design scene, featuring traditional Newari architecture blended with modern contemporary elements.",
     imgSrc:
-      "https://images.unsplash.com/photo-1599406898422-3e0065590ccb?q=80&w=800&auto=format&fit=crop",
+      "/images/work/living-02.jpg",
     icon: <MapPin size={24} />,
     linkHref: "/design-ideas?tab=location&city=kathmandu",
   },
@@ -29,7 +29,7 @@ const designerCities: CardItem[] = [
     description:
       "Lakeside serenity meets modern design, with architects creating spaces that harmonize with the stunning mountain backdrop.",
     imgSrc:
-      "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?q=80&w=800&auto=format&fit=crop",
+      "/images/work/living-03.jpg",
     icon: <Mountain size={24} />,
     linkHref: "/design-ideas?tab=location&city=pokhara",
   },
@@ -39,7 +39,7 @@ const designerCities: CardItem[] = [
     description:
       "Ancient city known for its exquisite craftsmanship and traditional artistry, home to some of Nepal's finest heritage designers.",
     imgSrc:
-      "https://images.unsplash.com/photo-1564507592333-c60657eea523?q=80&w=800&auto=format&fit=crop",
+      "/images/work/living-05.jpg",
     icon: <Building size={24} />,
     linkHref: "/design-ideas?tab=location&city=lalitpur",
   },
@@ -49,7 +49,7 @@ const designerCities: CardItem[] = [
     description:
       "Medieval architecture and timeless design principles inspire contemporary interior spaces with rich cultural heritage.",
     imgSrc:
-      "https://images.unsplash.com/photo-1548013146-72479768bada?q=80&w=800&auto=format&fit=crop",
+      "/images/work/living-06.jpg",
     icon: <Star size={24} />,
     linkHref: "/design-ideas?tab=location&city=bhaktapur",
   },
@@ -59,7 +59,7 @@ const designerCities: CardItem[] = [
     description:
       "Nature-inspired designs incorporating sustainable materials and biophilic elements that bring the outdoors inside.",
     imgSrc:
-      "https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=800&auto=format&fit=crop",
+      "/images/work/living-07.jpg",
     icon: <Trees size={24} />,
     linkHref: "/design-ideas?tab=location&city=chitwan",
   },
@@ -69,7 +69,7 @@ const designerCities: CardItem[] = [
     description:
       "Waterfront properties and lakeside retreats designed to maximize natural light and stunning panoramic views.",
     imgSrc:
-      "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?q=80&w=800&auto=format&fit=crop",
+      "/images/work/living-08.jpg",
     icon: <Waves size={24} />,
     linkHref: "/design-ideas?tab=location&city=pokhara-lakeside",
   },
@@ -79,7 +79,7 @@ const designerCities: CardItem[] = [
     description:
       "Hill station designs featuring cozy interiors, fireplaces, and spaces optimized for relaxation and mountain views.",
     imgSrc:
-      "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=800&auto=format&fit=crop",
+      "/images/work/living-09.jpg",
     icon: <Sun size={24} />,
     linkHref: "/design-ideas?tab=location&city=nagarkot",
   },
@@ -89,7 +89,7 @@ const designerCities: CardItem[] = [
     description:
       "Eastern Nepal's design hub featuring multicultural influences and innovative approaches to modern interior architecture.",
     imgSrc:
-      "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=800&auto=format&fit=crop",
+      "/images/work/living-10.jpg",
     icon: <Building2 size={24} />,
     linkHref: "/design-ideas?tab=location&city=dharan",
   },

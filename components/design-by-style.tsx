@@ -19,7 +19,7 @@ const designStyles: CardItem[] = [
     description:
       "Clean lines, neutral colors, and sophisticated minimalism create spaces that feel both contemporary and timeless.",
     imgSrc:
-      "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=800&auto=format&fit=crop",
+      "/images/work/living-06.jpg",
     icon: <Home size={24} />,
     linkHref: "/design-ideas?tab=style&style=modern",
   },
@@ -29,7 +29,7 @@ const designStyles: CardItem[] = [
     description:
       "Classic elegance with rich textures, warm colors, and timeless elements that bring comfort and sophistication to any space.",
     imgSrc:
-      "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=800&auto=format&fit=crop",
+      "/images/work/bedroom-03.jpg",
     icon: <Gem size={24} />,
     linkHref: "/design-ideas?tab=style&style=traditional",
   },
@@ -39,7 +39,7 @@ const designStyles: CardItem[] = [
     description:
       "Current design trends blended with comfort and functionality for fresh, modern living spaces that reflect today's lifestyle.",
     imgSrc:
-      "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&w=800&auto=format&fit=crop",
+      "/images/work/bedroom-01.jpg",
     icon: <Sparkles size={24} />,
     linkHref: "/design-ideas?tab=style&style=contemporary",
   },
@@ -49,7 +49,7 @@ const designStyles: CardItem[] = [
     description:
       "Less is more with decluttered spaces, simple forms, and a focus on essential elements that create calm, organized environments.",
     imgSrc:
-      "https://images.unsplash.com/photo-1507089947368-19c1da9775ae?q=80&w=800&auto=format&fit=crop",
+      "/images/work/living-08.jpg",
     icon: <Compass size={24} />,
     linkHref: "/design-ideas?tab=style&style=minimalist",
   },
@@ -59,7 +59,7 @@ const designStyles: CardItem[] = [
     description:
       "Raw materials, exposed elements, and urban aesthetics create bold, edgy spaces with character and modern appeal.",
     imgSrc:
-      "https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?q=80&w=800&auto=format&fit=crop",
+      "/images/work/living-09.jpg",
     icon: <Building2 size={24} />,
     linkHref: "/design-ideas?tab=style&style=industrial",
   },
@@ -69,7 +69,7 @@ const designStyles: CardItem[] = [
     description:
       "Simple, functional designs with natural materials, light colors, and cozy elements that create warm, inviting spaces.",
     imgSrc:
-      "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?q=80&w=800&auto=format&fit=crop",
+      "/images/work/living-10.jpg",
     icon: <Leaf size={24} />,
     linkHref: "/design-ideas?tab=style&style=scandinavian",
   },
@@ -79,7 +79,7 @@ const designStyles: CardItem[] = [
     description:
       "Eclectic, free-spirited designs with vibrant colors, patterns, and global influences that create unique, personalized spaces.",
     imgSrc:
-      "https://images.unsplash.com/photo-1524758631624-e2822e304c36?q=80&w=800&auto=format&fit=crop",
+      "/images/work/living-11.jpg",
     icon: <Palette size={24} />,
     linkHref: "/design-ideas?tab=style&style=bohemian",
   },
@@ -89,7 +89,7 @@ const designStyles: CardItem[] = [
     description:
       "Light, airy designs inspired by the sea with soft colors, natural textures, and relaxed vibes for a beach-inspired atmosphere.",
     imgSrc:
-      "https://images.unsplash.com/photo-1493809842364-78817add7ffb?q=80&w=800&auto=format&fit=crop",
+      "/images/work/living-01.jpg",
     icon: <Globe size={24} />,
     linkHref: "/design-ideas?tab=style&style=coastal",
   },

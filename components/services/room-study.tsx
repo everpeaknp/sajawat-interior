@@ -74,7 +74,7 @@ export function RoomStudy() {
   return (
     <div className="relative isolate overflow-hidden bg-white">
       <div className="relative aspect-[4/3] w-full" ref={frame}>
-        <Image src="/design-ideas/mongolian-modern.jpg" alt="Living room with timber ceiling and woven textiles"
+        <Image src="/images/work/living-03.jpg" alt="Living room with timber ceiling and woven textiles"
           priority fill sizes="(min-width: 768px) 46vw, 90vw" className="object-cover" />
         <div ref={drawing} className="absolute inset-0" style={{ clipPath: "inset(0 100% 0 0)" }}>
           <RoomDrawing />

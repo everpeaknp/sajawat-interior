@@ -39,7 +39,7 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
     <>
       <main className="site-width min-h-[85svh] pb-20 pt-[calc(var(--header-height)+1.5rem)] md:pb-28 md:pt-[calc(var(--header-height)+2.5rem)]">
         <section className="relative isolate flex min-h-52 items-center gap-4 overflow-hidden rounded-2xl bg-stone-800 px-5 py-10 text-white sm:gap-7 sm:px-10 md:min-h-64 lg:px-14">
-          <Image src="/images/hero-interior-left-1.png" alt="" fill sizes="(max-width: 1376px) 90vw, 1240px"
+          <Image src="/images/work/living-01.jpg" alt="" fill sizes="(max-width: 1376px) 90vw, 1240px"
             className="absolute inset-0 -z-20 object-cover object-[center_59%]" />
           <div className="absolute inset-0 -z-10 bg-linear-to-r from-[#241d16]/90 via-[#241d16]/60 to-black/10 max-sm:to-black/40" />
           <span aria-hidden className="grid size-16 shrink-0 place-items-center rounded-full bg-[#faf5ed] text-2xl tracking-tight text-[#6d5034] sm:size-24 sm:text-4xl">
@@ -74,7 +74,7 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
             <ProfileDetails key={customer.id} customer={customer} />
             <Link href={style ? "/design-ideas/style/" + style.style : "/design-ideas"}
               className="group relative isolate flex min-h-72 items-end justify-between gap-3 overflow-hidden rounded-2xl bg-stone-800 p-7 text-white sm:p-9">
-              <Image src={style?.src ?? "/design-ideas/nepali-minimalist.jpg"} alt="" fill sizes="(min-width: 1024px) 440px, 90vw"
+              <Image src={style?.src ?? "/images/work/living-02.jpg"} alt="" fill sizes="(min-width: 1024px) 440px, 90vw"
                 className="-z-20 object-cover transition-transform duration-700 motion-safe:group-hover:scale-105" />
               <div className="absolute inset-0 -z-10 bg-linear-to-t from-black/85 via-black/20 to-transparent" />
               <div>

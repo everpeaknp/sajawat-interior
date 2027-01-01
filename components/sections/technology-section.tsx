@@ -8,10 +8,10 @@ import { motion, useMotionValueEvent, useScroll, useTransform, type MotionValue 
 import { useMotionEnabled } from "@/hooks/use-motion-enabled"
 
 const rooms = [
-  { id: "living-room", name: "Living room", title: "A seat by the window." },
-  { id: "dining-room", name: "Dining room", title: "At the table." },
-  { id: "bedroom", name: "Bedroom", title: "Morning light." },
-  { id: "kitchen", name: "Kitchen", title: "Around the island." },
+  { id: "living-room", name: "Living room", title: "A seat by the window.", image: "/images/work/living-01.jpg" },
+  { id: "dining-room", name: "Dining room", title: "At the table.", image: "/images/work/dining-01.jpg" },
+  { id: "bedroom", name: "Bedroom", title: "Morning light.", image: "/images/work/bedroom-04.jpg" },
+  { id: "kitchen", name: "Kitchen", title: "Around the island.", image: "/images/work/kitchen-01.jpg" },
 ]
 
 function RoomFrame({ index, progress }: { index: number; progress: MotionValue<number> }) {
@@ -26,7 +26,7 @@ function RoomFrame({ index, progress }: { index: number; progress: MotionValue<n
   return (
     <>
       <motion.div className="absolute inset-0" style={{ opacity: index === 0 ? 1 : fade, scale }} aria-hidden>
-        <Image src={`/images/luxury-${room.id}.png`} fill alt="" sizes="100vw" className="object-cover" />
+        <Image src={room.image} fill alt="" sizes="100vw" className="object-cover" />
       </motion.div>
       <motion.p aria-hidden style={{ opacity: text, y }}
         className="absolute inset-0 z-10 grid place-items-center px-4 text-center text-[clamp(min(8.8vw,2.75rem),6.5vw,6.5rem)] leading-[1.05] tracking-[-.045em] text-balance">
@@ -70,7 +70,7 @@ export function TechnologySection() {
         <div className="grid">
           {rooms.map(room => (
             <Link key={room.id} className="relative flex aspect-[4/3] items-end" href={"/rooms/" + room.id}>
-              <Image src={`/images/luxury-${room.id}.png`} fill alt="" sizes="(min-width: 640px) 50vw, 100vw" className="object-cover" />
+              <Image src={room.image} fill alt="" sizes="(min-width: 640px) 50vw, 100vw" className="object-cover" />
               <span className="relative flex w-full items-center justify-between bg-linear-to-t from-black/75 p-7 text-xl">
                 {room.name}<ArrowRight size={18} />
               </span>

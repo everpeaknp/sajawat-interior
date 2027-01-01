@@ -8,7 +8,7 @@ export function TestimonialsSection() {
       {/* About Image with Text Overlay */}
       <div className="relative aspect-[16/9] w-full">
         <Image
-          src="/images/luxury-living-room.png"
+          src="/images/work/living-03.jpg"
           alt="Luxury residential interior designed by Sajawat"
           fill
           className="object-cover"

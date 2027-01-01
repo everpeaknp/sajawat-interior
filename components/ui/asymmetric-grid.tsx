@@ -3,18 +3,18 @@ import { cn } from "@/lib/utils"
 
 const collections = {
   home: [
-    "/design-ideas/nepali-minimalist.jpg", "/images/luxury-dining-room.png",
-    "/images/hero-interior-right-1.png", "/design-ideas/mongolian-modern.jpg",
-    "/images/luxury-bedroom.png", "/images/hero-interior-left-1.png",
+    "/images/work/living-02.jpg", "/images/work/kitchen-01.jpg",
+    "/images/work/kitchen-01.jpg", "/images/work/living-03.jpg",
+    "/images/work/bedroom-01.jpg", "/images/work/living-01.jpg",
   ],
   hospitality: [
-    "/images/rooms/cafe-1.jpeg", "/images/rooms/restaurant-1.jpeg",
-    "/images/rooms/cafe-2.jpeg", "/images/rooms/restaurant-2.jpeg",
+    "/images/work/dining-01.jpg", "/images/work/kitchen-03.jpg",
+    "/images/work/kitchen-07.jpg", "/images/work/kitchen-09.jpg",
   ],
   workspace: [
-    "/images/rooms/office-space-1.jpeg", "/images/rooms/home-office-1.jpeg",
-    "/images/rooms/home-office-2.jpeg", "/images/rooms/office-space-2.jpeg",
-    "/images/hero-interior-left-2.png", "/design-ideas/nepali-minimalist.jpg", "/images/luxury-dining-room.png",
+    "/images/work/living-10.jpg", "/images/work/living-11.jpg",
+    "/images/work/living-05.jpg", "/images/work/living-06.jpg",
+    "/images/work/dining-04.jpg", "/images/work/living-02.jpg", "/images/work/kitchen-01.jpg",
   ],
 }
 

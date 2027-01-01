@@ -26,10 +26,10 @@ export function RoomsHero() {
 
   return (
     <section data-hero="photo" className="relative isolate overflow-hidden bg-neutral-950 text-white">
-      <video ref={video} preload="none" poster="/design-ideas/nepali-minimalist.jpg" loop muted playsInline
+      <video ref={video} preload="none" poster="/videos/rooms-tour.jpg" loop muted playsInline
         onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}
         className="absolute inset-0 size-full object-cover" aria-hidden>
-        <source src="/videos/rooms-hero.mp4" type="video/mp4" />
+        <source src="/videos/rooms-tour.mp4" type="video/mp4" />
       </video>
       <div className="absolute inset-0 bg-linear-to-t from-black/75 via-black/25 to-transparent" />
       <div className="relative site-width flex min-h-[32rem] flex-col justify-end pb-12 pt-32 md:min-h-[min(75svh,48rem)] md:pb-16">

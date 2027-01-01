@@ -2,12 +2,12 @@ import { FooterSection } from "@/components/sections/footer-section"
 import { AsymmetricGrid } from "@/components/ui/asymmetric-grid"
 
 const hospitalityCafeImages = [
-  "https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=800&auto=format&fit=crop",
-  "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=800&auto=format&fit=crop",
-  "https://images.unsplash.com/photo-1559925393-8be0ec4767c8?q=80&w=800&auto=format&fit=crop",
-  "https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=800&auto=format&fit=crop",
-  "https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=800&auto=format&fit=crop",
-  "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=800&auto=format&fit=crop",
+  "/images/work/dining-03.jpg",
+  "/images/work/kitchen-07.jpg",
+  "/images/work/dining-04.jpg",
+  "/images/work/kitchen-02.jpg",
+  "/images/work/dining-03.jpg",
+  "/images/work/kitchen-07.jpg",
 ]
 
 export default function HospitalityCafePage() {

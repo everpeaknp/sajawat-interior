@@ -109,7 +109,7 @@ export function ConstructionRoom() {
             <p className="mt-3 text-base tracking-tight text-muted-foreground md:text-[clamp(1rem,1.5vw,1.65rem)]">
               Designing Better Living
             </p>
-            {enabled && <p className="mt-4 text-sm">Select a point in the room to see a service.</p>}
+            {enabled && <p className="mt-4 text-sm">Point at or tap a number in the room to see a service.</p>}
             <Link href="/contact" className="button-primary mt-5 min-h-12 px-6 md:mt-8">
               Start Your Project <ArrowRight size={17} aria-hidden />
             </Link>

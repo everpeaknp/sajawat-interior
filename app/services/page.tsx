@@ -24,18 +24,18 @@ export default function ServicesPage() {
       <main className="services-overview bg-white">
         <ConstructionRoom />
 
-        <section id="field-visit" aria-labelledby="visit-title" className={styles.visit}>
+        <section id="field-visit" aria-labelledby="visit-title" className={`site-width section-space ${styles.visit}`}>
           <div className={styles.visitPhoto}>
-            <Image src="/images/studio/site-visit.webp" alt="A designer holding a floor plan inside an unfinished room"
-              fill sizes="100vw" />
-            <div className={`site-width ${styles.visitHead}`}>
+            <Image src="/images/work/living-01.jpg" alt="A finished living room with a corner sofa and chandelier"
+              fill sizes="(min-width: 80rem) 1280px, 100vw" />
+            <div className={styles.visitHead}>
               <h2 id="visit-title">Site visits</h2>
               <Link href="/contact?visit=1" className={styles.primary}>
                 Request a visit <ArrowRight size={16} aria-hidden />
               </Link>
             </div>
           </div>
-          <ol className={`site-width ${styles.visitSteps}`}>
+          <ol className={styles.visitSteps}>
             {visitSteps.map(([title, detail], index) => (
               <li key={title}>
                 <span aria-hidden>{index + 1}</span>

@@ -9,19 +9,40 @@ import styles from "./design.module.css"
 
 type Shot = { src: string; title: string; href?: string }
 
-const studio: Shot[] = [
-  { src: "/images/instagram/primary-bedroom.jpg", title: "Backlit stone headboard" },
-  { src: "/images/instagram/wardrobe.jpg", title: "Fitted wardrobe and mirror" },
-  { src: "/images/instagram/timber-seating.jpg", title: "Timber living room seating" },
-  { src: "/images/instagram/vanity.jpg", title: "Dressing vanity" },
-  { src: "/images/instagram/upholstered-bed.jpg", title: "Upholstered bed and side lights" },
-  { src: "/images/instagram/bedside.jpg", title: "Bedroom with warm lighting" },
+const photos: Shot[] = [
+  { src: "/images/work/living-01.jpg", title: "Living room with a lit display wall and leaf-pattern rug" },
+  { src: "/images/work/bedroom-01.jpg", title: "Bedroom with a wave-shaped light above a grey headboard" },
+  { src: "/images/work/kitchen-01.jpg", title: "White kitchen with a granite island and black hood" },
+  { src: "/images/work/dining-01.jpg", title: "Double-height dining room with a glass gallery" },
+  { src: "/images/work/dressing-01.jpg", title: "Dressing area with a glass wardrobe and round mirror" },
+  { src: "/images/work/living-02.jpg", title: "Long living room with a stepped ceiling and timber coffee tables" },
+  { src: "/images/work/bedroom-02.jpg", title: "Bed below a lit marble headboard panel" },
+  { src: "/images/work/kitchen-02.jpg", title: "Grey kitchen counter with pendant lights" },
+  { src: "/images/work/dining-03.jpg", title: "Dining table below a hanging chandelier" },
+  { src: "/images/work/dressing-04.jpg", title: "Floating dresser with a round mirror" },
+  { src: "/images/work/living-03.jpg", title: "Living room with brown sofas and a layered ceiling" },
+  { src: "/images/work/bedroom-03.jpg", title: "Cream bedroom with a padded headboard" },
+  { src: "/images/work/kitchen-03.jpg", title: "Granite counter under brass pendant lights" },
+  { src: "/images/work/dining-04.jpg", title: "Staircase with lit steps beside the dining table" },
+  { src: "/images/work/living-05.jpg", title: "Timber display unit with warm shelf lighting" },
+  { src: "/images/work/bedroom-04.jpg", title: "Timber wardrobe and round backlit mirror" },
+  { src: "/images/work/kitchen-07.jpg", title: "Brown kitchen with an island" },
+  { src: "/images/work/living-06.jpg", title: "Timber-framed sofas on a marble floor under an orange-lit ceiling" },
+  { src: "/images/work/bedroom-05.jpg", title: "Channelled headboard against fluted wall panels" },
+  { src: "/images/work/kitchen-09.jpg", title: "White kitchen with a granite worktop" },
+  { src: "/images/work/living-07.jpg", title: "Living room with grey sofas and a timber media wall" },
+  { src: "/images/work/bedroom-11.jpg", title: "Bedroom with a cove-lit ceiling" },
+  { src: "/images/work/living-08.jpg", title: "Living room with dark sofas and a chandelier" },
+  { src: "/images/work/living-09.jpg", title: "Living room with a chandelier and fluted timber television wall" },
+  { src: "/images/work/living-10.jpg", title: "Open living and kitchen space with a marble floor" },
+  { src: "/images/work/living-11.jpg", title: "Backlit television wall with white cabinets" },
 ]
-const ideas: Shot[] = designIdeasItems.map(item => ({ src: item.src!, title: item.title, href: "/design-ideas/" + item.id }))
 
-// Alternate studio photos with ideas so tall and wide pictures mix down each column.
-const shots = ideas.flatMap((idea, index) => (studio[index] ? [studio[index], idea] : [idea]))
-  .filter((shot, index, all) => all.findIndex(other => other.src === shot.src) === index)
+// A photo that belongs to a design idea links to it.
+const shots = photos.map(photo => {
+  const idea = designIdeasItems.find(item => item.src === photo.src)
+  return idea ? { ...photo, href: "/design-ideas/" + idea.id } : photo
+})
 
 export function MasonryGallery() {
   const dialog = useRef<HTMLDialogElement>(null)

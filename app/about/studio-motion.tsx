@@ -15,8 +15,8 @@ export function StudioPanorama() {
   return (
     <div ref={photo} className="studio-panorama relative isolate h-[clamp(18rem,38vw,35rem)] overflow-hidden">
       <motion.div className="absolute inset-0" style={enabled ? { y, scale } : {}}>
-        <Image src="/design-ideas/nepali-biophilic.jpg" fill sizes="(min-width: 1440px) 1280px, 90vw" priority
-          alt="Sunlit seating area with timber beams, greenery and patterned cushions" className="object-cover" />
+        <Image src="/images/work/living-01.jpg" fill sizes="(min-width: 1440px) 1280px, 90vw" priority
+          alt="Living room with a corner sofa, chandelier and layered ceiling" className="object-cover" />
       </motion.div>
       <div aria-hidden className="pointer-events-none absolute inset-0 flex">
         {[0, 1, 2, 3, 4].map(i => (
@@ -36,13 +36,13 @@ export function StoryPhotos() {
   return (
     <div ref={scene} className="relative mx-auto aspect-[6/5] w-full max-w-xl">
       <div data-arrive="frame" className="absolute inset-0 bottom-[9%] left-[21%] overflow-hidden">
-        <Image src="/images/studio/worktable.webp" alt="Floor plans, timber samples and woven fabric on a designer’s worktable"
+        <Image src="/images/work/dressing-01.jpg" alt="A fitted timber wardrobe with lit shelves"
           data-depth="photo" fill sizes="(min-width: 768px) 36vw, 70vw" className="object-cover object-top" />
       </div>
       <motion.div style={enabled ? { y: offset } : undefined}
         className="absolute bottom-0 left-0 aspect-[4/3] w-[56%] bg-white p-1.5 sm:p-2.5">
         <div className="relative size-full">
-          <Image src="/design-ideas/nepali-minimalist.jpg" alt="A sunlit sitting room with timber beams and woven chairs"
+          <Image src="/images/work/living-02.jpg" alt="A lit television wall with display shelves"
             fill sizes="(min-width: 768px) 24vw, 50vw" className="object-cover" />
         </div>
       </motion.div>
