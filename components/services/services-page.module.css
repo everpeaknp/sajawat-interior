@@ -480,3 +480,5 @@
 /* Curved corners. */
 .primary, .secondary { border-radius: 999px; }
 .visitPhoto, .visitSteps, .packages { overflow: hidden; border-radius: 1.5rem; }
+
+.visitPhoto, .visitSteps, .packages, .item[data-open="true"] .preview { box-shadow: var(--lift); }

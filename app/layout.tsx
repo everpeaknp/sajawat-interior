@@ -10,6 +10,7 @@ import "lenis/dist/lenis.css"
 import "./globals.css"
 import "./experience.css"
 import "./curves.css"
+import "./shadows.css"
 
 export const metadata: Metadata = {
   title: 'Sajawat Interiors | Pokhara',

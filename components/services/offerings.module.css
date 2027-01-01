@@ -26,13 +26,14 @@
 .track[data-motion="true"] .head { margin-bottom: 1rem; }
 
 /* --h is a card's height. The wheel's centre sits at the bottom edge, which cuts the side cards. */
-.dial { --h: clamp(12.6rem, min(36svh, 33.6vw), 26.4rem); --reach: calc(var(--h) * 1.08); --centre: calc(var(--reach) + var(--h) / 2 + 0.75rem); position: relative; flex: none; height: calc(var(--centre) - var(--h) * 0.04); overflow: clip; }
+.dial { --h: clamp(12.6rem, min(36svh, 33.6vw), 26.4rem); --reach: calc(var(--h) * 1.08); --centre: calc(var(--reach) + var(--h) / 2 + 0.75rem); position: relative; flex: none; height: calc(var(--centre) - var(--h) * 0.04); overflow: clip; -webkit-mask-image: linear-gradient(#000 66%, transparent); mask-image: linear-gradient(#000 66%, transparent); }
 .spoke { position: absolute; top: var(--centre); left: 50%; width: calc(var(--h) * 0.667); height: var(--h); margin: calc(var(--h) / -2) 0 0 calc(var(--h) * -0.333); transform: rotate(var(--turn, 0deg)) translateY(calc(-1 * var(--reach))); }
-.leaf { position: relative; display: block; width: 100%; height: 100%; overflow: hidden; border: 4px solid white; border-radius: calc(var(--h) * 0.11); background: var(--muted); box-shadow: 0 8px 24px rgb(0 0 0 / 0.22); }
+.leaf { position: relative; display: block; width: 100%; height: 100%; overflow: hidden; border: 4px solid white; border-radius: calc(var(--h) * 0.11); background: var(--muted); --sx: sin(var(--turn, 0deg)); --sy: cos(var(--turn, 0deg)); box-shadow: calc((var(--sx) - .6 * var(--sy)) * 3px) calc((var(--sy) + .6 * var(--sx)) * 3px) 5px rgb(37 30 20 / 0.18), calc((var(--sx) - .6 * var(--sy)) * 14px) calc((var(--sy) + .6 * var(--sx)) * 14px) 24px rgb(37 30 20 / 0.22), calc((var(--sx) - .6 * var(--sy)) * 32px) calc((var(--sy) + .6 * var(--sx)) * 32px) 52px rgb(37 30 20 / 0.24); transition: scale 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+.leaf:hover { scale: 1.03; }
 .leaf:focus-visible { outline: 3px solid #e99816; outline-offset: 2px; }
 .leaf img { object-fit: cover; filter: brightness(0.85); transition: filter 0.4s, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
 .leaf:hover img { transform: scale(1.07); filter: none; }
-.spoke[data-active="true"] .leaf { border-color: #e99816; }
+.spoke[data-active="true"] .leaf { scale: 1.05; border-color: #e99816; }
 .spoke[data-active="true"] img { filter: none; }
 
 .caption { display: flex; width: min(calc(100% - 2rem), 32rem); margin: 0.75rem auto 0; flex-direction: column; align-items: center; gap: 0.25rem; text-align: center; animation: rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
@@ -51,3 +52,7 @@
 
 .track[data-motion="true"] .stage { padding-block: 0.5rem 0; }
 .track[data-motion="true"] .head { margin-bottom: 0; }
+
+.card { box-shadow: var(--lift); }
+.card:hover { box-shadow: var(--lift-hover); }
+.window { padding-block: 1rem 3.5rem; }

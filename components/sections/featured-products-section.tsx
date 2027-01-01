@@ -14,8 +14,8 @@ export function FeaturedProductsSection() {
       </div>
       <div className="grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
         {features.map(feature => (
-          <Link key={feature.id} href={"/design-ideas/" + feature.id} data-arrive="frame" className="group block">
-            <div className="relative h-[clamp(16rem,min(34vw,50svh),28rem)] overflow-hidden rounded-[1.5rem] bg-stone-100">
+          <Link key={feature.id} href={"/design-ideas/" + feature.id} className="group block">
+            <div className="relative h-[clamp(16rem,min(34vw,50svh),28rem)] overflow-hidden rounded-[1.5rem] bg-stone-100 shadow-(--lift)">
               <Image data-depth="photo" src={feature.src!} alt="" fill sizes="(min-width: 1024px) 32vw, (min-width: 640px) 46vw, 92vw"
                 className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
             </div>

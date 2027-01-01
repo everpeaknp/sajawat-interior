@@ -296,3 +296,8 @@
 .arrow { border-radius: 999px; }
 
 .reviewForm textarea { border-radius: 1.25rem; }
+
+/* Room above and below so the card shadows are not cut off. */
+.card { box-shadow: var(--lift); background: white; }
+.viewport { padding-block: 1.5rem 3.5rem; }
+.rows { gap: 0; margin-block: -1.5rem -3.5rem; }

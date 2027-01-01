@@ -87,3 +87,5 @@
 
 /* Curved corners. */
 .drop, .builder, .estimate, .stage { border-radius: 1.5rem; }
+
+.drop, .builder, .estimate, .stage, .catalog button, .output { box-shadow: var(--lift); }

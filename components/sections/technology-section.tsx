@@ -3,8 +3,8 @@
 import Image from "next/image"
 import Link from "next/link"
 import { useRef, useState } from "react"
-import { ArrowRight, Lightbulb, LightbulbOff } from "lucide-react"
-import { motion, useAnimationFrame, useInView, useMotionTemplate, useMotionValueEvent, useScroll, useSpring, useTransform } from "framer-motion"
+import { ArrowRight } from "lucide-react"
+import { motion, useMotionValueEvent, useScroll, useTransform, type MotionValue } from "framer-motion"
 import { jumpToPosition } from "@/components/page-motion"
 import { useMotionEnabled } from "@/hooks/use-motion-enabled"
 import styles from "./room-lamp.module.css"
@@ -16,23 +16,42 @@ const rooms = [
   { id: "kitchen", name: "Kitchen", title: "Stone on both sides.", image: "/images/work/kitchen-01.jpg" },
 ]
 
-// A dark room you light with the pointer. Scrolling or the thumbnails change rooms.
-function LampStage() {
+// A single wave along a panel's leading edge: flat at rest, deepest halfway through the change.
+function wave(progress: number) {
+  const height = Math.sin(progress * Math.PI) * 7
+  const edge = Array.from({ length: 41 }, (_, i) => `${i * 2.5}% ${(height * (1 - Math.sin(i / 40 * Math.PI * 2))).toFixed(2)}%`)
+  return `polygon(${edge.join(",")},100% 100%,0% 100%)`
+}
+
+// One room's full panel. It rises over the room before it, then sinks back a little as the next one arrives.
+function Panel({ room, index, progress }: { room: (typeof rooms)[number]; index: number; progress: MotionValue<number> }) {
+  // Each change takes the middle of its stretch of scroll, so every room also gets a still moment.
+  const step = (from: number) => Math.min(1, Math.max(0, (progress.get() * (rooms.length - 1) - from - .15) / .7))
+  const y = useTransform(() => index ? `${(1 - step(index - 1)) * 100}%` : "0%")
+  const clipPath = useTransform(() => wave(index ? step(index - 1) : 0))
+  const imageY = useTransform(() => index < rooms.length - 1 ? `${step(index) * -18}%` : "0%")
+
+  return (
+    <motion.div aria-hidden className={styles.panel} style={{ y }}>
+      <motion.div className="absolute inset-0 overflow-hidden" style={{ clipPath }}>
+        <motion.div className="absolute inset-0" style={{ y: imageY }}>
+          <Image src={room.image} fill alt="" sizes="100vw" className="object-cover" />
+        </motion.div>
+      </motion.div>
+    </motion.div>
+  )
+}
+
+// Scrolling or the thumbnails move between full-bleed rooms.
+function RoomFilm() {
   const section = useRef<HTMLElement>(null)
   const stage = useRef<HTMLDivElement>(null)
-  const pointedAt = useRef(0)
-  const inView = useInView(stage)
-  const [view, setView] = useState({ index: 0, previous: 0 })
-  const [lit, setLit] = useState(false)
-  const x = useSpring(50, { stiffness: 120, damping: 22 })
-  const y = useSpring(45, { stiffness: 120, damping: 22 })
-  const at = useMotionTemplate`${x}% ${y}%`
-  const room = rooms[view.index]
+  const [active, setActive] = useState(0)
+  const room = rooms[active]
 
   const { scrollYProgress } = useScroll({ target: section, offset: ["start start", "end end"] })
   useMotionValueEvent(scrollYProgress, "change", value => {
-    const index = Math.min(rooms.length - 1, Math.max(0, Math.floor(value * rooms.length)))
-    setView(current => current.index === index ? current : { index, previous: current.index })
+    setActive(Math.round(value * (rooms.length - 1)))
   })
 
   // The card grows while the section scrolls in and shrinks while it scrolls out.
@@ -40,44 +59,18 @@ function LampStage() {
   const { scrollYProgress: leaving } = useScroll({ target: section, offset: ["end end", "end start"] })
   const scale = useTransform([arriving, leaving], ([enter, exit]: number[]) => 0.82 + 0.18 * Math.min(enter, 1 - exit))
 
-  // Left alone, the lamp wanders so the room never looks switched off.
-  useAnimationFrame(time => {
-    if (!inView || lit || time - pointedAt.current < 2500) return
-    x.set(50 + Math.sin(time / 2100) * 28)
-    y.set(46 + Math.sin(time / 1500) * 14)
-  })
-
-  const point = (event: React.PointerEvent) => {
-    const box = stage.current!.getBoundingClientRect()
-    x.set((event.clientX - box.left) / box.width * 100)
-    y.set((event.clientY - box.top) / box.height * 100)
-    pointedAt.current = performance.now()
-  }
-
   const show = (index: number) => {
     const element = section.current!
     const travel = element.offsetHeight - window.innerHeight
-    jumpToPosition(element.getBoundingClientRect().top + window.scrollY + travel * (index + .5) / rooms.length)
+    jumpToPosition(element.getBoundingClientRect().top + window.scrollY + travel * index / (rooms.length - 1))
   }
 
   return (
     <section ref={section} id="technology" data-running aria-label="Explore by room" className="room-sequence relative text-white">
       <div className="sticky top-(--header-height) h-[calc(100svh-var(--header-height))] p-3 sm:p-5 lg:p-7">
-      <motion.div ref={stage} onPointerMove={point} onPointerDown={point} style={{ scale }} className="relative isolate flex h-full touch-pan-y items-end overflow-hidden rounded-[2rem] bg-foreground">
-        {rooms.map((item, index) => (
-          <div key={item.id} aria-hidden
-            className={`absolute inset-0 ${index === view.index ? `z-[1] ${styles.wipe}` : index === view.previous ? "" : "invisible"}`}>
-            <Image src={item.image} fill alt="" sizes="100vw" className="object-cover" />
-          </div>
-        ))}
-        <motion.div aria-hidden className={`${styles.dark} ${lit ? "opacity-0" : ""}`} style={{ "--at": at } as never} />
-        <div aria-hidden className="pointer-events-none absolute inset-0 z-[2] bg-linear-to-t from-black/75 via-black/10 via-45% to-black/30" />
-
-        <button type="button" aria-pressed={lit} onClick={() => setLit(!lit)}
-          className="absolute right-4 top-4 z-10 flex min-h-12 items-center gap-3 border border-white/40 bg-black/40 px-5 text-sm font-medium backdrop-blur-sm transition-colors hover:bg-white hover:text-black aria-pressed:border-white aria-pressed:bg-white aria-pressed:text-black sm:right-8">
-          {lit ? <Lightbulb size={18} aria-hidden /> : <LightbulbOff size={18} aria-hidden />}
-          {lit ? "Lights on" : "Switch on the lights"}
-        </button>
+      <motion.div ref={stage} style={{ scale }} className="relative isolate flex h-full touch-pan-y items-end overflow-hidden rounded-[2rem] bg-foreground">
+        {rooms.map((item, index) => <Panel key={item.id} room={item} index={index} progress={scrollYProgress} />)}
+        <div aria-hidden className="pointer-events-none absolute inset-0 z-[2] bg-linear-to-t from-black/60 via-transparent via-50% to-transparent" />
 
         <div className="site-width relative z-10 flex flex-col gap-5 pb-6 sm:pb-10 lg:flex-row lg:items-end lg:justify-between">
           <div>
@@ -89,10 +82,10 @@ function LampStage() {
           </div>
           <div role="group" aria-label="Choose a room" className="grid grid-cols-4 gap-2 lg:w-[26rem]">
             {rooms.map((item, index) => (
-              <button key={item.id} type="button" aria-pressed={index === view.index} onClick={() => show(index)}
-                className="group text-left text-xs text-white/70 aria-pressed:text-white">
+              <button key={item.id} type="button" aria-pressed={index === active} onClick={() => show(index)}
+                className="group text-left text-xs text-white/85 aria-pressed:text-white">
                 <span className="relative block aspect-[4/5] overflow-hidden border-2 border-transparent group-aria-pressed:border-[#e99816]">
-                  <Image src={item.image} fill alt="" sizes="110px" className="object-cover brightness-75 transition duration-500 group-hover:scale-110 group-hover:brightness-100 group-aria-pressed:brightness-100" />
+                  <Image src={item.image} fill alt="" sizes="110px" className="object-cover transition duration-500 group-hover:scale-110" />
                 </span>
                 <span className="mt-2 block truncate">{item.name}</span>
               </button>
@@ -106,7 +99,7 @@ function LampStage() {
 }
 
 export function TechnologySection() {
-  if (useMotionEnabled()) return <LampStage />
+  if (useMotionEnabled()) return <RoomFilm />
   return (
     <section id="technology" aria-label="Explore by room" className="room-sequence relative grid bg-foreground text-white">
       {rooms.map(room => (

@@ -1,0 +1,25 @@
+/* One shadow for every card, lit from the top right so it falls down and to the left. */
+:root {
+  --lift: -2px 2px 4px rgb(37 30 20 / .16), -10px 12px 22px rgb(37 30 20 / .18), -22px 26px 48px rgb(37 30 20 / .16);
+  --lift-hover: -3px 4px 7px rgb(37 30 20 / .16), -15px 20px 32px rgb(37 30 20 / .2), -30px 40px 68px rgb(37 30 20 / .19);
+}
+
+/* Picture and video cards. */
+main :is(a, button, div, figure, span)[class*="aspect-"]:not(.hero-mosaic *, .room-sequence *, [data-hero] *, [data-hero]),
+main :is(a, button)[class*="overflow-hidden"]:not([data-hero] *),
+main li > button:has(> img),
+
+/* Panels, tiles and boxed content. */
+main [class*="bg-card"]:not(section),
+main :is(div, form, article, figure, li, a)[class~="border"]:not([class*="rounded-full"], [class*="size-"]),
+main :is(div, article, figure, a)[class*="bg-neutral-50"],
+main :is(div, article, figure)[class*="bg-(--paper)"]:not([class*="section-space"], [class*="min-h-svh"], [class*="pt-36"]) {
+  box-shadow: var(--lift);
+  transition-property: color, background-color, border-color, box-shadow, transform, translate, scale, opacity;
+  transition-duration: .3s;
+}
+
+main :is(a, button)[class*="aspect-"]:hover,
+main a[class*="overflow-hidden"]:hover,
+main li > button:has(> img):hover,
+main a[class*="bg-card"]:hover { box-shadow: var(--lift-hover); }
