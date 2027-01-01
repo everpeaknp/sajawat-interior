@@ -351,7 +351,23 @@ body:has(#timing[data-visible="true"]) :is(.scroll-to-top, .floating-chat) { vis
   color: var(--foreground);
 }
 .room-step { min-height: 8em; font-size: clamp(.92rem, 1.25vw, 1.15rem); }
-.room-step > div { animation: studio-in .3s ease-out; }
+/* Parallax. From back to front: the numeral sinks while the text climbs, each line further than
+   the one above it. The room itself stays where it is. */
+.room-numeral {
+  position: absolute; inset: 0; display: grid; place-items: center; padding-right: 36%;
+  color: rgb(233 152 22 / .09); font-size: min(95svh, 62vw); font-weight: 600; line-height: 1; letter-spacing: -.06em;
+  opacity: calc(var(--show, 1) * (1 - var(--exit, 0)));
+  translate: 0 calc(var(--drift, 0) * 14svh);
+}
+.room-guide { pointer-events: none; }
+.room-process-copy > .eyebrow, .room-step h2, .room-step p {
+  --away: calc(var(--show, 1) - 1);
+  opacity: var(--show, 1);
+  translate: calc(var(--away) * var(--reach)) calc(var(--drift, 0) * var(--climb));
+}
+.room-process-copy > .eyebrow { --reach: 1rem; --climb: -1.25rem; }
+.room-step h2 { --reach: 2.5rem; --climb: -3rem; }
+.room-step p { --reach: 4.5rem; --climb: -5rem; }
 .room-step h2 { margin: .95rem 0 1rem; font-size: clamp(1.5rem, 3vw, 3rem); }
 .room-step p { max-width: 37ch; line-height: 1.6; color: var(--muted-foreground); }
 .room-title .button-primary {
@@ -404,30 +420,26 @@ body:has(#timing[data-visible="true"]) :is(.scroll-to-top, .floating-chat) { vis
 .room-card-actions a:first-child { background: var(--foreground); color: white; }
 .room-card-actions a:hover { border-color: #e99816; background: #e99816; color: white; }
 /* An open card takes the headline's place. */
+.relative:has(> .room-pins[data-ready="true"][data-picked="true"]) > .room-title { visibility: hidden !important; }
 .room-cue { flex-wrap: wrap; column-gap: 2rem; }
 @media (orientation: portrait), (max-width: 1023px) {
   .room-pin span { display: none; }
 }
 @media (orientation: portrait) {
-  .relative:has(> .room-pins[data-ready="true"][data-picked="true"]) > .room-title { visibility: hidden !important; }
   .room-card { inset: auto .75rem .75rem; width: auto; max-height: 62%; }
   .room-card-photo { display: none; }
   .room-card h2 { margin-top: 0; padding-right: 3rem; }
 }
 
-/* Wide screens: room in the middle, headline above, steps and buttons below. */
+/* Wide screens: words on the left, room on the right. */
 @media (orientation: landscape) {
-  .room-title { inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding: .5rem 1rem .75rem; text-align: center; }
-  .room-title h1 { font-size: clamp(1.5rem, min(3.2vw, 5.5svh), 3.5rem); }
-  .room-title h1 span { display: inline; }
-  .room-title p { margin-top: .15rem; font-size: .875rem; }
-  .room-title a { margin-top: auto; }
-  .room-guide { inset: auto 0 3.25rem; width: auto; align-items: center; text-align: center; }
+  .room-title { inset: 0 auto 0 4%; width: 29%; align-items: flex-start; justify-content: center; text-align: left; }
+  .room-title h1 { font-size: clamp(1.75rem, min(5.4vw, 12svh), 6rem); }
+  .room-title h1 span { display: block; }
+  .room-guide { inset: 0 auto 0 4%; width: 29%; }
   .room-step { min-height: 0; }
-  .room-step h2 { margin: .25rem 0 .35rem; font-size: clamp(1.35rem, min(2.4vw, 4.5svh), 2.25rem); }
-  .room-step p { max-width: none; }
-  .room-card { left: auto; right: 1rem; width: clamp(16rem, 23vw, 24rem); }
-  .room-poster { inset: 20% 10% 14%; }
+  .room-step h2 { margin: .6rem 0 .7rem; font-size: clamp(1.4rem, min(3.6vw, 7svh), 4.25rem); line-height: 1.02; letter-spacing: -.04em; }
+  .room-poster { inset: 8% 3% 8% 36%; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -479,3 +491,11 @@ body:has(#timing[data-visible="true"]) :is(.scroll-to-top, .floating-chat) { vis
 @keyframes reveal-wordmark { from { transform: translateY(1rem); clip-path: inset(100% 0 0); } to { transform: translateY(0); clip-path: inset(0); } }
 @keyframes reveal-cover { 0%, 68% { clip-path: inset(0); } 100% { clip-path: inset(0 0 100%); visibility: hidden; } }
 @media (prefers-reduced-motion: reduce) { .logo-reveal { display: none; } }
+
+/* Upright screens keep the text centred below the room, close to the buttons, so it moves less. */
+@media (orientation: portrait) {
+  .room-numeral { place-items: start center; padding: 0; font-size: 58svh; translate: 0 calc(var(--drift, 0) * 6svh); }
+  .room-process-copy > .eyebrow { --climb: -.25rem; }
+  .room-step h2 { --reach: 2rem; --climb: -.6rem; }
+  .room-step p { --reach: 3.5rem; --climb: -1rem; }
+}

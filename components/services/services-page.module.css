@@ -482,3 +482,12 @@
 .visitPhoto, .visitSteps, .packages { overflow: hidden; border-radius: 1.5rem; }
 
 .visitPhoto, .visitSteps, .packages, .item[data-open="true"] .preview { box-shadow: var(--lift); }
+
+/* The heading drifts over its photo, which moves the other way. */
+.visitDrift { position: relative; z-index: 1; width: 100%; align-self: flex-end; }
+.visitDrift > div { height: auto !important; }
+
+.pricingTop { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
+.pricingTop .pricingHead { flex: 1 1 18rem; margin-bottom: 0; }
+.pricingScene { flex: 0 1 26rem; min-width: 0; height: 18rem; }
+

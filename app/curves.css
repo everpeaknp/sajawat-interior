@@ -45,3 +45,8 @@ main form [aria-invalid="true"] { border-color: var(--destructive); }
 @media (min-width: 64rem) {
   main nav button[class*="lg:border-t-0"] { border-radius: 0; }
 }
+
+/* The service card that opens beside the 3D room. */
+main .room-card { border-radius: var(--curve); box-shadow: var(--lift); }
+main .room-card-close { top: 1.75rem; right: 1.75rem; border-radius: 999px; }
+main .room-card-actions a { border-radius: 999px; }

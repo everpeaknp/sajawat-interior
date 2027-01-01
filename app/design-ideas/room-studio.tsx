@@ -5,6 +5,7 @@ import Link from "next/link"
 import { ArrowRight, Download, Trash2, Upload } from "lucide-react"
 import { pricingData } from "@/lib/pricing-data"
 import { PromptBuilder } from "./prompt-builder"
+import { Drift, Furniture3D } from "./parallax"
 import styles from "./design.module.css"
 
 // Flat drawings mark where a piece would go. viewBox width is always 100.
@@ -132,9 +133,13 @@ export function RoomStudio() {
   return (
     <section id="studio" aria-labelledby="studio-title" className={styles.studio}>
       <div className="site-width section-space">
-        <h2 id="studio-title" className="section-title">Room studio</h2>
-        <p className={styles.intro}>Upload a photo of your room, place furniture on it and see a likely price. Your photo stays on your device.</p>
-
+        <div className={styles.studioHead}>
+          <Drift distance={40}>
+            <h2 id="studio-title" className="section-title">Room studio</h2>
+            <p className={styles.intro}>Upload a photo of your room, place furniture on it and see a likely price. Your photo stays on your device.</p>
+          </Drift>
+          <Drift distance={-60} className={styles.studioScene}><Furniture3D /></Drift>
+        </div>
         <div className={styles.workspace}>
           <div>
             {photo ? (

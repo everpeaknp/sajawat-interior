@@ -55,6 +55,7 @@ export function ConstructionRoom() {
       >
         <div className="relative h-full">
           <div className="pointer-events-none absolute inset-0" aria-hidden>
+            {enabled && <span className="room-numeral">{step + 1}</span>}
             {enabled ? (
               <RoomBoundary onFailure={onFailure}>
                 <RoomParts progress={progress} onFailure={onFailure} pins={pins} />

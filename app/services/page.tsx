@@ -6,6 +6,7 @@ import { ConstructionRoom } from "@/components/hero/ConstructionRoom"
 import { FooterSection } from "@/components/sections/footer-section"
 import styles from "@/components/services/services-page.module.css"
 import { quoteNote, quoteServices } from "@/lib/consultation"
+import { Drift, Furniture3D } from "../design-ideas/parallax"
 
 export const metadata: Metadata = {
   title: "Services | Sajawat Interiors, Pokhara",
@@ -26,14 +27,16 @@ export default function ServicesPage() {
 
         <section id="field-visit" aria-labelledby="visit-title" className={`site-width section-space ${styles.visit}`}>
           <div className={styles.visitPhoto}>
-            <Image src="/images/work/living-01.jpg" alt="A finished living room with a corner sofa and chandelier"
+            <Image data-depth="photo" src="/images/work/living-01.jpg" alt="A finished living room with a corner sofa and chandelier"
               fill sizes="(min-width: 80rem) 1280px, 100vw" />
-            <div className={styles.visitHead}>
-              <h2 id="visit-title">Site visits</h2>
-              <Link href="/contact?visit=1" className={styles.primary}>
-                Request a visit <ArrowRight size={16} aria-hidden />
-              </Link>
-            </div>
+            <Drift distance={-36} className={styles.visitDrift}>
+              <div className={styles.visitHead}>
+                <h2 id="visit-title">Site visits</h2>
+                <Link href="/contact?visit=1" className={styles.primary}>
+                  Request a visit <ArrowRight size={16} aria-hidden />
+                </Link>
+              </div>
+            </Drift>
           </div>
           <ol className={styles.visitSteps}>
             {visitSteps.map(([title, detail], index) => (
@@ -48,9 +51,12 @@ export default function ServicesPage() {
         </section>
 
         <section id="pricing" aria-labelledby="pricing-title" className="site-width section-space">
-          <div className={styles.pricingHead}>
-            <h2 id="pricing-title" className="section-title">Pricing &amp; packages</h2>
-            <p>{quoteNote}</p>
+          <div className={styles.pricingTop}>
+            <Drift distance={40} className={styles.pricingHead}>
+              <h2 id="pricing-title" className="section-title">Pricing &amp; packages</h2>
+              <p>{quoteNote}</p>
+            </Drift>
+            <Drift distance={-60} className={styles.pricingScene}><Furniture3D /></Drift>
           </div>
           <ul className={styles.packages}>
             {quoteServices.map(service => (

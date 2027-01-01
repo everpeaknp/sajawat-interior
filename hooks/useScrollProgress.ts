@@ -100,6 +100,19 @@ export function phase(p: number, [start, end]: readonly [number, number]) {
   return Math.max(0, Math.min(1, (p - start) / (end - start)))
 }
 
+const glide = gsap.parseEase("sine.inOut")
+
+// Which way the room faces, from 1 to -1. It turns on the spot as each step begins
+// and squares up with the closing camera move.
+export function roomTurn(p: number) {
+  let turn = 1
+  designSteps.slice(1).forEach(({ start }, i) => {
+    const next = i % 2 ? 1 : -1
+    turn += (next - turn) * glide(phase(p, [start - 0.04, start + 0.04]))
+  })
+  return turn * (1 - glide(phase(p, time.camera)))
+}
+
 export type RoomProgress = { value: number; render?: () => void }
 
 export function useScrollProgress(enabled: boolean) {
@@ -134,6 +147,13 @@ export function useScrollProgress(enabled: boolean) {
         guide.current.style.visibility = exit === 1 ? "hidden" : "visible"
         let index = designSteps.length - 1
         while (index > 0 && p < designSteps[index].start) index--
+        // The words and numeral read these. --drift runs -0.5 to 0.5 through a step;
+        // --show drops to 0 at each handover, so the text changes unseen as the room turns.
+        const end = designSteps[index + 1]?.start ?? time.guideExit[0]
+        const gap = Math.min(...designSteps.slice(1).map(({ start }) => Math.abs(p - start)))
+        frame.style.setProperty("--drift", (phase(p, [designSteps[index].start, end]) - 0.5).toFixed(4))
+        frame.style.setProperty("--show", phase(gap, [0.005, 0.03]).toFixed(4))
+        frame.style.setProperty("--exit", exit.toFixed(4))
         if (index !== active) {
           active = index
           setStep(index)

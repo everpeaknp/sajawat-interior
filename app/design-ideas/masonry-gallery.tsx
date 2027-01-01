@@ -1,8 +1,10 @@
 "use client"
 
-import { useRef, useState } from "react"
+import { useEffect, useRef, useState, useSyncExternalStore } from "react"
 import Image from "next/image"
 import Link from "next/link"
+import { motion, useMotionValue, useScroll, useTransform, type MotionValue } from "framer-motion"
+import { useMotionEnabled } from "@/hooks/use-motion-enabled"
 import { ArrowLeft, ArrowRight, X } from "lucide-react"
 import { designIdeasItems } from "@/lib/design-ideas-data"
 import styles from "./design.module.css"
@@ -44,7 +46,51 @@ const shots = photos.map(photo => {
   return idea ? { ...photo, href: "/design-ideas/" + idea.id } : photo
 })
 
+// How far below its resting place each column starts, so they move at different speeds.
+const starts = [0, 180, 70, 240]
+
+const columnCount = () => window.innerWidth >= 1280 ? 4 : window.innerWidth >= 768 ? 3 : 2
+function watchWidth(update: () => void) {
+  window.addEventListener("resize", update)
+  return () => window.removeEventListener("resize", update)
+}
+
+// Columns finish with their bottoms level: a short one drifts further down to meet the tallest.
+function Column({ start, progress, children }: { start: number; progress: MotionValue<number>; children: React.ReactNode }) {
+  const ref = useRef<HTMLUListElement>(null)
+  const moving = useMotionEnabled()
+  const short = useMotionValue(0)
+  useEffect(() => {
+    const list = ref.current!
+    const measure = () => short.set(Math.max(...Array.from(list.parentElement!.children, el => (el as HTMLElement).offsetHeight)) - list.offsetHeight)
+    const watch = new ResizeObserver(measure)
+    Array.from(list.parentElement!.children).forEach(el => watch.observe(el))
+    return () => watch.disconnect()
+  }, [short])
+  const y = useTransform(() => start + (short.get() - start) * progress.get())
+  return <motion.ul ref={ref} style={{ y: moving ? y : 0 }}>{children}</motion.ul>
+}
+
+// The photo slides inside its frame as the frame crosses the screen.
+function Tile({ shot, onOpen }: { shot: Shot; onOpen: () => void }) {
+  const ref = useRef<HTMLButtonElement>(null)
+  const moving = useMotionEnabled()
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] })
+  const y = useTransform(scrollYProgress, [0, 1], ["-6%", "6%"])
+  return (
+    <button ref={ref} type="button" aria-label={`View ${shot.title}`} onClick={onOpen}>
+      <motion.div style={moving ? { y, scale: 1.14 } : undefined}>
+        <Image src={shot.src} alt="" width={800} height={800} sizes="(min-width: 1024px) 30vw, 50vw" />
+      </motion.div>
+      <span aria-hidden>{shot.title}</span>
+    </button>
+  )
+}
+
 export function MasonryGallery() {
+  const gallery = useRef<HTMLDivElement>(null)
+  const columns = useSyncExternalStore(watchWidth, columnCount, () => 2)
+  const { scrollYProgress } = useScroll({ target: gallery, offset: ["start end", "end end"] })
   const dialog = useRef<HTMLDialogElement>(null)
   const [index, setIndex] = useState(0)
   const shot = shots[index]
@@ -52,16 +98,15 @@ export function MasonryGallery() {
 
   return (
     <section aria-label="Design gallery" className="site-width pb-20">
-      <ul className={styles.masonry}>
-        {shots.map((item, i) => (
-          <li key={item.src}>
-            <button type="button" aria-label={`View ${item.title}`} onClick={() => { setIndex(i); dialog.current?.showModal() }}>
-              <Image src={item.src} alt="" width={800} height={800} sizes="(min-width: 1024px) 30vw, 50vw" />
-              <span aria-hidden>{item.title}</span>
-            </button>
-          </li>
+      <div ref={gallery} className={styles.masonry}>
+        {Array.from({ length: columns }, (_, column) => (
+          <Column key={column} start={starts[column]} progress={scrollYProgress}>
+            {shots.map((item, i) => i % columns === column && (
+              <li key={item.src}><Tile shot={item} onOpen={() => { setIndex(i); dialog.current?.showModal() }} /></li>
+            ))}
+          </Column>
         ))}
-      </ul>
+      </div>
 
       <dialog ref={dialog} className={styles.viewer} aria-label={shot.title} data-lenis-prevent
         onClick={event => { if (event.target === dialog.current) dialog.current?.close() }}

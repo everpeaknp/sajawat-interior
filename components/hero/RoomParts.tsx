@@ -6,7 +6,7 @@ import { OrthographicCamera } from "@react-three/drei"
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js"
 import * as T from "three"
 import { gsap } from "gsap"
-import { phase, roomConfig, type RoomProgress } from "@/hooks/useScrollProgress"
+import { roomTurn, phase, roomConfig, type RoomProgress } from "@/hooks/useScrollProgress"
 
 const { colors: c, time } = roomConfig
 type Point = [number, number, number]
@@ -679,6 +679,19 @@ function Studio({ progress, onFailure, pins, mobile }: Props & { mobile: boolean
   const camera = useRef<T.OrthographicCamera>(null)
   const room = useRef<ReturnType<typeof makeRoom> | null>(null)
   const { invalidate, gl } = useThree()
+  // Where the mouse is and where the camera has eased to, from -0.5 to 0.5, and the way the room faces.
+  const look = useRef({ x: 0, y: 0, toX: 0, toY: 0, turn: 1 })
+
+  useLayoutEffect(() => {
+    const move = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse") return
+      look.current.toX = event.clientX / window.innerWidth - .5
+      look.current.toY = event.clientY / window.innerHeight - .5
+      invalidate()
+    }
+    window.addEventListener("pointermove", move)
+    return () => window.removeEventListener("pointermove", move)
+  }, [invalidate])
 
   useLayoutEffect(() => {
     const cursor = progress.current
@@ -695,27 +708,39 @@ function Studio({ progress, onFailure, pins, mobile }: Props & { mobile: boolean
     }
   }, [progress, mobile, invalidate, gl, onFailure])
 
-  useFrame(({ size }) => {
+  useFrame(({ size }, delta) => {
     const cam = camera.current
     if (!cam || !room.current) return
     const p = progress.current.value
     room.current.update(p)
     const t = smooth(phase(p, time.camera))
     const narrow = window.matchMedia("(orientation: portrait)").matches
-    const angle = ((45 - 15 * t) * pi) / 180,
-      elevation = ((34 - 7 * t) * pi) / 180
+    // The room stays put. It turns with some weight behind the scroll and leans with the mouse,
+    // and both calm down at the end so the points are easy to hit.
+    const eye = look.current
+    const step = Math.min(delta, 0.05)
+    const turn = roomTurn(p)
+    eye.x += (eye.toX - eye.x) * (1 - Math.exp(-step * 5))
+    eye.y += (eye.toY - eye.y) * (1 - Math.exp(-step * 5))
+    eye.turn += (turn - eye.turn) * (1 - Math.exp(-step * 7))
+    if (Math.abs(eye.toX - eye.x) + Math.abs(eye.toY - eye.y) + Math.abs(turn - eye.turn) > 0.002) invalidate()
+    const strength = 1 - 0.65 * t
+    const angle = ((45 - 15 * t + eye.turn * 8 + eye.x * 14 * strength) * pi) / 180,
+      elevation = ((34 - 7 * t + eye.y * 7 * strength) * pi) / 180
     const radius = 12 * Math.cos(elevation)
     cam.position.set(radius * Math.sin(angle), 1.24 + 12 * Math.sin(elevation), radius * Math.cos(angle))
     cam.lookAt(0, 1.24, 0)
-    // The room sits in the middle; wide screens leave bands above and below for the text.
+    // As large as the stage allows: wide screens keep a column on the left for the words, upright ones the space below.
     const start = narrow
-      ? Math.min(size.width / 6.9, (size.height * 0.58) / 6.35)
-      : Math.min((size.width * 0.7) / 6.9, (size.height * 0.74) / 6.35)
+      ? Math.min(size.width / 7.2, (size.height * 0.58) / 6.35)
+      : Math.min((size.width * 0.63) / 6.9, (size.height * 0.9) / 6.35)
     const end = narrow
-      ? Math.min(size.width / 6.75, (size.height * 0.65) / 5.52)
-      : Math.min((size.width * 0.7) / 6.92, (size.height * 0.76) / 5.52)
-    cam.zoom = T.MathUtils.lerp(Math.min(start, end * 0.91), end, t)
-    const lift = narrow ? -T.MathUtils.lerp(0.21, 0.155, t) : T.MathUtils.lerp(-0.1, 0.035, t)
+      ? Math.min(size.width / 7.15, (size.height * 0.65) / 5.52)
+      : Math.min((size.width * 0.63) / 6.92, (size.height * 0.88) / 5.52)
+    cam.zoom = T.MathUtils.lerp(start, end, t)
+    const lift = narrow ? -T.MathUtils.lerp(0.21, 0.155, t) : T.MathUtils.lerp(-0.03, -0.01, t)
+    // On wide screens it stands on the right, close to the edge but never far from the words.
+    if (!narrow) cam.translateX(-Math.min(size.width * 0.2, size.width * 0.48 - cam.zoom * 3.45) / cam.zoom)
     cam.translateY((size.height * lift) / cam.zoom)
     cam.updateProjectionMatrix()
 
@@ -752,10 +777,9 @@ export default function RoomParts(props: Props) {
       frameloop="demand"
       dpr={mobile ? 1 : [1, 1.5]}
       shadows={mobile ? false : "percentage"}
-      gl={{ antialias: true, alpha: false }}
+      gl={{ antialias: true, alpha: true }}
       style={{ pointerEvents: "none" }}
     >
-      <color attach="background" args={[c.background]} />
       <Studio {...props} mobile={mobile} />
     </Canvas>
   )

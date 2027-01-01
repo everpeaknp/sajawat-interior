@@ -1,16 +1,19 @@
-.head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem; padding-block: clamp(2.5rem, 6vw, 5rem) 2rem; }
-.head h1 { font-size: clamp(2.5rem, 6vw, 5rem); line-height: 1; letter-spacing: -0.05em; }
+.head { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; gap: 1rem; padding-block: clamp(1.5rem, 4vw, 3rem) 2rem; }
+.headText h1 { font-size: clamp(2.5rem, 6vw, 5rem); line-height: 1; letter-spacing: -0.05em; }
+.headText p { max-width: 24rem; margin-block: 1.25rem; color: var(--muted-foreground); line-height: 1.6; }
+.headScene { min-width: 0; overflow: hidden; height: clamp(18rem, 55svh, 34rem); }
+@media (min-width: 48rem) { .head { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); } }
 
-.masonry { columns: 2; column-gap: 0.5rem; }
-.masonry li { break-inside: avoid; margin-bottom: 0.5rem; }
+.masonry { display: flex; align-items: flex-start; gap: 1rem; }
+.masonry ul { flex: 1; min-width: 0; }
+.masonry li { margin-bottom: 1rem; }
 .masonry button { position: relative; display: block; width: 100%; overflow: hidden; background: var(--paper); }
-.masonry img { width: 100%; height: auto; transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+.masonry button > div { display: block; }
+.masonry img { display: block; width: 100%; height: auto; transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
 .masonry span { position: absolute; inset: auto 0 0; padding: 2.5rem 1rem 0.85rem; text-align: left; font-size: 0.9rem; font-weight: 500; color: white; background: linear-gradient(to top, rgb(0 0 0 / 0.75), transparent); opacity: 0; transition: opacity 0.3s; }
 .masonry button:hover img, .masonry button:focus-visible img { transform: scale(1.05); }
 .masonry button:hover span, .masonry button:focus-visible span { opacity: 1; }
 .masonry button:focus-visible { outline-offset: -3px; }
-@media (min-width: 48rem) { .masonry { columns: 3; } }
-@media (min-width: 80rem) { .masonry { columns: 4; } }
 
 .viewer { margin: auto; max-width: min(92vw, 70rem); background: white; padding: 0; }
 .viewer::backdrop { background: rgb(0 0 0 / 0.85); }
@@ -89,3 +92,22 @@
 .drop, .builder, .estimate, .stage { border-radius: 1.5rem; }
 
 .drop, .builder, .estimate, .stage, .catalog button, .output { box-shadow: var(--lift); }
+
+/* The studio heading sits beside a second set of furniture, which drifts at its own pace. */
+.studioHead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+.studioHead > :first-child { flex: 1 1 18rem; }
+.studioScene { flex: 0 1 24rem; min-width: 0; height: 18rem; }
+.masonry li button { border-radius: 1.5rem; box-shadow: var(--lift); }
+.masonry button img { border-radius: 0 !important; }
+
+/* Arrival: the heading lines rise in turn, and each photo swings up as it scrolls into view. */
+@media (prefers-reduced-motion: no-preference) {
+  .headText h1, .headText p, .headText a { animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .headText p { animation-delay: 0.15s; }
+  .headText a { animation-delay: 0.3s; }
+  @supports (animation-timeline: view()) {
+    .masonry li { animation: arrive linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+  }
+}
+@keyframes rise { from { opacity: 0; translate: 0 2rem; } }
+@keyframes arrive { from { opacity: 0; scale: 0.86; rotate: x 24deg; translate: 0 3rem; } }
