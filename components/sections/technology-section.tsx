@@ -7,6 +7,7 @@ import { ArrowRight } from "lucide-react"
 import { motion, useMotionValueEvent, useScroll, useTransform, type MotionValue } from "framer-motion"
 import { jumpToPosition } from "@/components/page-motion"
 import { useMotionEnabled } from "@/hooks/use-motion-enabled"
+import { wave } from "@/lib/wave"
 import styles from "./room-lamp.module.css"
 
 const rooms = [
@@ -15,13 +16,6 @@ const rooms = [
   { id: "bedroom", name: "Bedroom", title: "A full wall of timber wardrobes.", caption: "With lit glass shelves, a round mirror and a floating dressing table.", image: "/images/work/bedroom-04.jpg" },
   { id: "kitchen", name: "Kitchen", title: "A kitchen with two granite counters.", caption: "Sink by the window, hob across from it and glass cabinets at the end.", image: "/images/work/kitchen-01.jpg" },
 ]
-
-// A single wave along a panel's leading edge: flat at rest, deepest halfway through the change.
-function wave(progress: number) {
-  const height = Math.sin(progress * Math.PI) * 7
-  const edge = Array.from({ length: 41 }, (_, i) => `${i * 2.5}% ${(height * (1 - Math.sin(i / 40 * Math.PI * 2))).toFixed(2)}%`)
-  return `polygon(${edge.join(",")},100% 100%,0% 100%)`
-}
 
 // One room's full panel. It rises over the room before it, then sinks back a little as the next one arrives.
 function Panel({ room, index, progress }: { room: (typeof rooms)[number]; index: number; progress: MotionValue<number> }) {

@@ -7,6 +7,7 @@ import { FooterSection } from "@/components/sections/footer-section"
 import styles from "@/components/services/services-page.module.css"
 import { quoteNote, quoteServices } from "@/lib/consultation"
 import { Drift, Furniture3D } from "../design-ideas/parallax"
+import { Renovation } from "./renovation"
 
 export const metadata: Metadata = {
   title: "Services | Sajawat Interiors, Pokhara",
@@ -24,6 +25,8 @@ export default function ServicesPage() {
     <>
       <main className="services-overview bg-white">
         <ConstructionRoom />
+
+        <Renovation />
 
         <section id="field-visit" aria-labelledby="visit-title" className={`site-width section-space ${styles.visit}`}>
           <div className={styles.visitPhoto}>

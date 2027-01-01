@@ -9,35 +9,36 @@ import { ArrowLeft, ArrowRight, X } from "lucide-react"
 import { designIdeasItems } from "@/lib/design-ideas-data"
 import styles from "./design.module.css"
 
-type Shot = { src: string; title: string; href?: string }
+// size is the photo's own width and height, so its space is held before it loads.
+type Shot = { src: string; size: number[]; title: string; href?: string }
 
 const photos: Shot[] = [
-  { src: "/images/work/living-01.jpg", title: "Living room with a lit display wall and leaf-pattern rug" },
-  { src: "/images/work/bedroom-01.jpg", title: "Bedroom with a wave-shaped light above a grey headboard" },
-  { src: "/images/work/kitchen-01.jpg", title: "White kitchen with a granite island and black hood" },
-  { src: "/images/work/dining-01.jpg", title: "Double-height dining room with a glass gallery" },
-  { src: "/images/work/dressing-01.jpg", title: "Dressing area with a glass wardrobe and round mirror" },
-  { src: "/images/work/living-02.jpg", title: "Long living room with a stepped ceiling and timber coffee tables" },
-  { src: "/images/work/bedroom-02.jpg", title: "Bed below a lit marble headboard panel" },
-  { src: "/images/work/kitchen-02.jpg", title: "Grey kitchen counter with pendant lights" },
-  { src: "/images/work/dining-03.jpg", title: "Dining table below a hanging chandelier" },
-  { src: "/images/work/dressing-04.jpg", title: "Floating dresser with a round mirror" },
-  { src: "/images/work/living-03.jpg", title: "Living room with brown sofas and a layered ceiling" },
-  { src: "/images/work/bedroom-03.jpg", title: "Cream bedroom with a padded headboard" },
-  { src: "/images/work/kitchen-03.jpg", title: "Granite counter under brass pendant lights" },
-  { src: "/images/work/dining-04.jpg", title: "Staircase with lit steps beside the dining table" },
-  { src: "/images/work/living-05.jpg", title: "Timber display unit with warm shelf lighting" },
-  { src: "/images/work/bedroom-04.jpg", title: "Timber wardrobe and round backlit mirror" },
-  { src: "/images/work/kitchen-07.jpg", title: "Brown kitchen with an island" },
-  { src: "/images/work/living-06.jpg", title: "Timber-framed sofas on a marble floor under an orange-lit ceiling" },
-  { src: "/images/work/bedroom-05.jpg", title: "Channelled headboard against fluted wall panels" },
-  { src: "/images/work/kitchen-09.jpg", title: "White kitchen with a granite worktop" },
-  { src: "/images/work/living-07.jpg", title: "Living room with grey sofas and a timber media wall" },
-  { src: "/images/work/bedroom-11.jpg", title: "Bedroom with a cove-lit ceiling" },
-  { src: "/images/work/living-08.jpg", title: "Living room with dark sofas and a chandelier" },
-  { src: "/images/work/living-09.jpg", title: "Living room with a chandelier and fluted timber television wall" },
-  { src: "/images/work/living-10.jpg", title: "Open living and kitchen space with a marble floor" },
-  { src: "/images/work/living-11.jpg", title: "Backlit television wall with white cabinets" },
+  { src: "/images/work/living-01.jpg", size: [1500, 2000], title: "Living room with a lit display wall and leaf-pattern rug" },
+  { src: "/images/work/bedroom-01.jpg", size: [1500, 2000], title: "Bedroom with a wave-shaped light above a grey headboard" },
+  { src: "/images/work/kitchen-01.jpg", size: [1440, 2560], title: "White kitchen with a granite island and black hood" },
+  { src: "/images/work/dining-01.jpg", size: [924, 2000], title: "Double-height dining room with a glass gallery" },
+  { src: "/images/work/dressing-01.jpg", size: [1500, 2000], title: "Dressing area with a glass wardrobe and round mirror" },
+  { src: "/images/work/living-02.jpg", size: [1126, 2000], title: "Long living room with a stepped ceiling and timber coffee tables" },
+  { src: "/images/work/bedroom-02.jpg", size: [1500, 2000], title: "Bed below a lit marble headboard panel" },
+  { src: "/images/work/kitchen-02.jpg", size: [924, 2000], title: "Grey kitchen counter with pendant lights" },
+  { src: "/images/work/dining-03.jpg", size: [1440, 2560], title: "Dining table below a hanging chandelier" },
+  { src: "/images/work/dressing-04.jpg", size: [1500, 2000], title: "Floating dresser with a round mirror" },
+  { src: "/images/work/living-03.jpg", size: [1500, 2000], title: "Living room with brown sofas and a layered ceiling" },
+  { src: "/images/work/bedroom-03.jpg", size: [1500, 2000], title: "Cream bedroom with a padded headboard" },
+  { src: "/images/work/kitchen-03.jpg", size: [1440, 2560], title: "Granite counter under brass pendant lights" },
+  { src: "/images/work/dining-04.jpg", size: [1440, 2560], title: "Staircase with lit steps beside the dining table" },
+  { src: "/images/work/living-05.jpg", size: [1500, 2000], title: "Timber display unit with warm shelf lighting" },
+  { src: "/images/work/bedroom-04.jpg", size: [1500, 2000], title: "Timber wardrobe and round backlit mirror" },
+  { src: "/images/work/kitchen-07.jpg", size: [1440, 2560], title: "Brown kitchen with an island" },
+  { src: "/images/work/living-06.jpg", size: [1440, 2560], title: "Timber-framed sofas on a marble floor under an orange-lit ceiling" },
+  { src: "/images/work/bedroom-05.jpg", size: [1500, 2000], title: "Channelled headboard against fluted wall panels" },
+  { src: "/images/work/kitchen-09.jpg", size: [1440, 2560], title: "White kitchen with a granite worktop" },
+  { src: "/images/work/living-07.jpg", size: [2000, 1500], title: "Living room with grey sofas and a timber media wall" },
+  { src: "/images/work/bedroom-11.jpg", size: [1126, 2000], title: "Bedroom with a cove-lit ceiling" },
+  { src: "/images/work/living-08.jpg", size: [2000, 1500], title: "Living room with dark sofas and a chandelier" },
+  { src: "/images/work/living-09.jpg", size: [1440, 2560], title: "Living room with a chandelier and fluted timber television wall" },
+  { src: "/images/work/living-10.jpg", size: [2000, 1500], title: "Open living and kitchen space with a marble floor" },
+  { src: "/images/work/living-11.jpg", size: [1440, 2560], title: "Backlit television wall with white cabinets" },
 ]
 
 // A photo that belongs to a design idea links to it.
@@ -80,7 +81,7 @@ function Tile({ shot, onOpen }: { shot: Shot; onOpen: () => void }) {
   return (
     <button ref={ref} type="button" aria-label={`View ${shot.title}`} onClick={onOpen}>
       <motion.div style={moving ? { y, scale: 1.14 } : undefined}>
-        <Image src={shot.src} alt="" width={800} height={800} sizes="(min-width: 1024px) 30vw, 50vw" />
+        <Image src={shot.src} alt="" width={shot.size[0]} height={shot.size[1]} sizes="(min-width: 1024px) 30vw, 50vw" />
       </motion.div>
       <span aria-hidden>{shot.title}</span>
     </button>
@@ -112,7 +113,7 @@ export function MasonryGallery() {
         onClick={event => { if (event.target === dialog.current) dialog.current?.close() }}
         onKeyDown={event => { if (event.key === "ArrowLeft") step(-1); if (event.key === "ArrowRight") step(1) }}>
         <div>
-          <Image key={shot.src} src={shot.src} alt={shot.title} width={1600} height={1600} sizes="90vw" />
+          <Image key={shot.src} src={shot.src} alt={shot.title} width={shot.size[0]} height={shot.size[1]} sizes="90vw" />
           <div className={styles.viewerBar}>
             <p>{shot.title}</p>
             {shot.href && <Link href={shot.href}>View details <ArrowRight size={16} aria-hidden /></Link>}

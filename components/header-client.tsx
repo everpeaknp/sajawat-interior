@@ -161,7 +161,7 @@ export function HeaderClient({ navItems }: { navItems: NavItem[] }) {
                 </div>
                 {expanded && (
                   <div className="mega-menu" id={id} data-lenis-prevent="">
-                    <div className="site-width grid gap-7 lg:grid-cols-[1fr_1fr_1fr_1.2fr]">
+                    <div className={`site-width grid gap-7 ${item.columns.length === 2 ? "lg:grid-cols-[1fr_1fr_1.2fr]" : "lg:grid-cols-[1fr_1fr_1fr_1.2fr]"}`}>
                       {item.columns.map(column => (
                         <div key={column.heading}>
                           <p className="eyebrow mb-3 text-muted-foreground">{column.heading}</p>

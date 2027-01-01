@@ -33,7 +33,7 @@ const navigation: NavItem[] = [
       { heading: "Interiors", links: [
         { label: "Modular kitchens", href: "/rooms/kitchen", image: "/images/work/kitchen-01.jpg" },
         { label: "Bedroom design", href: "/rooms/bedroom", image: "/images/work/bedroom-01.jpg" },
-        { label: "Renovation", href: "/contact?service=renovation", image: "/images/work/living-05.jpg" },
+        { label: "Renovation", href: "/services#renovation", image: "/images/work/living-05.jpg" },
         { label: "Complete interiors", href: "/contact?service=turnkey-interiors", image: "/images/work/bedroom-03.jpg" },
       ] },
       { heading: "Design & styling", links: [
@@ -53,6 +53,10 @@ const navigation: NavItem[] = [
     label: "Design Ideas", href: "/design-ideas", overview: "All design ideas", image: "/images/work/living-01.jpg",
     columns: [
       { heading: "Mood boards", links: ideaLinks("mood") },
+      { heading: "Your own room", links: [
+        { label: "Try furniture on your photo", href: "/design-ideas#studio" },
+        { label: "Estimate your price", href: "/design-ideas#price-estimate" },
+      ] },
     ],
   },
 ]
