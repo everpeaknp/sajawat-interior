@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, type FormEvent } from "react"
-import { Check, LockKeyhole, Pencil } from "lucide-react"
+import { Check, House, LockKeyhole, Mail, MapPin, Palette, Pencil, Phone, UserRound } from "lucide-react"
 import type { Customer } from "@/lib/customers"
 import { projectTypes } from "@/lib/consultation"
 import { designStyles } from "@/lib/design-ideas-data"
@@ -35,7 +35,7 @@ export function ProfileDetails({ customer }: { customer: Customer }) {
   }
 
   return (
-    <section aria-labelledby="details-heading" className="min-w-0 rounded-2xl border p-5 sm:p-9">
+    <section aria-labelledby="details-heading" className="min-w-0 rounded-3xl bg-white p-5 shadow-(--lift) sm:p-8">
       <div className="mb-7 flex flex-wrap items-center justify-between gap-3">
         <h2 id="details-heading" className="text-2xl sm:text-3xl">{editing ? "Edit profile" : "Personal details"}</h2>
         {!editing && (
@@ -83,15 +83,18 @@ export function ProfileDetails({ customer }: { customer: Customer }) {
           </div>
         </form>
       ) : (
-        <dl className="grid gap-x-7 gap-y-6 sm:grid-cols-2 sm:gap-y-8">
-          {[
-            ["Full name", customer.name], ["Login email", customer.email],
-            ["Phone", customer.phone], ["Project location", customer.location],
-            ["Project type", customer.project], ["Design style", style?.title],
-          ].map(([label, value]) => (
-            <div key={label} className="min-w-0">
-              <dt className="mb-1.5 text-sm text-muted-foreground">{label}</dt>
-              <dd className="font-medium [overflow-wrap:anywhere]">{value || <span className="font-normal text-muted-foreground">Not set</span>}</dd>
+        <dl className="grid gap-3 sm:grid-cols-2">
+          {([
+            ["Full name", customer.name, UserRound], ["Login email", customer.email, Mail],
+            ["Phone", customer.phone, Phone], ["Project location", customer.location, MapPin],
+            ["Project type", customer.project, House], ["Design style", style?.title, Palette],
+          ] as const).map(([label, value, Icon]) => (
+            <div key={label} className="flex min-w-0 items-center gap-4 rounded-2xl bg-(--paper) p-4 !shadow-none">
+              <span className="grid size-11 shrink-0 place-items-center rounded-full bg-white text-(--accent)"><Icon size={18} aria-hidden /></span>
+              <div className="min-w-0">
+                <dt className="text-xs text-muted-foreground">{label}</dt>
+                <dd className="mt-0.5 font-medium [overflow-wrap:anywhere]">{value || <span className="font-normal text-muted-foreground">Not set</span>}</dd>
+              </div>
             </div>
           ))}
         </dl>

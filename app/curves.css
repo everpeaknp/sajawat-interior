@@ -50,3 +50,28 @@ main form [aria-invalid="true"] { border-color: var(--destructive); }
 main .room-card { border-radius: var(--curve); box-shadow: var(--lift); }
 main .room-card-close { top: 1.75rem; right: 1.75rem; border-radius: 999px; }
 main .room-card-actions a { border-radius: 999px; }
+
+/* Room galleries. */
+.bento { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 13rem; gap: .75rem; }
+.bento > :first-child { grid-column: span 2; grid-row: span 2; }
+.bento[data-count="1"] > *, .bento[data-count="2"] > :last-child { grid-column: span 2; }
+.bento[data-count="2"] > :last-child { grid-row: span 2; }
+@media (min-width: 48rem) {
+  .bento { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 19rem; gap: 1rem; }
+  .bento[data-count="1"] > * { grid-column: span 3; }
+  .bento[data-count="2"] > :last-child { grid-column: span 1; }
+  .bento[data-flip] > :first-child { grid-column: 2 / span 2; }
+  .bento[data-flip] > :nth-child(2) { grid-column: 1; grid-row: 1; }
+  .bento[data-flip] > :nth-child(3) { grid-column: 1; grid-row: 2; }
+  .bento[data-flip][data-count="2"] > :nth-child(2) { grid-row: 1 / span 2; }
+}
+main .bento button.bento-tile { position: relative; overflow: hidden; border-radius: 1rem; background: #ecece9; cursor: zoom-in; }
+main .bento .bento-tile img { border-radius: 0; object-fit: cover; }
+.bento-tag { position: absolute; top: .75rem; left: .75rem; max-width: calc(100% - 1.5rem); overflow: hidden; border-radius: 999px; background: rgb(20 20 18 / .5); padding: .35rem .8rem; color: white; font-size: .75rem; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; backdrop-filter: blur(6px); }
+.bento-tile[data-state="wait"] img { clip-path: inset(100% 0 0 0); opacity: .3; scale: 1.15; }
+.bento-tile[data-state="wait"] .bento-tag { opacity: 0; }
+.bento-tile[data-state="in"] img { clip-path: inset(0); transition: clip-path .9s cubic-bezier(.22, 1, .36, 1), opacity .9s, scale 1.2s cubic-bezier(.22, 1, .36, 1); }
+.bento-tile[data-state="in"] .bento-tag { transition: opacity .4s .6s; }
+.bento-tile[data-state="in"]:nth-child(2), .bento-tile[data-state="in"]:nth-child(2) img { transition-delay: .12s; }
+.bento-tile[data-state="in"]:nth-child(3), .bento-tile[data-state="in"]:nth-child(3) img { transition-delay: .24s; }
+main .bento .bento-tile:hover img { scale: 1.04; }

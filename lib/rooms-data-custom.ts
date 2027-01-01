@@ -1,5 +1,18 @@
 
+import { roomFolders } from "./room-folders"
+
 export const rooms = [
+  {
+    id: 'wardrobe-dressing',
+    title: 'Wardrobe & Dressing',
+    category: 'bedroom',
+    filter: 'home',
+    tags: ['Wardrobe', 'Mirror', 'Storage'],
+    height: 'medium',
+    description: 'Glass wardrobes and floating dressers with round mirrors.',
+    image: '/images/work/dressing-01.jpg',
+    galleryImages: roomFolders.find(folder => folder.id === 'wardrobe-dressing')!.photos.map(photo => photo.src)
+  },
   // =========================
   // HOME SPACES
   // =========================
@@ -12,18 +25,18 @@ export const rooms = [
     height: 'large',
     description: 'Arrange sofas for conversation and leave a clear path to the windows.',
     image: '/images/work/living-01.jpg',
-    galleryImages: ['/images/work/living-01.jpg', '/images/work/living-03.jpg']
+    galleryImages: roomFolders.find(folder => folder.id === 'living-room')!.photos.map(photo => photo.src)
   },
   {
     id: 'dining-room',
-    title: 'Dining Room',
+    title: 'Dining & Staircase',
     category: 'kitchen',
     filter: 'home',
     tags: ['Elegant', 'Hosting', 'Traditional'],
     height: 'wide',
     description: 'Check the space behind each chair when everyone is at the table.',
     image: '/images/work/dining-01.jpg',
-    galleryImages: ['/images/work/dining-01.jpg', '/images/work/dining-03.jpg']
+    galleryImages: roomFolders.find(folder => folder.id === 'dining-room')!.photos.map(photo => photo.src)
   },
   {
     id: 'bedroom',
@@ -34,18 +47,18 @@ export const rooms = [
     height: 'medium',
     description: 'Plan bedside lighting and wardrobe doors around the way you move through the room.',
     image: '/images/work/bedroom-01.jpg',
-    galleryImages: ['/images/work/bedroom-01.jpg', '/images/work/bedroom-02.jpg']
+    galleryImages: roomFolders.find(folder => folder.id === 'bedroom')!.photos.map(photo => photo.src)
   },
   {
     id: 'kitchen',
-    title: 'Modular Kitchen',
+    title: 'Kitchen',
     category: 'kitchen',
     filter: 'home',
     tags: ['Functional', 'Contemporary', 'Warm'],
     height: 'medium',
     description: 'Compare corner units, pull-outs and islands for one or two people cooking.',
     image: '/images/work/kitchen-01.jpg',
-    galleryImages: ['/images/work/kitchen-01.jpg', '/images/work/kitchen-03.jpg']
+    galleryImages: roomFolders.find(folder => folder.id === 'kitchen')!.photos.map(photo => photo.src)
   },
   {
     id: 'bathroom',

@@ -36,7 +36,7 @@ export function RoomsHero() {
         <div data-arrive="list">
           <h1 className="mb-5 page-title">Rooms</h1>
           <p className="max-w-md leading-7 text-white/95">
-            Find a layout for your home, office or café. See how furniture, light and storage fit together in each room.
+            Browse our finished rooms. See how furniture, light and storage fit together in each one.
           </p>
         </div>
         <div className="mt-8 flex items-center justify-between">

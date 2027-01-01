@@ -1,12 +1,12 @@
 import { designIdeasItems } from "@/lib/design-ideas-data"
-import { rooms } from "@/lib/rooms-data-custom"
+import { roomFolders } from "@/lib/room-folders"
 import { HeaderClient } from "./header-client"
 import type { NavItem } from "./nav-types"
 
-function roomLinks(ids: string[]) {
-  return ids.flatMap(id => {
-    const room = rooms.find(item => item.id === id)
-    return room ? [{ label: room.id === "cafe" ? "Café" : room.title, href: "/rooms/" + id, image: room.image }] : []
+function roomLinks(...ids: string[]) {
+  return ids.map(id => {
+    const folder = roomFolders.find(item => item.id === id)!
+    return { label: folder.title, href: "/rooms/" + id, image: folder.photos[0].src }
   })
 }
 
@@ -22,9 +22,9 @@ const navigation: NavItem[] = [
   {
     label: "Rooms", href: "/rooms", overview: "Explore all rooms", image: "/images/work/living-03.jpg",
     columns: [
-      { heading: "Living & dining", links: roomLinks(["living-room", "family-room", "kitchen", "dining-room", "lounge"]) },
-      { heading: "Private spaces", links: roomLinks(["bedroom", "master-suite", "kids-room", "bathroom", "guest-bedroom"]) },
-      { heading: "Work & hospitality", links: roomLinks(["home-office", "office-space", "cafe", "restaurant"]) },
+      { heading: "Living & dining", links: roomLinks("living-room", "dining-room") },
+      { heading: "Cooking", links: roomLinks("kitchen") },
+      { heading: "Private spaces", links: roomLinks("bedroom", "wardrobe-dressing") },
     ],
   },
   {

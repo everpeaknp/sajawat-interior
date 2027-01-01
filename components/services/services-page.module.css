@@ -492,10 +492,8 @@
 .pricingScene { flex: 0 1 26rem; min-width: 0; height: 18rem; }
 
 .renovation { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; gap: 2rem; padding-block: clamp(2rem, 6vw, 5rem); }
-.renovationSection { scroll-margin-top: var(--header-height); }
-/* The shadow sits outside the clipped sheet, so it follows the wave. */
-.renovationLift { filter: drop-shadow(0 -10px 18px rgb(37 30 20 / .16)); }
-.renovationSheet { background: var(--paper); }
+.renovationSection { overflow: clip; scroll-margin-top: var(--header-height); }
+.renovationSlat { position: absolute; z-index: 1; top: 0; bottom: 0; background: #ebe8e2; }
 .renovationPhoto { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 1.5rem; box-shadow: var(--lift); }
 .renovationPhoto img { object-fit: cover; }
 .renovationSteps { display: grid; gap: 0.75rem; margin-top: 1.75rem; }

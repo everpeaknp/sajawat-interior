@@ -24,6 +24,7 @@ export interface RoomStyle {
 }
 
 const stylesByRoom: Record<string, readonly RoomStyle[]> = {
+  "wardrobe-dressing": [],
   "living-room": livingRoomStyles,
   "family-room": familyRoomStyles,
   lounge: livingRoomStyles,

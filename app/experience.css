@@ -507,3 +507,12 @@ body:has(#timing[data-visible="true"]) :is(.scroll-to-top, .floating-chat) { vis
   .room-step h2 { --reach: 2rem; --climb: -.6rem; }
   .room-step p { --reach: 3.5rem; --climb: -1rem; }
 }
+
+/* Book consultation in the navbar: a band of light crosses it every few seconds and the arrow nudges after it. */
+@media (prefers-reduced-motion: no-preference) {
+  .header-booking, .header-booking-mobile { position: relative; overflow: hidden; }
+  .header-booking::after, .header-booking-mobile::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 45%; background: linear-gradient(105deg, transparent, rgb(255 255 255 / .55), transparent); translate: -110% 0; pointer-events: none; animation: booking-sheen 3.5s ease-in-out infinite; }
+  .header-booking svg, .header-booking-mobile svg { animation: booking-nudge 3.5s ease-in-out infinite; }
+}
+@keyframes booking-sheen { 40%, 100% { translate: 240% 0; } }
+@keyframes booking-nudge { 0%, 30%, 60%, 100% { translate: 0; } 40%, 50% { translate: 6px 0; } 45% { translate: 1px 0; } }
