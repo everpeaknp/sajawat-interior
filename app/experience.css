@@ -400,13 +400,17 @@ body:has(#timing[data-visible="true"]) :is(.scroll-to-top, .floating-chat) { vis
 /* Service points inside the finished room. */
 .room-pins { position: absolute; inset: 0; pointer-events: none; visibility: hidden; opacity: 0; transition: opacity .4s, visibility .4s; }
 .room-pins[data-ready="true"] { visibility: visible; opacity: 1; }
-.room-pin { position: absolute; display: flex; align-items: center; transform: translate(-1.25rem, -50%); pointer-events: auto; font-size: .85rem; font-weight: 500; white-space: nowrap; }
-.room-pin i { display: grid; width: 2.5rem; height: 2.5rem; place-items: center; border: 2px solid white; background: #25251f; color: white; font-style: normal; box-shadow: 0 6px 18px rgb(0 0 0 / .25); transition: background-color .2s; }
-.room-pin span { height: 2.5rem; padding-inline: .85rem; display: flex; align-items: center; background: white; box-shadow: 0 6px 18px rgb(0 0 0 / .18); }
-/* The right-hand point opens its label inward so it never leaves the screen. */
-.room-pin[data-pin="modular-kitchens"] { flex-direction: row-reverse; transform: translate(calc(-100% + 1.25rem), -50%); }
+/* A dot on the thing itself, a short stem and the name above it. The dot's centre is the spot. */
+.room-pin { position: absolute; display: flex; flex-direction: column; align-items: center; transform: translate(-50%, calc(-100% + .6rem)); pointer-events: auto; font-size: .85rem; font-weight: 500; white-space: nowrap; }
+.room-pin span { position: relative; height: 2.25rem; margin-bottom: 1.5rem; padding-inline: .95rem; display: flex; align-items: center; background: white; box-shadow: 0 6px 18px rgb(0 0 0 / .18); transition: background-color .2s, color .2s; }
+.room-pin span::after { content: ""; position: absolute; top: 100%; left: calc(50% - 1px); width: 2px; height: 1.5rem; background: white; box-shadow: 0 0 6px rgb(0 0 0 / .3); }
+.room-pin i { width: 1.2rem; height: 1.2rem; border: 3px solid white; border-radius: 999px; background: #e99816; box-shadow: 0 2px 10px rgb(0 0 0 / .45); transition: scale .2s; }
 .room-pin:hover, .room-pin[aria-pressed="true"] { z-index: 1; }
-.room-pin:hover i, .room-pin[aria-pressed="true"] i { background: #e99816; }
+.room-pin:hover span, .room-pin[aria-pressed="true"] span { background: #25251f; color: white; }
+.room-pin:hover i, .room-pin[aria-pressed="true"] i { scale: 1.3; }
+.room-more { position: absolute; bottom: 1.25rem; left: 4%; display: flex; min-height: 2.75rem; align-items: center; gap: .5rem; border: 1px solid var(--foreground); border-radius: 999px; background: white; padding-inline: 1rem; pointer-events: auto; font-size: .85rem; font-weight: 500; white-space: nowrap; }
+.room-more[data-more="bedroom-design"] { bottom: 4.5rem; }
+.room-more:hover, .room-more[aria-pressed="true"] { border-color: #e99816; background: #e99816; color: white; }
 .room-card { position: absolute; top: 1rem; left: clamp(1rem, 4vw, 4rem); max-height: calc(100% - 2rem); width: min(31%, 27rem); overflow-y: auto; overscroll-behavior: contain; background: white; border: 1px solid var(--border); padding: 1.25rem; pointer-events: auto; animation: studio-in .35s ease-out; }
 .room-card-photo { position: relative; aspect-ratio: 16 / 10; }
 .room-card-photo img { object-fit: cover; }
@@ -423,7 +427,11 @@ body:has(#timing[data-visible="true"]) :is(.scroll-to-top, .floating-chat) { vis
 .relative:has(> .room-pins[data-ready="true"][data-picked="true"]) > .room-title { visibility: hidden !important; }
 .room-cue { flex-wrap: wrap; column-gap: 2rem; }
 @media (orientation: portrait), (max-width: 1023px) {
+  /* No room for names on a narrow screen: the dots alone, with a finger-sized target. */
+  .room-pin { width: 2.75rem; height: 2.75rem; justify-content: center; transform: translate(-50%, -50%); }
   .room-pin span { display: none; }
+  .room-more { top: 1rem; bottom: auto; left: auto; right: calc(50% + .25rem); }
+  .room-more[data-more="bedroom-design"] { bottom: auto; right: auto; left: calc(50% + .25rem); }
 }
 @media (orientation: portrait) {
   .room-card { inset: auto .75rem .75rem; width: auto; max-height: 62%; }

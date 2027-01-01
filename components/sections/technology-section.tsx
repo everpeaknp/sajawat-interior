@@ -10,10 +10,10 @@ import { useMotionEnabled } from "@/hooks/use-motion-enabled"
 import styles from "./room-lamp.module.css"
 
 const rooms = [
-  { id: "living-room", name: "Living room", title: "Room for what you love.", image: "/images/work/living-01.jpg" },
-  { id: "dining-room", name: "Dining room", title: "Dinner under two floors.", image: "/images/work/dining-01.jpg" },
-  { id: "bedroom", name: "Bedroom", title: "Light behind the timber.", image: "/images/work/bedroom-04.jpg" },
-  { id: "kitchen", name: "Kitchen", title: "Stone on both sides.", image: "/images/work/kitchen-01.jpg" },
+  { id: "living-room", name: "Living room", title: "A TV wall made for display.", caption: "Lit glass shelves for brass and copper, around a timber and marble panel.", image: "/images/work/living-01.jpg" },
+  { id: "dining-room", name: "Dining room", title: "Dining under a double-height ceiling.", caption: "A quilted table base, grey chairs and a lit staircase beside them.", image: "/images/work/dining-01.jpg" },
+  { id: "bedroom", name: "Bedroom", title: "A full wall of timber wardrobes.", caption: "With lit glass shelves, a round mirror and a floating dressing table.", image: "/images/work/bedroom-04.jpg" },
+  { id: "kitchen", name: "Kitchen", title: "A kitchen with two granite counters.", caption: "Sink by the window, hob across from it and glass cabinets at the end.", image: "/images/work/kitchen-01.jpg" },
 ]
 
 // A single wave along a panel's leading edge: flat at rest, deepest halfway through the change.
@@ -74,7 +74,8 @@ function RoomFilm() {
 
         <div className="site-width relative z-10 flex flex-col gap-5 pb-6 sm:pb-10 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <p key={room.id} className={`${styles.title} max-w-[12ch] text-[clamp(2rem,min(5.5vw,10svh),5.5rem)] leading-[1.02] tracking-[-.045em]`}>{room.title}</p>
+            <p key={room.id} className={`${styles.title} max-w-[16ch] text-[clamp(1.75rem,min(4.2vw,8svh),4rem)] leading-[1.05] tracking-[-.035em] text-balance`}>{room.title}</p>
+            <p className="mt-3 max-w-[42ch] text-sm leading-relaxed text-white/85 sm:text-base">{room.caption}</p>
             <Link href={"/rooms/" + room.id} className="group mt-3 inline-flex min-h-12 items-center gap-5 text-base">
               See the {room.name.toLowerCase()}
               <ArrowRight size={18} aria-hidden className="transition-transform group-hover:translate-x-1" />

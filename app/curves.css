@@ -32,7 +32,7 @@ main li > i, main li > span:has(+ h3), main i[style], .home-overview i { border-
 main li > button:has(> img) { overflow: hidden; border-radius: var(--curve); }
 
 /* Numbered points in the 3D room. */
-.room-pin i, .room-pin span { border-radius: 999px; }
+.room-pin span { border-radius: 999px; }
 
 /* Underlined form fields become full rounded boxes; a curved underline looks broken. */
 main form :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]), select, textarea) {

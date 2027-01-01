@@ -6,6 +6,9 @@ import Link from "next/link"
 import { ArrowRight, X } from "lucide-react"
 import { coreServices } from "@/lib/consultation"
 
+// These two aren't in a living room, so they sit beside it as plain buttons.
+const elsewhere = ["modular-kitchens", "bedroom-design"]
+
 // RoomParts moves each [data-pin] onto its spot in the room and reveals the layer once built.
 export function ServicePins({ layer }: { layer: RefObject<HTMLDivElement | null> }) {
   const [picked, setPicked] = useState<string | null>(null)
@@ -32,16 +35,19 @@ export function ServicePins({ layer }: { layer: RefObject<HTMLDivElement | null>
   return (
     <div ref={layer} className="room-pins" data-picked={picked !== null}
       onKeyDown={event => { if (event.key === "Escape" && picked) close() }}>
-      {coreServices.map((item, index) => (
-        <button key={item.id} type="button" data-pin={item.id} className="room-pin"
-          aria-pressed={item.id === picked} aria-label={item.title}
-          onPointerEnter={event => { opener.current = event.currentTarget; hover(event, item.id, 120) }}
-          onPointerLeave={event => hover(event, null, 600)}
-          onClick={event => { stay(); opener.current = event.currentTarget; setPicked(item.id) }}>
-          <i aria-hidden>{index + 1}</i>
-          <span aria-hidden>{item.title}</span>
-        </button>
-      ))}
+      {coreServices.map(item => {
+        const away = elsewhere.includes(item.id)
+        return (
+          <button key={item.id} type="button" data-pin={away ? undefined : item.id}
+            className={away ? "room-more" : "room-pin"} data-more={away ? item.id : undefined}
+            aria-pressed={item.id === picked} aria-label={item.title}
+            onPointerEnter={event => { opener.current = event.currentTarget; hover(event, item.id, 120) }}
+            onPointerLeave={event => hover(event, null, 600)}
+            onClick={event => { stay(); opener.current = event.currentTarget; setPicked(item.id) }}>
+            {away ? <>{item.title} <ArrowRight size={14} aria-hidden /></> : <><span aria-hidden>{item.title}</span><i aria-hidden /></>}
+          </button>
+        )
+      })}
 
       {service && (
         <aside key={service.id} className="room-card" aria-labelledby="room-card-title" data-lenis-prevent

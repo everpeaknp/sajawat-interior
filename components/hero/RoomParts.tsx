@@ -11,15 +11,13 @@ import { roomTurn, phase, roomConfig, type RoomProgress } from "@/hooks/useScrol
 const { colors: c, time } = roomConfig
 type Point = [number, number, number]
 type Props = { progress: RefObject<RoomProgress>; onFailure: () => void; pins: RefObject<HTMLDivElement | null> }
-// Where each service sits in the room. Kitchens and bedrooms borrow the nearest feature.
+// What each service points at. Kitchens and bedrooms aren't in this room, so they have no point.
 const spots: Record<string, Point> = {
-  "modular-kitchens": [2.02, 1.92, -1.5],
-  "custom-furniture": [0.7, 0.45, -1.4],
-  "space-planning": [1.7, 0.02, 0.9],
-  "bedroom-design": [-2.7, 2.05, 0.2],
-  "furniture-styling": [-2.1, 0.8, 0.4],
-  "turnkey-interiors": [-0.5, 1.75, -1.75],
-  "renovation": [-1.5, 0.03, 1.5],
+  "custom-furniture": [0.7, 0.45, -1.4], // the timber TV console
+  "space-planning": [1.7, 0.02, 0.9], // the open floor
+  "furniture-styling": [-2.1, 0.8, 0.4], // the sofa
+  "turnkey-interiors": [-0.5, 1.75, -1.75], // the finished TV wall
+  "renovation": [-1.5, 0.03, 1.5], // the flooring
 }
 type Surface = "stone" | "wood" | "linen" | "rug" | "plaster"
 const pi = Math.PI
