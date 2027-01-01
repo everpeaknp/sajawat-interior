@@ -36,7 +36,7 @@ export function RoomSubPage({ roomType, roomName, description, basePath }: RoomS
         {room && (
           <section aria-label={title + " gallery"} className="bg-white py-12 md:py-20">
             <div className="site-width">
-              <BentoGallery photos={photos} />
+              <BentoGallery photos={photos} room={roomType} title={title} />
             </div>
           </section>
         )}

@@ -33,7 +33,7 @@ export default function RoomsClient() {
                 </div>
                 <RoomActions room={folder.id} />
               </div>
-              <BentoGallery photos={photos} />
+              <BentoGallery photos={photos} all={folder.photos} room={folder.id} title={folder.title} />
               <Link href={"/rooms/" + folder.id} className="text-link mt-6">
                 View all {folder.photos.length} {folder.title.toLowerCase()} photos <ArrowRight size={17} aria-hidden />
               </Link>

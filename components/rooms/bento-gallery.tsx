@@ -2,13 +2,16 @@
 
 import Image from "next/image"
 import { useEffect, useRef, useState } from "react"
-import { PhotoViewer } from "@/components/photo-viewer"
+import { RoomViewer, type Shot } from "@/components/rooms/room-viewer"
 import { useMotionEnabled } from "@/hooks/use-motion-enabled"
 
-type Shot = { src: string, name: string, alt: string }
-
 // One large photo with two stacked beside it; the sides swap on every next set.
-export function BentoGallery({ photos }: { photos: readonly Shot[] }) {
+export function BentoGallery({ photos, all = photos, room, title }: {
+  photos: readonly Shot[]
+  all?: readonly Shot[]
+  room: string
+  title: string
+}) {
   const root = useRef<HTMLDivElement>(null)
   const [selected, setSelected] = useState<number | null>(null)
   const enabled = useMotionEnabled()
@@ -39,7 +42,7 @@ export function BentoGallery({ photos }: { photos: readonly Shot[] }) {
         <div key={set[0].src} className="bento" data-count={set.length} data-flip={s % 2 === 1 || undefined}>
           {set.map((photo, i) => (
             <button key={photo.src} type="button" className="bento-tile" aria-label={"Enlarge " + photo.name}
-              onClick={() => setSelected(s * 3 + i)}>
+              onClick={() => setSelected(all.findIndex(item => item.src === photo.src))}>
               <Image src={photo.src} alt={photo.alt} fill sizes={i === 0 ? "(min-width: 768px) 820px, 92vw" : "(min-width: 768px) 410px, 46vw"} />
               <span className="bento-tag">{photo.name}</span>
             </button>
@@ -47,8 +50,7 @@ export function BentoGallery({ photos }: { photos: readonly Shot[] }) {
         </div>
       ))}
       {selected !== null && (
-        <PhotoViewer photos={photos.map(photo => ({ image: photo.src, alt: photo.name, description: photo.alt }))}
-          initial={selected} onClose={() => setSelected(null)} />
+        <RoomViewer photos={all} initial={selected} room={room} title={title} onClose={() => setSelected(null)} />
       )}
     </div>
   )

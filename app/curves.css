@@ -75,3 +75,22 @@ main .bento .bento-tile img { border-radius: 0; object-fit: cover; }
 .bento-tile[data-state="in"]:nth-child(2), .bento-tile[data-state="in"]:nth-child(2) img { transition-delay: .12s; }
 .bento-tile[data-state="in"]:nth-child(3), .bento-tile[data-state="in"]:nth-child(3) img { transition-delay: .24s; }
 main .bento .bento-tile:hover img { scale: 1.04; }
+
+/* Room photo view: a page of its own over the gallery. */
+.room-viewer { position: fixed; inset: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; overflow-y: auto; overscroll-behavior: contain; background: white; color: var(--foreground); }
+.viewer-bar { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgb(37 37 31 / .1); background: white; padding: .6rem clamp(1rem, 3vw, 2.5rem); }
+.viewer-body { display: grid; gap: 1.5rem; padding: 1rem clamp(1rem, 3vw, 2.5rem) 2.5rem; }
+.viewer-stage { position: relative; height: 60dvh; overflow: hidden; border-radius: 1.5rem; background: var(--paper); }
+main .room-viewer .viewer-stage img { border-radius: 0; object-fit: contain; }
+.viewer-info { min-width: 0; }
+main .room-viewer button.viewer-arrow { display: grid; width: 2.75rem; height: 2.75rem; place-items: center; border: 1px solid rgb(37 37 31 / .2); border-radius: 999px; }
+main .room-viewer button.viewer-arrow:hover { border-color: var(--foreground); }
+.viewer-thumbs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .5rem; margin-top: 1rem; padding: 3px; }
+main .room-viewer .viewer-thumbs button { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: .75rem; opacity: .55; }
+main .room-viewer .viewer-thumbs button[aria-current] { opacity: 1; outline: 2px solid var(--accent); outline-offset: 1px; }
+main .room-viewer .viewer-thumbs img { border-radius: 0; object-fit: cover; }
+@media (min-width: 64rem) {
+  .viewer-body { grid-template-columns: minmax(0, 1fr) 25rem; gap: 2.5rem; height: calc(100dvh - 4.1rem); padding-bottom: 1.5rem; }
+  .viewer-stage { height: 100%; }
+  .viewer-info { overflow-y: auto; padding: .5rem .25rem; }
+}

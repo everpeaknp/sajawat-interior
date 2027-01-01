@@ -1,16 +1,16 @@
-import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight, Instagram } from "lucide-react"
 import { FooterSection } from "@/components/sections/footer-section"
 import { InstagramSection } from "@/components/sections/instagram-section"
 import { instagramHandle, instagramUrl } from "@/lib/instagram"
+import { DesignerJourney } from "./designer-journey"
 
 export default function AboutPage() {
   return (
     <>
       <main>
-        <section className="site-width grid items-center gap-10 pb-16 pt-32 md:grid-cols-2 md:gap-16 md:pb-24 md:pt-40">
-          <div>
+        <DesignerJourney intro={
+          <div data-arrive="list">
             <p className="eyebrow mb-5 text-muted-foreground">Interior design · Pokhara</p>
             <h1 className="page-title">Sajawat Interiors</h1>
             <p className="mt-6 max-w-lg leading-7 text-muted-foreground">
@@ -24,11 +24,7 @@ export default function AboutPage() {
               </a>
             </div>
           </div>
-          <div data-arrive="frame" className="relative aspect-[5/4] overflow-hidden rounded-xl">
-            <Image src="/images/work/bedroom-01.jpg" alt="Bedroom interior featured by Sajawat Interiors"
-              fill sizes="(min-width: 768px) 45vw, 90vw" className="object-cover" />
-          </div>
-        </section>
+        } />
         <InstagramSection />
       </main>
       <FooterSection />
