@@ -1,0 +1,47 @@
+/* Curved corners site-wide. Unlayered, so it wins over Tailwind's square defaults. */
+:root { --curve: 1.5rem; --curve-sm: .875rem; }
+
+/* Buttons, tags and icon squares become pills. */
+main :is(button, a, label)[class*="bg-"]:not([class*="border-b"], [class*="border-t"]),
+main :is(button, a, label)[class~="border"],
+main :is(span, button)[class*="size-"],
+main :is(.button-primary, .button-secondary),
+.header-booking, .hero-cta-group a { border-radius: 999px; }
+
+main :is(input:not([type="checkbox"], [type="radio"], [type="range"]), select) { border-radius: var(--curve-sm); }
+
+/* Photos, videos, cards and panels. */
+main :is(a, button, div, span, figure)[class*="aspect-"],
+main :is(a, button)[class*="overflow-hidden"],
+main [class*="bg-card"],
+main :not(section)[class*="bg-(--paper)"],
+main [class*="bg-neutral-200"],
+main textarea, main fieldset,
+main img:not([src*="logo"], .hero-mosaic img, .room-sequence img, [data-hero="photo"] img, [class*="aspect-"] > span img),
+main video:not([data-hero="photo"] video),
+.mega-menu img, dialog img { border-radius: var(--curve); }
+
+main button[class*="aspect-"], main a[class*="aspect-"] { border-radius: var(--curve); }
+main [role="group"] span[class*="aspect-"] { border-radius: var(--curve-sm); }
+
+/* The hero's centre picture stays square while full screen and curves as the columns form. */
+.hero-panel { border-radius: calc(var(--reveal, 0) * var(--curve)); }
+
+/* Small badges and the gallery's picture buttons. */
+main li > i, main li > span:has(+ h3), main i[style], .home-overview i { border-radius: 999px; }
+main li > button:has(> img) { overflow: hidden; border-radius: var(--curve); }
+
+/* Numbered points in the 3D room. */
+.room-pin i, .room-pin span { border-radius: 999px; }
+
+/* Underlined form fields become full rounded boxes; a curved underline looks broken. */
+main form :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]), select, textarea) {
+  border: 1px solid rgb(37 37 31 / .18);
+  padding-inline: 1rem;
+}
+main form [aria-invalid="true"] { border-color: var(--destructive); }
+
+/* On wide screens the category list is underlined rows, which stay straight. */
+@media (min-width: 64rem) {
+  main nav button[class*="lg:border-t-0"] { border-radius: 0; }
+}

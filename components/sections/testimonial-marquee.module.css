@@ -1,16 +1,16 @@
 .section {
   overflow: hidden;
   background: #ffffff;
-  padding: 5.5rem 0 6.5rem;
+  padding: 8rem 0;
 }
 
 .heading {
   width: min(1280px, calc(100% - 48px));
-  margin: 0 auto 2.5rem;
+  margin: 0 auto 4rem;
 }
 
 .eyebrow {
-  margin: 0 0 0.75rem;
+  margin: 0 0 1.25rem;
   color: #747b86;
   font-size: 0.75rem;
   font-weight: 700;
@@ -24,13 +24,13 @@
   color: #25251f;
   font-size: clamp(2.25rem, 5vw, 4.75rem);
   font-weight: 500;
-  line-height: 0.98;
+  line-height: 1.12;
   letter-spacing: -0.045em;
 }
 
 .rows {
   display: grid;
-  gap: 3rem;
+  gap: 1.5rem;
 }
 
 .viewport {
@@ -60,14 +60,14 @@
   display: flex;
   flex-shrink: 0;
   align-items: flex-start;
-  gap: 1rem;
-  padding-right: 1rem;
+  gap: 1.5rem;
+  padding-right: 1.5rem;
 }
 
 .card {
   width: 29.5rem;
   margin: 0;
-  padding: 2rem 1.875rem 1.875rem;
+  padding: 2.5rem 2.25rem;
   background: #f5f5f3;
 }
 
@@ -94,10 +94,10 @@
 }
 
 .card blockquote {
-  margin: 1.75rem 0 0;
+  margin: 2rem 0 0;
   color: #1d1d19;
-  font-size: 1.25rem;
-  line-height: 1.5;
+  font-size: 1.15rem;
+  line-height: 1.75;
 }
 
 .author {
@@ -106,7 +106,10 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 0.25rem 1rem;
-  margin-top: 1.5rem;
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgb(0 0 0 / 0.1);
+  line-height: 1.6;
 }
 
 .author cite {
@@ -127,7 +130,9 @@
   gap: 2rem;
   align-items: start;
   width: min(1120px, calc(100% - 48px));
-  margin: 3.5rem auto 0;
+  margin: 6rem auto 0;
+  padding-top: 4rem;
+  border-top: 1px solid rgb(0 0 0 / 0.1);
 }
 
 .reviewIntro {
@@ -167,7 +172,7 @@
 .reviewForm textarea {
   width: 100%;
   border: 1px solid #d9dce1;
-  border-radius: 0;
+  border-radius: 999px;
   background: #ffffff;
   padding: 0.75rem 0.9rem;
   color: #25251f;
@@ -193,7 +198,7 @@
   align-items: center;
   justify-content: center;
   border: 0;
-  border-radius: 0;
+  border-radius: 999px;
   background: #e99816;
   padding: 0.75rem 1.25rem;
   color: #ffffff;
@@ -239,19 +244,20 @@
 
 @media (max-width: 639px) {
   .section {
-    padding: 4.25rem 0 5rem;
+    padding: 5rem 0;
   }
 
   .heading {
     width: calc(100% - 32px);
-    margin-bottom: 1.75rem;
+    margin-bottom: 2.5rem;
   }
 
   .review {
     grid-template-columns: 1fr;
     gap: 1.25rem;
     width: calc(100% - 32px);
-    margin-top: 2.25rem;
+    margin-top: 3.5rem;
+    padding-top: 2.5rem;
   }
 
   .rows {
@@ -284,3 +290,9 @@
     mask-image: none;
   }
 }
+
+.card { border-radius: 1.5rem; }
+
+.arrow { border-radius: 999px; }
+
+.reviewForm textarea { border-radius: 1.25rem; }

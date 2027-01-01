@@ -84,3 +84,6 @@
 .check { display: flex; align-items: center; gap: 0.6rem; }
 .check input { accent-color: #e99816; }
 @media (min-width: 64rem) { .builder { grid-template-columns: minmax(0, 1fr) 22rem; } .output { position: sticky; top: calc(var(--header-height) + 1rem); align-self: start; } }
+
+/* Curved corners. */
+.drop, .builder, .estimate, .stage { border-radius: 1.5rem; }

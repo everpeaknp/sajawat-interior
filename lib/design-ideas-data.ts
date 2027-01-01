@@ -148,8 +148,8 @@ export const designIdeasItems: DesignIdeaItem[] = [
   // Featured - navigate to style galleries
   {
     id: "9",
-    title: "Living room with a chandelier and fluted timber television wall",
-    description: "Living room with a chandelier and fluted timber television wall, from a Sajawat project.",
+    title: "Chandelier living room",
+    description: "A fluted timber television wall with lit shelves on both sides.",
     category: "featured",
     style: "kathmandu-contemporary",
     location: "kathmandu",
@@ -160,8 +160,8 @@ export const designIdeasItems: DesignIdeaItem[] = [
   },
   {
     id: "10",
-    title: "Channelled headboard against fluted wall panels",
-    description: "Channelled headboard against fluted wall panels, from a Sajawat project.",
+    title: "Channelled headboard",
+    description: "Padded channels set against fluted wall panels.",
     category: "featured",
     style: "himalayan-minimalist",
     location: "pokhara",
@@ -172,8 +172,8 @@ export const designIdeasItems: DesignIdeaItem[] = [
   },
   {
     id: "11",
-    title: "White kitchen with a granite worktop",
-    description: "White kitchen with a granite worktop, from a Sajawat project.",
+    title: "White granite kitchen",
+    description: "Glossy white cabinets under a dark granite worktop.",
     category: "featured",
     style: "newari-heritage",
     location: "lalitpur",

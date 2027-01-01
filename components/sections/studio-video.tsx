@@ -28,7 +28,7 @@ export function StudioVideo({ src, poster, title }: { src: string; poster: strin
         onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}
         className="absolute inset-0 size-full object-cover" />
       <button type="button" onClick={() => setChoice(!playing)} aria-label={`${playing ? "Pause" : "Play"} ${title}`}
-        className="absolute bottom-0 right-0 grid size-11 place-items-center bg-white text-black hover:bg-[#e99816] hover:text-white">
+        className="absolute bottom-3 right-3 grid size-11 place-items-center bg-white text-black hover:bg-[#e99816] hover:text-white">
         {playing ? <Pause size={16} aria-hidden /> : <Play size={16} aria-hidden />}
       </button>
     </>

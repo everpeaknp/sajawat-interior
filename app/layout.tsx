@@ -9,6 +9,7 @@ import { PageMotion } from "@/components/page-motion"
 import "lenis/dist/lenis.css"
 import "./globals.css"
 import "./experience.css"
+import "./curves.css"
 
 export const metadata: Metadata = {
   title: 'Sajawat Interiors | Pokhara',
