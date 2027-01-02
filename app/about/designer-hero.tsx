@@ -15,7 +15,8 @@ export function DesignerHero() {
   const moving = useMotionEnabled()
   const [line, setLine] = useState(0)
   const { scrollY } = useScroll()
-  const wordY = useTransform(scrollY, [0, 700], [0, 220])
+  const wordY = useTransform(scrollY, [0, 700], [0, 110])
+  const archY = useTransform(scrollY, [0, 700], [0, 30])
   const bubbleFade = useTransform(scrollY, [0, 140], [1, 0]) // they have left the platform
   const bubbleY = useTransform(scrollY, [0, 700], [0, -130])
   useEffect(() => {
@@ -25,9 +26,13 @@ export function DesignerHero() {
   }, [moving])
 
   return (
-    <div className="relative size-full">
+    // --u is one unit of the 3D scene, so the arch and the lettering line up with the platform.
+    <div className="relative size-full [container-type:size] [--u:min(21.46cqh,20.4cqw)]">
+      <div aria-hidden className="pointer-events-none absolute -inset-[9%] bg-[radial-gradient(closest-side,#e0d9ce_30%,transparent)]" />
+      <motion.div aria-hidden style={{ y: moving ? archY : 0, borderRadius: "calc(var(--u) * 1.6) calc(var(--u) * 1.6) 0 0" }}
+        className="designer-arch pointer-events-none absolute bottom-[calc(50%-var(--u)*1.75)] left-1/2 h-[calc(var(--u)*3.75)] w-[calc(var(--u)*3.2)] -translate-x-1/2" />
       <motion.p aria-hidden style={{ y: moving ? wordY : 0 }}
-        className="pointer-events-none absolute inset-x-0 top-[18%] text-center text-[22vw] font-semibold leading-none tracking-tighter text-foreground/[.05] md:text-[11vw]">
+        className="designer-word pointer-events-none absolute inset-x-0 top-[calc(50%-var(--u)*1.25)] text-center text-[calc(var(--u)*1.5)] font-semibold leading-none tracking-tight">
         Design
       </motion.p>
       <div className="relative size-full">

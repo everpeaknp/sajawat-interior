@@ -3,21 +3,21 @@
 import dynamic from "next/dynamic"
 import Link from "next/link"
 import { useEffect, useEffectEvent, useRef, useState, type ReactNode } from "react"
-import { useMotionValueEvent, useScroll } from "framer-motion"
-import { ArrowRight, MessageCircle, PencilRuler, Ruler, Wrench } from "lucide-react"
+import { motion, useMotionValueEvent, useScroll } from "framer-motion"
 import { useMotionEnabled } from "@/hooks/use-motion-enabled"
 import { DesignerHero } from "./designer-hero"
 import type { Trip } from "./designer-scene"
+import { ArrowIcon, FittingIcon, LayoutIcon, ListenIcon, MeasureIcon } from "./line-icons"
 
 // WebGL only exists in the browser.
 const Walker = dynamic(() => import("./designer-scene").then(module => module.DesignerWalker), { ssr: false })
 const Scenery = dynamic(() => import("./designer-scene").then(module => module.PathScenery), { ssr: false })
 
 const steps = [
-  { icon: MessageCircle, title: "Listens first", text: "How you live, what you store and the look you like." },
-  { icon: Ruler, title: "Measures the room", text: "Walls, windows, power points and the furniture you are keeping." },
-  { icon: PencilRuler, title: "Draws your layout", text: "Furniture, storage, lighting and finishes, planned together." },
-  { icon: Wrench, title: "Follows the fitting", text: "Checks the work on site against the agreed design." },
+  { icon: ListenIcon, title: "Listens first", text: "How you live, what you store and the look you like." },
+  { icon: MeasureIcon, title: "Measures the room", text: "Walls, windows, power points and the furniture you are keeping." },
+  { icon: LayoutIcon, title: "Draws your layout", text: "Furniture, storage, lighting and finishes, planned together." },
+  { icon: FittingIcon, title: "Follows the fitting", text: "Checks the work on site against the agreed design." },
 ]
 
 // Match the 3D camera: the height it sees, where the floor is, and how tall the designer stands.
@@ -30,7 +30,7 @@ export function DesignerJourney({ intro }: { intro: ReactNode }) {
   const root = useRef<HTMLDivElement>(null), stage = useRef<HTMLDivElement>(null)
   const title = useRef<HTMLDivElement>(null), list = useRef<HTMLOListElement>(null)
   const line = useRef<SVGPathElement>(null), walker = useRef<HTMLDivElement>(null), done = useRef<SVGSVGElement>(null)
-  const trip = useRef<Trip>({ heading: 0, away: 0 })
+  const trip = useRef<Trip>({ heading: 0, away: 0, step: -1 })
   const [plan, setPlan] = useState<Plan>()
   const [reached, setReached] = useState(-1)
   const moving = useMotionEnabled()
@@ -84,16 +84,17 @@ export function DesignerJourney({ intro }: { intro: ReactNode }) {
     }
     const point = path.getPointAtLength(low), ahead = path.getPointAtLength(low + 30)
     const part = Math.min(1, (y - start) / (leave - start)), away = part * part * (3 - 2 * part)
-    trip.current = { heading: Math.max(-1, Math.min(1, (ahead.x - point.x) / 20)), away }
+    const step = stops.filter(stop => y >= stop - 110).length - 1
+    trip.current = { heading: Math.max(-1, Math.min(1, (ahead.x - point.x) / 20)), away, step }
     walker.current!.style.transform = `translate(${point.x - plan.width / 2}px, ${y - plan.feet}px) scale(${1 + (plan.small - 1) * away})`
     done.current!.style.clipPath = `inset(0 0 calc(100% - ${y}px) 0)`
-    setReached(stops.filter(stop => y >= stop - 110).length - 1)
+    setReached(step)
   })
   useMotionValueEvent(scrollY, "change", value => place(value))
   useEffect(() => { place(window.scrollY) }, [plan, moving])
 
   return (
-    <div ref={root} className="relative">
+    <div ref={root} className="relative overflow-x-clip">
       <section className="site-width grid items-center gap-10 pb-10 pt-28 md:grid-cols-2 md:gap-12 md:pb-16 md:pt-32">
         {intro}
         <div ref={stage} className="h-[28rem] sm:h-[36rem] lg:h-[40rem]"><DesignerHero /></div>
@@ -116,17 +117,16 @@ export function DesignerJourney({ intro }: { intro: ReactNode }) {
           <ol ref={list} className="mt-10 grid auto-rows-[15rem] lg:auto-rows-[22rem]">
             {steps.map(({ icon: Icon, title, text }, i) => (
               <li key={title} className={"w-[72%] self-center justify-self-end lg:w-[34%] " + (i % 2 ? "" : "lg:justify-self-start")}>
-                <div className={"rounded-3xl bg-white p-5 shadow-(--lift) transition duration-500 lg:p-7 " + (reached === i ? "ring-2 ring-(--accent)" : "")}>
-                  <span className={"grid size-11 place-items-center rounded-full transition-colors duration-500 " + (reached >= i ? "bg-(--accent) text-white" : "bg-(--paper) text-(--accent)")}>
-                    <Icon size={19} aria-hidden />
-                  </span>
+                <motion.div initial="rest" animate={moving && reached === i ? "move" : "rest"} whileHover={moving ? "move" : undefined}
+                  className={"rounded-3xl bg-white p-5 shadow-(--lift) transition duration-500 lg:p-7 " + (reached === i ? "ring-2 ring-(--accent)" : "")}>
+                  <Icon className={"transition-colors duration-500 " + (reached >= i ? "text-(--accent)" : "")} />
                   <h3 className="mt-4 text-lg font-semibold">{title}</h3>
                   <p className="mt-2 text-sm leading-6 text-muted-foreground">{text}</p>
-                </div>
+                </motion.div>
               </li>
             ))}
           </ol>
-          <Link href="/contact" className="button-primary mt-10 rounded-full">Meet your designer <ArrowRight size={17} aria-hidden /></Link>
+          <Link href="/contact" className="button-primary mt-10 rounded-full">Meet your designer <ArrowIcon /></Link>
         </div>
       </section>
 

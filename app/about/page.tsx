@@ -1,9 +1,9 @@
 import Link from "next/link"
-import { ArrowRight, Instagram } from "lucide-react"
 import { FooterSection } from "@/components/sections/footer-section"
 import { InstagramSection } from "@/components/sections/instagram-section"
 import { instagramHandle, instagramUrl } from "@/lib/instagram"
 import { DesignerJourney } from "./designer-journey"
+import { ArrowIcon, InstagramIcon } from "./line-icons"
 
 export default function AboutPage() {
   return (
@@ -18,9 +18,9 @@ export default function AboutPage() {
               Explore our work or get in touch to discuss your space.
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-6">
-              <Link href="/services" className="button-primary rounded-lg">Our services <ArrowRight size={17} /></Link>
+              <Link href="/services" className="button-primary rounded-lg">Our services <ArrowIcon /></Link>
               <a href={instagramUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm hover:underline">
-                <Instagram size={17} aria-hidden /> {instagramHandle}
+                <InstagramIcon /> {instagramHandle}
               </a>
             </div>
           </div>
