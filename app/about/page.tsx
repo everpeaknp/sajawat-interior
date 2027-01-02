@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { preload } from "react-dom"
 import { FooterSection } from "@/components/sections/footer-section"
 import { InstagramSection } from "@/components/sections/instagram-section"
 import { instagramHandle, instagramUrl } from "@/lib/instagram"
@@ -6,6 +7,8 @@ import { DesignerJourney } from "./designer-journey"
 import { ArrowIcon, InstagramIcon } from "./line-icons"
 
 export default function AboutPage() {
+  // The designer starts downloading with the page, not after the 3D code has started.
+  preload("/models/designer.glb", { as: "fetch", crossOrigin: "anonymous" })
   return (
     <>
       <main>

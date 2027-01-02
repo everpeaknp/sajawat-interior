@@ -2,7 +2,9 @@
 
 import { ArrowRight } from "lucide-react"
 import Link from "next/link"
-import { useEffect, useState, type FormEvent } from "react"
+import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react"
+import { motion, useScroll, useSpring, useTransform } from "framer-motion"
+import { useMotionEnabled } from "@/hooks/use-motion-enabled"
 import styles from "./testimonial-marquee.module.css"
 
 const testimonials = [
@@ -32,8 +34,35 @@ const testimonials = [
   },
 ]
 
-// Second row runs in reverse order so the two rows don't read as copies.
-const rows = [testimonials, [...testimonials].reverse()]
+// Scrolling drives the cards. Wide screens deal them out of one pile; smaller ones stack each card over the last.
+function Stories() {
+  const list = useRef<HTMLUListElement>(null)
+  const moving = useMotionEnabled()
+  const { scrollYProgress: arriving } = useScroll({ target: list, offset: ["start 95%", "start 35%"] })
+  const { scrollYProgress: passing } = useScroll({ target: list, offset: ["start 90px", "end 450px"] })
+  const deal = useSpring(arriving, { stiffness: 120, damping: 24 })
+  const stack = useTransform(passing, value => value * (testimonials.length - 1))
+
+  return (
+    <motion.ul ref={list} className={styles.stories} style={moving ? { "--deal": deal, "--stack": stack } as object : undefined}>
+      {testimonials.map((testimonial, index) => (
+        <li key={testimonial.name} style={{ "--i": index, "--off": index - (testimonials.length - 1) / 2 } as CSSProperties}>
+          <figure className={styles.card}>
+            <div className={styles.cardTop}>
+              <div className={styles.stars} role="img" aria-label="5 out of 5 stars">★★★★★</div>
+              <span className={styles.arrow} aria-hidden="true"><ArrowRight size={16} /></span>
+            </div>
+            <blockquote>{testimonial.quote}</blockquote>
+            <figcaption className={styles.author}>
+              <cite>{testimonial.name}</cite>
+              <span>{testimonial.detail}</span>
+            </figcaption>
+          </figure>
+        </li>
+      ))}
+    </motion.ul>
+  )
+}
 
 export function TestimonialMarquee() {
   const [authStatus, setAuthStatus] = useState<"checking" | "signed-in" | "signed-out" | "error">("checking")
@@ -72,32 +101,7 @@ export function TestimonialMarquee() {
         </h2>
       </div>
 
-      <div className={styles.rows}>
-        {rows.map((row, rowIndex) => (
-          <div className={styles.viewport} key={rowIndex} aria-hidden={rowIndex === 1 ? true : undefined}>
-            <div className={styles.track}>
-              {/* Four copies: the loop shifts by half, and each half must be wider than a large screen. */}
-              {[0, 1, 2, 3].map(copyIndex => (
-                <div className={styles.group} key={copyIndex} aria-hidden={copyIndex > 0 ? true : undefined}>
-                  {row.map(testimonial => (
-                    <figure className={styles.card} key={testimonial.name}>
-                      <div className={styles.cardTop}>
-                        <div className={styles.stars} role="img" aria-label="5 out of 5 stars">★★★★★</div>
-                        <span className={styles.arrow} aria-hidden="true"><ArrowRight size={16} /></span>
-                      </div>
-                      <blockquote>{testimonial.quote}</blockquote>
-                      <figcaption className={styles.author}>
-                        <cite>{testimonial.name}</cite>
-                        <span>{testimonial.detail}</span>
-                      </figcaption>
-                    </figure>
-                  ))}
-                </div>
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
+      <Stories />
 
       <div className={styles.review}>
         <div className={styles.reviewIntro}>

@@ -493,7 +493,8 @@ body:has(#timing[data-visible="true"]) :is(.scroll-to-top, .floating-chat) { vis
 
 /* Upright screens keep the text centred below the room, close to the buttons, so it moves less. */
 @media (orientation: portrait) {
-  .room-numeral { place-items: start center; padding: 0; font-size: 58svh; translate: 0 calc(var(--drift, 0) * 6svh); }
+  /* Below the room, behind the words: higher up the room would cover it. */
+  .room-numeral { place-items: end center; padding: 0 0 3.5rem; color: rgb(233 152 22 / .24); font-size: min(36svh, 88vw); line-height: .8; translate: 0 calc(var(--drift, 0) * 3svh); }
   .room-process-copy > .eyebrow { --climb: -.25rem; }
   .room-step h2 { --reach: 2rem; --climb: -.6rem; }
   .room-step p { --reach: 3.5rem; --climb: -1rem; }

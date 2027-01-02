@@ -3,28 +3,24 @@ import { ArrowRight } from "lucide-react"
 import { BentoGallery } from "@/components/rooms/bento-gallery"
 import { RoomActions } from "@/components/rooms/room-actions"
 import { roomFolders } from "@/lib/room-folders"
+import { RoomNav } from "./room-nav"
 
 const order = ["living-room", "bedroom", "kitchen", "dining-room", "wardrobe-dressing"]
 const sections = order.map(id => roomFolders.find(folder => folder.id === id)!)
+const links = sections.map(({ id, title }) => ({ id, title }))
 // Wide shots suit the large tile.
 const lead: Record<string, string> = { "living-room": "living-07" }
 
 export default function RoomsClient() {
   return (
     <>
-      <nav aria-label="Room types" className="site-width flex flex-wrap gap-2 pt-10 md:pt-14">
-        {sections.map(folder => (
-          <a key={folder.id} href={"#" + folder.id} className="rounded-full border border-foreground/20 bg-white px-5 py-2.5 text-sm font-medium hover:border-foreground">
-            {folder.title}
-          </a>
-        ))}
-      </nav>
+      <RoomNav rooms={links} />
       {sections.map((folder, i) => {
         const first = folder.photos.find(photo => lead[folder.id] && photo.src.includes(lead[folder.id]))
         const photos = (first ? [first, ...folder.photos.filter(photo => photo !== first)] : [...folder.photos]).slice(0, 3)
         return (
           <section key={folder.id} id={folder.id} aria-labelledby={folder.id + "-title"}
-            className={"scroll-mt-20 py-14 md:py-20 " + (i % 2 ? "bg-(--paper)" : "bg-white")}>
+            className={"scroll-mt-16 py-14 md:py-20 " + (i % 2 ? "bg-(--paper)" : "bg-white")}>
             <div className="site-width">
               <div className="mb-8 flex flex-wrap items-end justify-between gap-5">
                 <div>

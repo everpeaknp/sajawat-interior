@@ -183,14 +183,14 @@ function Layers({ moving, host }: { moving: boolean; host: React.RefObject<HTMLD
   return (
     <group position={[0, -1.85 * fit, 0]} scale={fit}>
       <group ref={far}>
-        <Pop order={3} moving={moving}>
+        <Pop order={1} moving={moving}>
         <group position={[-1.9, 2.65, -1.8]} scale={1.2}><Plan /></group>
         <group position={[1.95, 2.7, -1.8]} scale={1.2}><Swatches /></group>
         </Pop>
       </group>
       <group ref={stage}>
         <mesh position={[0, -.08, 0]}><cylinderGeometry args={[1.5, 1.62, .15, 96]} /><Paint color={stone} /></mesh>
-        <Pop order={4} moving={moving}>
+        <Pop order={0} moving={moving}>
         <group position={[1.05, 0, -.2]}>
           <mesh position={[0, .2, 0]}><cylinderGeometry args={[.22, .16, .4, 32]} /><Paint color={wood} /></mesh>
           {([[0, .62, 0], [-.14, .82, .02], [.14, .88, -.04], [0, 1.05, 0]] as Vec[]).map((at, i) => (
@@ -200,7 +200,7 @@ function Layers({ moving, host }: { moving: boolean; host: React.RefObject<HTMLD
         </Pop>
       </group>
       <group ref={near}>
-        <Pop order={6} moving={moving}>
+        <Pop order={2} moving={moving}>
         <mesh position={[-1.55, 1.15, 1.7]} rotation={[.5, .4, 0]}><torusGeometry args={[.22, .09, 20, 48]} /><Paint color={orange} rough={.35} /></mesh>
         <Box size={[.28, .28, .28]} at={[1.5, 1.5, 1.6]} color={ink} turn={[.5, .7, 0]} />
         <Ball r={.12} at={[-1.1, 3.25, 1.3]} color={leaf} />
@@ -266,7 +266,7 @@ function Walking({ moving, trip, fit, host }: { moving: boolean; trip: React.Ref
   })
   return (
     <group position={[0, -floor * fit, 0]} scale={fit}>
-      <Pop order={1} drop={2.4} moving={moving}>
+      <Pop order={0} drop={2.4} moving={moving}>
         <group ref={turn}><Designer moving={moving} pointer={pointer} stride={stride} trip={trip} /></group>
       </Pop>
       <mesh position={[0, .004, 0]} rotation={[-Math.PI / 2, 0, 0]}>
@@ -286,7 +286,17 @@ function useVisible(host: React.RefObject<HTMLDivElement | null>) {
   return visible
 }
 
-export function DesignerWalker({ trip, fit }: { trip: React.RefObject<Trip>; fit: number }) {
+// Tells the page once the designer has been on screen for a frame or two.
+function Drawn({ onReady }: { onReady: () => void }) {
+  const frames = useRef(0)
+  useFrame(({ invalidate }) => {
+    if (++frames.current === 3) onReady()
+    else if (frames.current < 3) invalidate()
+  })
+  return null
+}
+
+export function DesignerWalker({ trip, fit, onReady }: { trip: React.RefObject<Trip>; fit: number; onReady: () => void }) {
   const host = useRef<HTMLDivElement>(null)
   const moving = useMotionEnabled()
   const visible = useVisible(host)
@@ -296,7 +306,7 @@ export function DesignerWalker({ trip, fit }: { trip: React.RefObject<Trip>; fit
       <Canvas dpr={[1, 1.75]} resize={{ offsetSize: true }} frameloop={visible && moving ? "always" : "demand"} camera={lens} gl={look} scene={soft}
         style={{ pointerEvents: "none" }}>
         <Studio />
-        <Suspense><Walking moving={moving} trip={trip} fit={fit} host={host} /></Suspense>
+        <Suspense><Walking moving={moving} trip={trip} fit={fit} host={host} /><Drawn onReady={onReady} /></Suspense>
       </Canvas>
     </div>
   )

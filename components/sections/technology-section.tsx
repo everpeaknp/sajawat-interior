@@ -64,14 +64,15 @@ function RoomFilm() {
       <div className="sticky top-(--header-height) h-[calc(100svh-var(--header-height))] p-3 sm:p-5 lg:p-7">
       <motion.div ref={stage} style={{ scale }} className="relative isolate flex h-full touch-pan-y items-end overflow-hidden rounded-[2rem] bg-foreground">
         {rooms.map((item, index) => <Panel key={item.id} room={item} index={index} progress={scrollYProgress} />)}
-        <div aria-hidden className="pointer-events-none absolute inset-0 z-[2] bg-linear-to-t from-black/60 via-transparent via-50% to-transparent max-lg:from-black/85 max-lg:via-black/35 max-lg:to-75%" />
+        <div aria-hidden className="pointer-events-none absolute inset-0 z-[2] bg-linear-to-t from-black/60 via-transparent via-50% to-transparent max-lg:from-black/85 max-lg:via-black/35 max-lg:to-75% max-md:from-black/75 max-md:via-black/10" />
 
         <div className="site-width relative z-10 flex flex-col gap-5 pb-6 sm:pb-10 lg:flex-row lg:items-end lg:justify-between">
-          <div>
-            <p key={room.id} className={`${styles.title} max-w-[16ch] text-[clamp(1.75rem,min(4.2vw,8svh),4rem)] leading-[1.05] tracking-[-.035em] text-balance`}>{room.title}</p>
-            <p className="mt-3 max-w-[42ch] text-sm leading-relaxed text-white/85 sm:text-base">{room.caption}</p>
-            <Link href={"/rooms/" + room.id} className="group mt-3 inline-flex min-h-12 items-center gap-5 text-base">
-              See the {room.name.toLowerCase()}
+          {/* Phones show only the room's name and an arrow. */}
+          <div className="max-md:flex max-md:items-center max-md:justify-between">
+            <p key={room.id} className={`${styles.title} max-w-[16ch] text-[clamp(1.75rem,min(4.2vw,8svh),4rem)] leading-[1.05] tracking-[-.035em] text-balance`}><span className="md:hidden">{room.name}</span><span className="max-md:hidden">{room.title}</span></p>
+            <p className="mt-3 max-w-[42ch] text-sm leading-relaxed text-white/85 max-md:hidden sm:text-base">{room.caption}</p>
+            <Link href={"/rooms/" + room.id} className="group mt-3 inline-flex min-h-12 items-center gap-5 text-base max-md:mt-0 max-md:size-12 max-md:justify-center max-md:rounded-full max-md:bg-[#e99816]">
+              <span className="max-md:sr-only">See the {room.name.toLowerCase()}</span>
               <ArrowRight size={18} aria-hidden className="transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
@@ -82,7 +83,7 @@ function RoomFilm() {
                 <span className="relative block aspect-[4/5] overflow-hidden border-2 border-transparent group-aria-pressed:border-[#e99816]">
                   <Image src={item.image} fill alt="" sizes="110px" className="object-cover transition duration-500 group-hover:scale-110" />
                 </span>
-                <span className="mt-2 block truncate">{item.name}</span>
+                <span className="mt-2 block truncate max-md:sr-only">{item.name}</span>
               </button>
             ))}
           </div>

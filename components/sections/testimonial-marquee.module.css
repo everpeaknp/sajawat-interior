@@ -1,5 +1,5 @@
 .section {
-  overflow: hidden;
+  overflow: clip;
   background: #ffffff;
   padding: 8rem 0;
 }
@@ -28,47 +28,65 @@
   letter-spacing: -0.045em;
 }
 
-.rows {
-  display: grid;
-  gap: 1.5rem;
+/* Phones and tablets: every card sticks below the header and the next one slides over it. */
+.stories {
+  width: min(36rem, calc(100% - 32px));
+  margin-inline: auto;
 }
 
-.viewport {
-  width: 100%;
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%);
-  mask-image: linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%);
-}
-
-.track {
-  display: flex;
-  width: max-content;
-  animation: testimonial-marquee 80s linear infinite;
-  will-change: transform;
-}
-
-.viewport:nth-child(even) .track {
-  animation-direction: reverse;
-}
-
-.viewport:hover .track {
-  animation-play-state: paused;
-}
-
-/* Spacing lives inside each group so a -50% shift loops seamlessly. */
-.group {
-  display: flex;
-  flex-shrink: 0;
-  align-items: flex-start;
-  gap: 1.5rem;
-  padding-right: 1.5rem;
+.stories li {
+  position: sticky;
+  top: calc(var(--header-height) + 1rem + var(--i) * 0.75rem);
+  padding-bottom: 1.5rem;
 }
 
 .card {
-  width: 29.5rem;
+  display: flex;
+  min-height: clamp(16rem, 25rem - 12vw, 20rem);
+  flex-direction: column;
   margin: 0;
-  padding: 2.5rem 2.25rem;
-  background: #f5f5f3;
+  border-radius: 1.5rem;
+  background: white;
+  box-shadow: var(--lift);
+  padding: 1.5rem 1.35rem 1.35rem;
+  transform-origin: top;
+  scale: calc(1 - clamp(0, var(--stack, 0) - var(--i), 3) * 0.045);
+}
+
+/* Wide screens: the pile spreads into a fan, and the card under the pointer straightens up. */
+@media (min-width: 64rem) {
+  .stories {
+    display: grid;
+    width: min(1280px, calc(100% - 48px));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .stories li {
+    --left: calc(1 - var(--deal, 1));
+    position: relative;
+    top: auto;
+    padding-bottom: 0;
+    transform: translate(calc(var(--left) * var(--off) * (-100% - 1.25rem)), calc(var(--off) * var(--off) * 0.6rem + var(--left) * 5rem)) rotate(calc(var(--off) * (1.6deg + var(--left) * 5deg)));
+  }
+
+  .stories li:hover {
+    z-index: 1;
+  }
+
+  .card {
+    height: 100%;
+    min-height: 25rem;
+    padding: 1.75rem 1.5rem;
+    scale: none;
+    transition: translate 0.45s cubic-bezier(0.22, 1, 0.36, 1), rotate 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s;
+  }
+
+  .stories li:hover .card {
+    translate: 0 -1rem;
+    rotate: calc(var(--off) * -1.6deg);
+    box-shadow: var(--lift-hover);
+  }
 }
 
 .cardTop {
@@ -94,10 +112,10 @@
 }
 
 .card blockquote {
-  margin: 2rem 0 0;
+  margin: 1.5rem 0 2rem;
   color: #1d1d19;
-  font-size: 1.15rem;
-  line-height: 1.75;
+  font-size: 1.05rem;
+  line-height: 1.7;
 }
 
 .author {
@@ -106,7 +124,7 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 0.25rem 1rem;
-  margin-top: 2rem;
+  margin-top: auto;
   padding-top: 1.25rem;
   border-top: 1px solid rgb(0 0 0 / 0.1);
   line-height: 1.6;
@@ -233,15 +251,6 @@
   line-height: 1.6;
 }
 
-@keyframes testimonial-marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
 @media (max-width: 639px) {
   .section {
     padding: 5rem 0;
@@ -260,44 +269,8 @@
     padding-top: 2.5rem;
   }
 
-  .rows {
-    gap: 1rem;
-  }
-
-  .card {
-    width: min(20rem, calc(100vw - 4rem));
-    padding: 1.5rem 1.35rem 1.35rem;
-  }
-
-  .card blockquote {
-    margin-top: 1.25rem;
-    font-size: 1.05rem;
-  }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .track {
-    animation: none;
-  }
-
-  .group:not(:first-child) {
-    display: none;
-  }
-
-  .viewport {
-    overflow-x: auto;
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
-}
-
-.card { border-radius: 1.5rem; }
 
 .arrow { border-radius: 999px; }
 
 .reviewForm textarea { border-radius: 1.25rem; }
-
-/* Room above and below so the card shadows are not cut off. */
-.card { box-shadow: var(--lift); background: white; }
-.viewport { padding-block: 1.5rem 3.5rem; }
-.rows { gap: 0; margin-block: -1.5rem -3.5rem; }

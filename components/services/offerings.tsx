@@ -8,11 +8,16 @@ import { gsap } from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { jumpToPosition } from "@/components/page-motion"
 import { useMotionEnabled } from "@/hooks/use-motion-enabled"
+import { useIsMobile } from "@/hooks/use-mobile"
 import type { coreServices } from "@/lib/consultation"
+import { OfferingDeck } from "./offering-deck"
 import styles from "./offerings.module.css"
 
 export function Offerings({ services }: { services: typeof coreServices }) {
-  const enabled = useMotionEnabled()
+  const moving = useMotionEnabled()
+  const phone = useIsMobile()
+  const deck = moving && phone
+  const enabled = moving && !phone
   const track = useRef<HTMLDivElement>(null)
   const wheel = useRef<HTMLUListElement>(null)
   const [active, setActive] = useState(0)
@@ -74,7 +79,7 @@ export function Offerings({ services }: { services: typeof coreServices }) {
             <h2 id="offerings-title" className="section-title">What we do</h2>
             <Link href="/services" className="text-link">All services <ArrowRight size={16} aria-hidden /></Link>
           </div>
-          {enabled ? (
+          {deck ? <OfferingDeck services={services} /> : enabled ? (
             <>
             <div className={styles.dial}>
               <ul ref={wheel}>

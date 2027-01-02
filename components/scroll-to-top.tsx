@@ -15,13 +15,13 @@ export function ScrollToTop() {
 
   // Show button on scroll
   useEffect(() => {
-    const phone = window.matchMedia("(width < 48rem)");
+    const small = window.matchMedia("(width < 64rem)");
     let last = window.scrollY;
     const toggleVisibility = () => {
       const y = window.scrollY;
       if (Math.abs(y - last) < 6 && y > 300) return;
-      // On a phone it would cover what is being read, so it only comes out on the way back up.
-      setIsVisible(y > 300 && (!phone.matches || y < last));
+      // On phones and tablets it would cover what is being read, so it only comes out on the way back up.
+      setIsVisible(y > 300 && (!small.matches || y < last));
       last = y;
     };
 

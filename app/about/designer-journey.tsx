@@ -3,15 +3,17 @@
 import dynamic from "next/dynamic"
 import Link from "next/link"
 import { useEffect, useEffectEvent, useRef, useState, type ReactNode } from "react"
-import { motion, useMotionValueEvent, useScroll } from "framer-motion"
+import { motion, useMotionValueEvent, useScroll, useInView } from "framer-motion"
 import { useMotionEnabled } from "@/hooks/use-motion-enabled"
 import { DesignerHero } from "./designer-hero"
 import type { Trip } from "./designer-scene"
 import { ArrowIcon, FittingIcon, LayoutIcon, ListenIcon, MeasureIcon } from "./line-icons"
 
 // WebGL only exists in the browser.
-const Walker = dynamic(() => import("./designer-scene").then(module => module.DesignerWalker), { ssr: false })
-const Scenery = dynamic(() => import("./designer-scene").then(module => module.PathScenery), { ssr: false })
+const scene = () => import("./designer-scene")
+if (typeof window !== "undefined") void scene() // ahead of the first render that needs it
+const Walker = dynamic(() => scene().then(module => module.DesignerWalker), { ssr: false })
+const Scenery = dynamic(() => scene().then(module => module.PathScenery), { ssr: false })
 
 const steps = [
   { icon: ListenIcon, title: "Listens first", text: "How you live, what you store and the look you like." },
@@ -67,6 +69,9 @@ export function DesignerJourney({ intro }: { intro: ReactNode }) {
     return () => watch.disconnect()
   }, [])
 
+  const [ready, setReady] = useState(false)
+  const near = useInView(list, { once: true, margin: "600px 0px" })
+
   // Puts the designer's feet on the path at the height the reader has scrolled to.
   const place = useEffectEvent((scroll: number) => {
     if (!plan) return
@@ -97,11 +102,11 @@ export function DesignerJourney({ intro }: { intro: ReactNode }) {
     <div ref={root} className="relative overflow-x-clip">
       <section className="site-width grid items-center gap-10 pb-10 pt-28 md:grid-cols-2 md:gap-12 md:pb-16 md:pt-32">
         {intro}
-        <div ref={stage} className="h-[28rem] sm:h-[36rem] lg:h-[40rem]"><DesignerHero /></div>
+        <div ref={stage} className="h-[28rem] sm:h-[36rem] lg:h-[40rem]"><DesignerHero ready={ready} /></div>
       </section>
 
       <section aria-labelledby="designer-title" className="relative bg-(--paper) section-space">
-        {plan?.wide && (
+        {ready && near && plan?.wide && (
           <div className="pointer-events-none absolute inset-0 !rounded-none">
             <div className="sticky top-0 h-svh"><Scenery area={list} /></div>
           </div>
@@ -139,7 +144,7 @@ export function DesignerJourney({ intro }: { intro: ReactNode }) {
         </svg>
         <div ref={walker} className="absolute left-0 top-0 will-change-transform"
           style={plan && { width: plan.width, height: plan.height, transformOrigin: `50% ${plan.feet}px` }}>
-          {plan && <Walker trip={trip} fit={plan.fit} />}
+          {plan && <Walker trip={trip} fit={plan.fit} onReady={() => setReady(true)} />}
         </div>
       </div>
     </div>

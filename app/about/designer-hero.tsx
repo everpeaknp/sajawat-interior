@@ -11,7 +11,8 @@ const DesignerScene = dynamic(() => import("./designer-scene"), { ssr: false })
 const lines = ["Namaste!", "Shall we plan your room?", "First, let’s measure.", "Then I’ll draw it for you."]
 
 // The designer on stage, with a speech bubble that changes as they wave.
-export function DesignerHero() {
+// The platform and its pieces wait for `ready`, so the designer is drawn first.
+export function DesignerHero({ ready }: { ready: boolean }) {
   const moving = useMotionEnabled()
   const [line, setLine] = useState(0)
   const { scrollY } = useScroll()
@@ -36,7 +37,7 @@ export function DesignerHero() {
         Design
       </motion.p>
       <div className="relative size-full">
-        <DesignerScene />
+        {ready && <DesignerScene />}
       </div>
       <motion.div aria-hidden style={{ y: moving ? bubbleY : 0, opacity: moving ? bubbleFade : 1 }} className="pointer-events-none absolute inset-x-0 top-0 z-20 flex justify-center">
         <AnimatePresence mode="wait">
