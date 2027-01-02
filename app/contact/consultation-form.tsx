@@ -83,7 +83,7 @@ export function ConsultationForm({ visit, note, today, customer }: {
           <textarea className={field} name="message" rows={3} maxLength={2000} defaultValue={note} placeholder="Rooms, budget, timing or ideas you like"/>
         </label>
         {error && <p role="alert" className="text-red-800">{error}</p>}
-        <button type="submit" className="flex cursor-pointer items-center justify-between bg-foreground px-6 py-4 font-medium text-white disabled:opacity-60">
+        <button type="submit" className="flex cursor-pointer items-center justify-between bg-[#e99816] px-6 py-4 font-medium text-white hover:bg-[#d8890b] disabled:opacity-60">
           {status === "sending" ? "Sending…" : "Request " + meeting.toLowerCase()} <ArrowRight size={18}/>
         </button>
       </fieldset>

@@ -12,7 +12,7 @@ export function FeaturedProductsSection() {
         <h2 className="section-title">Design inspiration</h2>
         <Link href="/design-ideas" className="text-link">All design ideas <ArrowRight size={18} /></Link>
       </div>
-      <div className="grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-x-5 gap-y-10 sm:grid-cols-2 md:grid-cols-3">
         {features.map(feature => (
           <Link key={feature.id} href={"/design-ideas/" + feature.id} className="group block">
             <div className="relative h-[clamp(16rem,min(34vw,50svh),28rem)] overflow-hidden rounded-[1.5rem] bg-stone-100 shadow-(--lift)">

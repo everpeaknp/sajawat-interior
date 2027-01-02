@@ -15,12 +15,14 @@ export function ScrollToTop() {
 
   // Show button on scroll
   useEffect(() => {
+    const phone = window.matchMedia("(width < 48rem)");
+    let last = window.scrollY;
     const toggleVisibility = () => {
-      if (window.scrollY > 300) {
-        setIsVisible(true);
-      } else {
-        setIsVisible(false);
-      }
+      const y = window.scrollY;
+      if (Math.abs(y - last) < 6 && y > 300) return;
+      // On a phone it would cover what is being read, so it only comes out on the way back up.
+      setIsVisible(y > 300 && (!phone.matches || y < last));
+      last = y;
     };
 
     window.addEventListener("scroll", toggleVisibility, { passive: true });
@@ -39,7 +41,7 @@ export function ScrollToTop() {
       type="button"
       disabled={!isVisible}
       onClick={scrollToTop}
-      className={`scroll-to-top fixed bottom-8 right-6 md:right-10 z-40 flex h-11 w-11 items-center justify-center rounded-full bg-foreground text-background transition-all duration-300 hover:bg-stone-700 focus:outline-none focus:ring-2 focus:ring-foreground focus:ring-offset-2 ${
+      className={`scroll-to-top fixed bottom-8 right-6 md:right-10 z-40 flex h-11 w-11 items-center justify-center rounded-full bg-[#e99816] text-white transition-all duration-300 hover:bg-[#d8890b] focus:outline-none focus:ring-2 focus:ring-foreground focus:ring-offset-2 ${
         isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10 pointer-events-none"
       }`}
       aria-label="Scroll to top"

@@ -51,7 +51,7 @@
   background: var(--paper);
   transition: color .2s, background .2s;
 }
-.caption button:hover { background: var(--foreground); color: white; }
+.caption button:hover { background: #e99816; color: white; }
 
 @media (width < 48rem) {
   .panel { --gutter: clamp(1rem, 5vw, 2rem); }
@@ -77,4 +77,16 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .panel * { transition: none; }
+}
+
+/* Upright phones: title on top, the kitchen across the full width, controls by the thumb. */
+@media (width < 48rem) and (orientation: portrait) {
+  .panel { padding-top: calc(var(--header-height) + 2rem); }
+  .caption { display: grid; flex: 1; grid-template: "title title" auto "stage stage" 1fr "link controls" auto / 1fr auto; align-items: center; margin-top: 0; }
+  .caption > :first-child { display: contents; }
+  .caption :is(h1, h2) { grid-area: title; font-size: min(8.6vw, 2.25rem); }
+  .stage { grid-area: stage; align-self: start; margin-top: 0; color: var(--muted-foreground); font-size: 1.05rem; }
+  .caption a { grid-area: link; justify-self: start; margin-top: 0; }
+  .caption > :last-child { grid-area: controls; }
+  .viewport { inset: calc(var(--header-height) + 6.5rem) 0 5.5rem; }
 }

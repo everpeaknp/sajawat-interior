@@ -119,7 +119,7 @@ export function DesignerJourney({ intro }: { intro: ReactNode }) {
               <li key={title} className={"w-[72%] self-center justify-self-end lg:w-[34%] " + (i % 2 ? "" : "lg:justify-self-start")}>
                 <motion.div initial="rest" animate={moving && reached === i ? "move" : "rest"} whileHover={moving ? "move" : undefined}
                   className={"rounded-3xl bg-white p-5 shadow-(--lift) transition duration-500 lg:p-7 " + (reached === i ? "ring-2 ring-(--accent)" : "")}>
-                  <Icon className={"transition-colors duration-500 " + (reached >= i ? "text-(--accent)" : "")} />
+                  <Icon size={44} className={"transition-colors duration-500 " + (reached >= i ? "text-(--accent)" : "")} />
                   <h3 className="mt-4 text-lg font-semibold">{title}</h3>
                   <p className="mt-2 text-sm leading-6 text-muted-foreground">{text}</p>
                 </motion.div>

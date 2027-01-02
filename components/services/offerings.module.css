@@ -56,3 +56,14 @@
 .card { box-shadow: var(--lift); }
 .card:hover { box-shadow: var(--lift-hover); }
 .window { padding-block: 1rem 3.5rem; }
+
+/* Upright screens have height to spare, so the wheel is drawn much larger. */
+@media (orientation: portrait) { .dial { --h: clamp(12.6rem, min(36svh, 72vw), 26.4rem); } .caption { margin-top: 1.25rem; } .track[data-motion="true"] .head { margin-bottom: 1.25rem; } }
+
+/* A phone held sideways: words on the left, the wheel on the right. */
+@media (orientation: landscape) and (max-height: 30rem) {
+  .track[data-motion="true"] .stage { display: grid; grid-template: "head dial" 1fr "caption dial" 1fr / minmax(0, 2fr) minmax(0, 3fr); padding: 0; }
+  .track[data-motion="true"] .head { grid-area: head; align-self: end; flex-direction: column; align-items: flex-start; gap: 0; padding-right: 0; }
+  .dial { --h: 11.25rem; grid-area: dial; align-self: center; }
+  .caption { grid-area: caption; width: auto; margin: 0.75rem 0 0 clamp(1rem, 5vw, 5rem); align-items: flex-start; text-align: left; }
+}

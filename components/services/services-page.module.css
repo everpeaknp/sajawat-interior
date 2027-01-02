@@ -134,18 +134,11 @@
   padding: 0.45rem 0.75rem;
 }
 
-.stage .primary {
-  border-color: white;
-  background: white;
-  color: #25251f;
-}
-
 .stage .secondary {
   border-color: rgb(255 255 255 / 0.6);
   color: white;
 }
 
-.stage .primary:hover,
 .stage .secondary:hover {
   border-color: #e99816;
   background: #e99816;
@@ -205,7 +198,8 @@
 }
 
 .primary {
-  background: var(--foreground);
+  border-color: #e99816;
+  background: #e99816;
   color: white;
 }
 
@@ -214,7 +208,11 @@
   border-color: rgb(37 37 31 / 0.2);
 }
 
-.primary:hover,
+.primary:hover {
+  border-color: #d8890b;
+  background: #d8890b;
+}
+
 .secondary:hover {
   border-color: #e99816;
   background: #e99816;
@@ -272,15 +270,6 @@
 
 .visitHead .primary {
   flex: none;
-  border-color: white;
-  background: white;
-  color: #25251f;
-}
-
-.visitHead .primary:hover {
-  border-color: #e99816;
-  background: #e99816;
-  color: white;
 }
 
 /* The steps ride up over the photograph. */
@@ -416,12 +405,6 @@
   color: rgb(255 255 255 / 0.75);
 }
 
-.packages > li:hover .primary,
-.packages > li:focus-within .primary {
-  border-color: #e99816;
-  background: #e99816;
-}
-
 @media (min-width: 64rem) {
   .packages {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -503,3 +486,8 @@
 .renovationIntro { max-width: 36rem; margin-top: 1rem; color: var(--muted-foreground); line-height: 1.6; }
 .renovationActions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; margin-top: 1.75rem; }
 @media (min-width: 64rem) { .renovation { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 3.5rem; } }
+
+/* Stacked on a phone, the two would drift into each other. */
+@media (width < 48rem) { .pricingTop > div > div { transform: none !important; } .pricingScene { flex-basis: 100%; height: 15rem; } }
+
+@media (width < 64rem) { .pricingTop { justify-content: center; } }

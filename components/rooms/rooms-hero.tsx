@@ -31,7 +31,7 @@ export function RoomsHero() {
         className="absolute inset-0 size-full object-cover" aria-hidden>
         <source src="/videos/rooms-tour.mp4" type="video/mp4" />
       </video>
-      <div className="absolute inset-0 bg-linear-to-t from-black/75 via-black/25 to-transparent" />
+      <div className="absolute inset-0 bg-linear-to-t from-black/75 via-black/25 to-transparent max-md:via-black/50" />
       <div className="relative site-width flex min-h-[32rem] flex-col justify-end pb-12 pt-32 md:min-h-[min(75svh,48rem)] md:pb-16">
         <div data-arrive="list">
           <h1 className="mb-5 page-title">Rooms</h1>

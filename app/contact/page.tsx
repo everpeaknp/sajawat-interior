@@ -41,10 +41,10 @@ export default async function ContactPage({ searchParams }: {
             </div>
             <div>
               <p className="mb-3 eyebrow text-muted-foreground">Reach us</p>
-              {whatsappNumber && <a href={"tel:+" + whatsappNumber} className="mb-2 flex items-center gap-2 hover:underline">
+              {whatsappNumber && <a href={"tel:+" + whatsappNumber} className="flex min-h-11 items-center gap-2 hover:underline md:mb-2 md:min-h-0">
                 <Phone size={15} /> +{whatsappNumber}
               </a>}
-              <a href={`mailto:${studioEmail}`} className="flex items-center gap-2 break-all hover:underline">
+              <a href={`mailto:${studioEmail}`} className="flex min-h-11 items-center gap-2 break-all hover:underline md:min-h-0">
                 <Mail size={15} /> {studioEmail}
               </a>
               <div className="mt-4"><ChatNow /></div>
@@ -52,7 +52,7 @@ export default async function ContactPage({ searchParams }: {
           </div>
         </div>
 
-        <div className="min-w-0 border-t border-border bg-card pt-6 sm:border sm:p-6 md:p-10">
+        <div className="min-w-0 border border-border bg-card p-5 sm:p-6 md:p-10">
           <ConsultationForm key={note + query.visit + customer?.id}
             customer={customer && { name: customer.name, email: customer.email, phone: customer.phone,
               location: customer.location, project: customer.project }} visit={query.visit === "1"} note={note} today={todayInNepal()}/>

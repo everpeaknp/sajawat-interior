@@ -54,7 +54,7 @@ export function IdeaDetail({ id, saved }: { id: string; saved: string[] | null }
               {idea.location && <Link className="underline underline-offset-4" href={"/design-ideas/location/" + idea.location}>{idea.location}</Link>}
             </div>
             <div className="mt-8 flex flex-wrap items-center gap-5 text-sm">
-              <Link href={"/rooms/" + idea.room} className="inline-flex items-center gap-4 bg-white px-5 py-3 font-medium text-foreground">
+              <Link href={"/rooms/" + idea.room} className="inline-flex items-center gap-4 bg-[#e99816] px-5 py-3 font-medium text-white hover:bg-[#d8890b]">
                 Room designs <ArrowRight size={17} />
               </Link>
               <SaveDesign id={id} title={idea.title} saved={saved?.includes(id)} placement="hero" />

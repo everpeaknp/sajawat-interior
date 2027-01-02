@@ -736,7 +736,7 @@ function Studio({ progress, onFailure, pins, mobile }: Props & { mobile: boolean
       ? Math.min(size.width / 7.15, (size.height * 0.65) / 5.52)
       : Math.min((size.width * 0.63) / 6.92, (size.height * 0.88) / 5.52)
     cam.zoom = T.MathUtils.lerp(start, end, t)
-    const lift = narrow ? -T.MathUtils.lerp(0.21, 0.155, t) : T.MathUtils.lerp(-0.03, -0.01, t)
+    const lift = narrow ? -0.155 : T.MathUtils.lerp(-0.03, -0.01, t)
     // On wide screens it stands on the right, close to the edge but never far from the words.
     if (!narrow) cam.translateX(-Math.min(size.width * 0.2, size.width * 0.48 - cam.zoom * 3.45) / cam.zoom)
     cam.translateY((size.height * lift) / cam.zoom)

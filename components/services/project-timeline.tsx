@@ -138,7 +138,7 @@ export function ProjectTimeline({ hero = false }: { hero?: boolean }) {
             <button type="button" aria-label="Previous stage" onClick={() => select(stage === 0 ? last : stage - 1)}>
               <ArrowLeft size={20} />
             </button>
-            <span className="hidden text-sm tabular-nums sm:block">{stage + 1} / {stages.length}</span>
+            <span className="text-sm tabular-nums">{stage + 1} / {stages.length}</span>
             <button type="button" aria-label="Next stage" onClick={() => select((stage + 1) % stages.length)}>
               <ArrowRight size={20} />
             </button>

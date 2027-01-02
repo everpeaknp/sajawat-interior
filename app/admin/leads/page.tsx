@@ -26,7 +26,7 @@ async function save(_: string, form: FormData) {
   return "Changes saved"
 }
 
-const button = "cursor-pointer bg-[#38362f] px-5 py-3 text-sm font-medium text-white hover:bg-black"
+const button = "cursor-pointer bg-[#e99816] px-5 py-3 text-sm font-medium text-white hover:bg-[#d8890b]"
 const field = "mt-2 block w-full min-w-0 border border-stone-300 bg-white p-3 text-base"
 
 export default async function LeadsPage({ searchParams }: {
@@ -56,7 +56,7 @@ export default async function LeadsPage({ searchParams }: {
       <nav aria-label="Enquiry status" className="my-8 flex flex-wrap gap-3">
         {["", ...leadStages].map(value => (
           <Link key={value} href={"/admin/leads?stage=" + value} aria-current={stage === value ? "page" : undefined}
-            className="border px-4 py-2 text-sm aria-[current]:bg-foreground aria-[current]:text-white">{value || "All"}</Link>
+            className="border px-4 py-2 text-sm aria-[current]:border-[#e99816] aria-[current]:bg-[#e99816] aria-[current]:text-white">{value || "All"}</Link>
         ))}
       </nav>
       {!leads.length && <p>No enquiries in this view.</p>}

@@ -20,7 +20,7 @@ export function RoomEstimator({ room }: { room?: string }) {
   const current = pricingData.roomPricing.find(item => item.id === selected)
   const wardrobe = pricingData.furniture.find(item => item.id === "wardrobe")
   const pill = (on: boolean) => "rounded-full border px-4 py-2.5 text-sm font-medium transition-colors " +
-    (on ? "border-foreground bg-foreground text-white" : "border-foreground/20 bg-white hover:border-foreground")
+    (on ? "border-[#e99816] bg-[#e99816] text-white" : "border-foreground/20 bg-white hover:border-foreground")
 
   return (
     <section aria-labelledby="estimate-title" className="site-width pt-14 md:pt-20">
@@ -50,13 +50,13 @@ export function RoomEstimator({ room }: { room?: string }) {
             })}
           </div>
         </div>
-        <div className="flex flex-col rounded-3xl bg-stone-900 p-7 text-white sm:p-9">
-          <p className="text-sm text-white/70">{current ? current.name + ", " + quality + " finish" : room === "wardrobe-dressing" ? "Fitted wardrobe" : "This space"}</p>
+        <div className="flex flex-col rounded-3xl bg-white p-7 shadow-(--lift) sm:p-9">
+          <p className="text-sm text-muted-foreground">{current ? current.name + ", " + quality + " finish" : room === "wardrobe-dressing" ? "Fitted wardrobe" : "This space"}</p>
           <p aria-live="polite" className="mt-3 text-3xl font-semibold tracking-tight tabular-nums sm:text-4xl">
             {current ? money(current.pricing[quality]) : room === "wardrobe-dressing" && wardrobe ? money(wardrobe.minPrice) + " to " + money(wardrobe.maxPrice) : "Quoted after a visit"}
           </p>
-          <p className="mt-3 text-sm leading-6 text-white/70">{current ? "Estimated starting price. " : ""}The final quotation follows a site visit.</p>
-          <Link href={"/contact?room=" + (selected ? roomIds[selected] ?? selected : room)} className="button-primary mt-8 !rounded-full !bg-(--accent) !text-white lg:mt-auto">
+          <p className="mt-3 text-sm leading-6 text-muted-foreground">{current ? "Estimated starting price. " : ""}The final quotation follows a site visit.</p>
+          <Link href={"/contact?room=" + (selected ? roomIds[selected] ?? selected : room)} className="button-primary mt-8 !rounded-full lg:mt-auto">
             Book consultation <ArrowRight size={17} aria-hidden />
           </Link>
         </div>

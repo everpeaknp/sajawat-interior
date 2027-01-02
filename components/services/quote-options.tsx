@@ -11,7 +11,7 @@ export function QuoteOptions() {
       </p>
       <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {quoteServices.map(service => (
-          <article key={service.id} className="flex flex-col items-start rounded-xl bg-neutral-50 p-6 lg:p-8">
+          <article key={service.id} className="flex flex-col items-start rounded-[1.5rem] bg-neutral-50 p-6 lg:p-8">
             <h3 className="text-2xl">{service.title}</h3>
             <p className="mt-3 mb-6 leading-7 text-muted-foreground">{service.description}</p>
             <Link href={service.booking} className="mt-auto inline-flex min-h-11 items-center gap-3 font-medium hover:text-(--accent)"

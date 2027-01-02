@@ -54,7 +54,7 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
                 {tabs.map(({ id, label, icon: Icon, count }) => (
                   <Link key={id} href={id === "details" ? "/profile" : "/profile?tab=" + id} scroll={false}
                     aria-current={active === id ? "page" : undefined}
-                    className={`flex min-h-12 items-center gap-3 rounded-full px-4 text-sm font-medium transition-colors ${active === id ? "bg-foreground text-white" : "hover:bg-(--paper)"}`}>
+                    className={`flex min-h-12 items-center gap-3 rounded-full px-4 text-sm font-medium transition-colors ${active === id ? "bg-[#e99816] text-white" : "hover:bg-(--paper)"}`}>
                     <Icon size={17} aria-hidden />{label}
                     {count !== undefined && <span className={`ml-auto min-w-6 rounded-full px-2 py-0.5 text-center text-xs ${active === id ? "bg-white/20" : "bg-(--paper)"}`}>{count}</span>}
                   </Link>

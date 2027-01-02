@@ -228,7 +228,7 @@ export function RoomGallery({
                     onClick={() => setActiveFilter(cat!)}
                     className={`px-4 py-2 text-sm font-medium transition-all ${
                       activeFilter === cat
-                        ? "bg-foreground text-white"
+                        ? "bg-[#e99816] text-white"
                         : "bg-white text-stone-700 hover:bg-stone-100"
                     }`}
                   >
@@ -311,8 +311,8 @@ export function RoomGallery({
               </p>
               <Link
                 href={baseRoomHref.startsWith("/rooms/") ? "/contact?room=" + roomType : "/contact"}
-                className="inline-flex items-center gap-3 bg-stone-900 px-6 py-3 text-sm text-white
-                  transition hover:bg-stone-700"
+                className="inline-flex items-center gap-3 bg-[#e99816] px-6 py-3 text-sm text-white
+                  transition hover:bg-[#d8890b]"
               >
                 Book Consultation <ArrowRight size={17} aria-hidden />
               </Link>

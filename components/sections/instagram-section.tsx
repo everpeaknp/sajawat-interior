@@ -33,7 +33,7 @@ export function InstagramSection() {
         </div>
 
         {/* Swipeable row on phones; three staggered columns from tablet up. */}
-        <ul className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 sm:grid sm:grid-cols-3 sm:items-start sm:overflow-visible sm:pb-0 lg:gap-5">
+        <ul className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 max-sm:-mx-[clamp(1rem,5vw,5rem)] max-sm:scroll-px-[clamp(1rem,5vw,5rem)] max-sm:px-[clamp(1rem,5vw,5rem)] sm:grid sm:grid-cols-3 sm:items-start sm:overflow-visible sm:pb-0 lg:gap-5">
           {studioPosts.map((post, index) => (
             <li key={post.href} className={`w-[72%] shrink-0 snap-start sm:w-auto ${index === 1 ? "sm:mt-14" : ""}`}>
               <div className="relative aspect-[9/14] overflow-hidden bg-stone-100">

@@ -64,7 +64,7 @@ function RoomFilm() {
       <div className="sticky top-(--header-height) h-[calc(100svh-var(--header-height))] p-3 sm:p-5 lg:p-7">
       <motion.div ref={stage} style={{ scale }} className="relative isolate flex h-full touch-pan-y items-end overflow-hidden rounded-[2rem] bg-foreground">
         {rooms.map((item, index) => <Panel key={item.id} room={item} index={index} progress={scrollYProgress} />)}
-        <div aria-hidden className="pointer-events-none absolute inset-0 z-[2] bg-linear-to-t from-black/60 via-transparent via-50% to-transparent" />
+        <div aria-hidden className="pointer-events-none absolute inset-0 z-[2] bg-linear-to-t from-black/60 via-transparent via-50% to-transparent max-lg:from-black/85 max-lg:via-black/35 max-lg:to-75%" />
 
         <div className="site-width relative z-10 flex flex-col gap-5 pb-6 sm:pb-10 lg:flex-row lg:items-end lg:justify-between">
           <div>

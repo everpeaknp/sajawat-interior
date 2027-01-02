@@ -77,12 +77,13 @@
 .group div { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .group button { min-height: 2.5rem; border: 1px solid var(--border); padding-inline: 0.8rem; font-size: 0.8125rem; }
 .group button:hover { border-color: #e99816; }
-.group button[aria-pressed="true"] { border-color: var(--foreground); background: var(--foreground); color: white; }
+.group button[aria-pressed="true"] { border-color: #e99816; background: #e99816; color: white; }
 .output { display: grid; align-content: start; gap: 0.85rem; padding: 1.5rem; border-radius: 1.5rem; background: white; font-size: 0.875rem; font-weight: 500; }
 .output input[type="text"], .output textarea { display: block; width: 100%; border: 1px solid #d6d3d1; border-radius: 1rem; padding: 0.75rem 1rem; font-weight: 400; line-height: 1.6; }
 .output input[type="text"] { height: 3rem; margin-top: 0.4rem; }
 .output textarea { resize: vertical; background: var(--paper); }
-.output > button { display: flex; min-height: 3rem; align-items: center; justify-content: center; gap: 0.6rem; border-radius: 999px; background: var(--foreground); color: white; }
+.output > button { display: flex; min-height: 3rem; align-items: center; justify-content: center; gap: 0.6rem; border-radius: 999px; background: #e99816; color: white; }
+.output > button:hover { background: #d8890b; }
 .output p { margin-top: 0; text-align: center; font-weight: 400; }
 .check { display: flex; align-items: center; gap: 0.6rem; }
 .check input { accent-color: #e99816; }
@@ -112,3 +113,5 @@
 @keyframes rise { from { opacity: 0; translate: 0 2rem; } }
 @keyframes arrive { from { opacity: 0; scale: 0.86; rotate: x 24deg; translate: 0 3rem; } }
 .group button { border-radius: 999px; }
+
+@media (width < 48rem) { .headScene { height: 19rem; } .output { padding: 1rem; } }

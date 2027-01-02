@@ -42,8 +42,8 @@
     font-weight: 500;
     transition: background-color .2s, color .2s;
   }
-  .button-primary { color: white; background: var(--foreground); padding: .95rem 1.4rem; }
-  .button-primary:hover { background: #504b41; }
+  .button-primary { color: white; background: #e99816; padding: .95rem 1.4rem; }
+  .button-primary:hover { background: #d8890b; }
   .text-link { padding-block: .6rem; border-bottom: 1px solid; }
   .text-link svg { transition: transform .2s; }
   .text-link:hover svg { transform: translateX(3px); }
@@ -206,10 +206,7 @@ body:has(.home-overview, .services-overview) footer .border-t {
 .hero-cta-group a { overflow-wrap: normal; word-break: normal; }
 @media (width < 40rem) {
   .hero-cta-group { padding-inline: .25rem; }
-  .hero-cta-group a {
-    padding-inline: .35rem;
-    white-space: normal;
-  }
+  .hero-cta-group a { padding-inline: 1rem; }
 }
 .hero-panel-outer-left,
 .hero-panel-outer-right {
@@ -264,7 +261,9 @@ body:has(.home-overview, .services-overview) footer .border-t {
 }
 @media (max-height: 30rem) and (orientation: landscape) {
   .room-sequence .site-width { padding-bottom: max(.75rem, env(safe-area-inset-bottom)); }
-  .room-sequence .site-width p { font-size: clamp(1.75rem, 9svh, 3rem); }
+  .room-sequence .site-width { flex-direction: row; align-items: flex-end; justify-content: space-between; }
+  .room-sequence .site-width p:first-child { font-size: clamp(1.75rem, 9svh, 3rem); }
+  .room-sequence [role="group"] { flex: none; width: 17rem; }
   body:has(.room-sequence, main form) :is(.floating-chat,.scroll-to-top) { visibility: hidden; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -370,14 +369,6 @@ body:has(#timing[data-visible="true"]) :is(.scroll-to-top, .floating-chat) { vis
 .room-step p { --reach: 4.5rem; --climb: -5rem; }
 .room-step h2 { margin: .95rem 0 1rem; font-size: clamp(1.5rem, 3vw, 3rem); }
 .room-step p { max-width: 37ch; line-height: 1.6; color: var(--muted-foreground); }
-.room-title .button-primary {
-  background: var(--background);
-  border: 1px solid var(--accent);
-  color: var(--accent);
-}
-.room-title .button-primary:hover {
-  background: color-mix(in srgb, var(--accent) 10%, var(--background));
-}
 .room-cue {
   position: absolute;
   inset-inline: 0;
@@ -406,7 +397,7 @@ body:has(#timing[data-visible="true"]) :is(.scroll-to-top, .floating-chat) { vis
 .room-pin span::after { content: ""; position: absolute; top: 100%; left: calc(50% - 1px); width: 2px; height: 1.5rem; background: white; box-shadow: 0 0 6px rgb(0 0 0 / .3); }
 .room-pin i { width: 1.2rem; height: 1.2rem; border: 3px solid white; border-radius: 999px; background: #e99816; box-shadow: 0 2px 10px rgb(0 0 0 / .45); transition: scale .2s; }
 .room-pin:hover, .room-pin[aria-pressed="true"] { z-index: 1; }
-.room-pin:hover span, .room-pin[aria-pressed="true"] span { background: #25251f; color: white; }
+.room-pin:hover span, .room-pin[aria-pressed="true"] span { background: #e99816; color: white; }
 .room-pin:hover i, .room-pin[aria-pressed="true"] i { scale: 1.3; }
 .room-more { position: absolute; bottom: 1.25rem; left: 4%; display: flex; min-height: 2.75rem; align-items: center; gap: .5rem; border: 1px solid var(--foreground); border-radius: 999px; background: white; padding-inline: 1rem; pointer-events: auto; font-size: .85rem; font-weight: 500; white-space: nowrap; }
 .room-more[data-more="bedroom-design"] { bottom: 4.5rem; }
@@ -421,8 +412,8 @@ body:has(#timing[data-visible="true"]) :is(.scroll-to-top, .floating-chat) { vis
 .room-card li { border-top: 1px solid var(--border); padding-block: .55rem; }
 .room-card-actions { display: flex; gap: .5rem; }
 .room-card-actions a { display: flex; flex: 1; min-height: 3rem; align-items: center; justify-content: space-between; gap: .5rem; white-space: nowrap; border: 1px solid var(--foreground); padding-inline: .8rem; font-size: .9rem; font-weight: 500; }
-.room-card-actions a:first-child { background: var(--foreground); color: white; }
-.room-card-actions a:hover { border-color: #e99816; background: #e99816; color: white; }
+.room-card-actions a:is(:first-child, :hover) { border-color: #e99816; background: #e99816; color: white; }
+.room-card-actions a:first-child:hover { border-color: #d8890b; background: #d8890b; }
 /* An open card takes the headline's place. */
 .relative:has(> .room-pins[data-ready="true"][data-picked="true"]) > .room-title { visibility: hidden !important; }
 .room-cue { flex-wrap: wrap; column-gap: 2rem; }
@@ -459,21 +450,21 @@ body:has(#timing[data-visible="true"]) :is(.scroll-to-top, .floating-chat) { vis
 }
 @media (orientation: portrait) {
   .room-guide {
-    inset: 53% 5% auto;
+    inset: 62% 5% auto;
     width: auto;
     text-align: center;
     align-items: center;
   }
   .room-step { font-size: .95rem; min-height: 6.5em; }
   .room-step h2 { font-size: clamp(1.75rem, 8vw, 2.35rem); margin: .55rem 0 .65rem; }
-  .room-step p { line-height: 1.45; }
+  .room-step p { margin-inline: auto; line-height: 1.45; }
 }
 @media (min-width: 768px) and (orientation: portrait) {
   .room-poster { inset: 3% 3% 34%; }
   .room-title { inset: 66% 0 auto; align-items: center; text-align: center; }
   .room-title span { display: inline; }
   .room-title p { font-size: 1.2rem; }
-  .room-guide { top: 60%; }
+  .room-guide { top: 65%; }
   .room-step { font-size: 1.1rem; }
   .room-step h2 { font-size: 2.8rem; }
   .room-step p { max-width: 45ch; }
@@ -516,3 +507,29 @@ body:has(#timing[data-visible="true"]) :is(.scroll-to-top, .floating-chat) { vis
 }
 @keyframes booking-sheen { 40%, 100% { translate: 240% 0; } }
 @keyframes booking-nudge { 0%, 30%, 60%, 100% { translate: 0; } 40%, 50% { translate: 6px 0; } 45% { translate: 1px 0; } }
+
+/* Upright phones and tablets: the hero photo stands tall from the bottom of the screen, its white wall
+   running up into the page, and three columns form instead of five. */
+@media (orientation: portrait) and (width < 64rem) {
+  .hero-mosaic { --hero-gap: 6px; --hero-side: calc((21% + var(--hero-gap)) * var(--reveal)); --hero-top: calc(var(--header-height) + .75rem); }
+  .hero-panel-center { top: calc((1 - var(--reveal)) * 34% + var(--reveal) * var(--hero-top)); bottom: 0; left: var(--hero-side); width: calc(100% - 2 * var(--hero-side)); height: auto; }
+  .hero-panel-center img { object-position: 54% bottom; }
+  .hero-panel-outer-left, .hero-panel-outer-right { display: none; }
+  .hero-panel-inner-left, .hero-panel-inner-right { top: var(--hero-top); width: calc(21% * var(--reveal)); height: 72%; opacity: var(--reveal); }
+  .hero-panel-inner-left { left: 0; }
+  .hero-panel-inner-right { right: 0; }
+  #hero::before { display: none; }
+  .site-header[data-solid="false"] { background: white; color: var(--foreground); text-shadow: none; }
+}
+
+/* A phone held sideways: three columns as well, so the button keeps its full width. */
+@media (orientation: landscape) and (max-height: 30rem) {
+  .hero-mosaic { --hero-side: calc((25% + var(--hero-gap)) * var(--reveal)); }
+  .hero-panel-center { left: var(--hero-side); width: calc(100% - 2 * var(--hero-side)); }
+  .hero-panel-outer-left, .hero-panel-outer-right { display: none; }
+  .hero-panel-inner-left, .hero-panel-inner-right { width: calc(25% * var(--reveal)); opacity: var(--reveal); }
+  .hero-panel-inner-left { left: 0; }
+  .hero-panel-inner-right { right: 0; }
+  #hero::before { display: none; }
+  .site-header[data-solid="false"] { background: white; color: var(--foreground); text-shadow: none; }
+}

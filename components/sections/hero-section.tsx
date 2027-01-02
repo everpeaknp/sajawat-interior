@@ -182,7 +182,7 @@ export function HeroSection() {
                 src={panel.src}
                 alt={panel.alt}
                 fill
-                sizes={panel.position === "center" ? "100vw" : "20vw"}
+                sizes={panel.position === "center" ? "(orientation: portrait) 250vw, 100vw" : "25vw"}
                 quality={panel.position === "center" ? 90 : 75}
                 priority={panel.position === "center"}
                 className="object-cover"
@@ -192,7 +192,7 @@ export function HeroSection() {
                   <Link
                     ref={buttonRef}
                     href="/contact"
-                    className="flex min-h-11 items-center bg-white/90 px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.15em] text-black backdrop-blur-md hover:bg-white hover:scale-105 whitespace-nowrap md:px-7 md:py-3.5 md:text-xs"
+                    className="flex min-h-11 items-center bg-[#e99816] px-6 py-3 text-xs font-semibold uppercase tracking-[0.15em] text-white hover:bg-[#d8890b] hover:scale-105 whitespace-nowrap md:px-7 md:py-3.5"
                   >
                     Start your project
                   </Link>

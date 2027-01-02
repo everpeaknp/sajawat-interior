@@ -16,7 +16,7 @@ export async function AccessPage({ register = false }: { register?: boolean }) {
         <Image src={register ? "/images/work/kitchen-01.jpg" : "/images/work/living-01.jpg"}
           alt="" fill sizes="50vw" className="object-cover" priority />
       </div>
-      <div className="flex items-center justify-center px-6 py-14 md:px-16">
+      <div className="flex items-center justify-center px-6 pb-14 pt-24 md:px-16 lg:pt-14">
         <AccessForm register={register} />
       </div>
     </main>
